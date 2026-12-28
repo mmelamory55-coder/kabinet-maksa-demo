@@ -1,0 +1,1531 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ангелочек — Он научил меня летать</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ebd7; --paper2:#ece1c6; --card:#fbf6ea; --ink:#3b2f1e; --ink2:#6b5b41;
+  --gold:#b8860b; --gold2:#d4af37; --goldlight:#f3e5ab; --golddeep:#8a6508;
+  --neva:#123039; --neva2:#0b1e26; --blood:#8b2635; --ok:#3e6b4f; --warn:#a86a1f; --info:#2e5f6e;
+  --fs:1; --bar:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'PT Serif',Georgia,serif;
+  font-size:calc(17px*var(--fs)); line-height:1.85;
+  background:
+    repeating-linear-gradient(0deg, rgba(184,134,11,.05) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(184,134,11,.05) 0 1px, transparent 1px 22px),
+    radial-gradient(1200px 600px at 50% -10%, #f8f1df, transparent 60%),
+    var(--paper);
+  transition:background .5s,color .5s;
+}
+body.night{
+  --paper:#0e222b; --paper2:#0b1c24; --card:#12303a; --ink:#e9ddc0; --ink2:#b9a87f;
+  background:
+    repeating-linear-gradient(0deg, rgba(212,175,55,.05) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(212,175,55,.05) 0 1px, transparent 1px 22px),
+    radial-gradient(1200px 700px at 50% -10%, #16333e, transparent 60%), var(--neva2);
+}
+::selection{background:var(--gold2);color:#241a05}
+::-webkit-scrollbar{width:13px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:8px;border:3px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:var(--goldlight)}
+*{scrollbar-color:var(--gold) var(--paper2);scrollbar-width:thin}
+
+/* ── верхняя панель ── */
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:60;display:flex;align-items:center;gap:10px;
+  padding:0 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--gold);}
+.bar .brand{font-family:'Playfair Display',serif;font-weight:900;color:var(--gold);white-space:nowrap;font-size:1.05rem;letter-spacing:.5px}
+.bar select{flex:1;min-width:90px;max-width:340px;font-family:inherit;font-size:.85rem;color:var(--ink);
+  background:var(--card);border:1px solid var(--gold);border-radius:8px;padding:7px 8px;cursor:pointer}
+.bar .sp{flex:1}
+.tbtn{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--golddeep);background:var(--card);
+  border:1px solid var(--gold);border-radius:8px;padding:7px 11px;cursor:pointer;white-space:nowrap;transition:.2s}
+body.night .tbtn{color:var(--gold2)}
+.tbtn:hover{background:var(--goldlight);color:#4a3608;transform:translateY(-1px);box-shadow:0 3px 10px rgba(184,134,11,.35)}
+.tbtn b{color:var(--blood)} body.night .tbtn b{color:var(--goldlight)}
+.thread{position:fixed;top:var(--bar);left:0;height:3px;width:0;z-index:61;
+  background:linear-gradient(90deg,var(--golddeep),var(--gold2),var(--goldlight),var(--gold2));
+  box-shadow:0 0 8px rgba(212,175,55,.8);transition:width .15s linear}
+
+/* ── лента-закладка ── */
+.ribbon{position:fixed;top:0;right:34px;width:30px;height:78vh;z-index:55;pointer-events:none;
+  background:repeating-linear-gradient(180deg,var(--gold) 0 16px,var(--gold2) 16px 20px,var(--goldlight) 20px 23px,var(--gold2) 23px 27px);
+  box-shadow:-3px 0 10px rgba(0,0,0,.25), inset 3px 0 6px rgba(255,255,255,.35), inset -3px 0 6px rgba(0,0,0,.25);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 22px),0 100%);}
+@media(max-width:1100px){.ribbon{display:none}}
+
+/* ── книга ── */
+.book{max-width:880px;margin:calc(var(--bar) + 34px) auto 60px;padding:64px 72px 80px;position:relative;
+  background:color-mix(in srgb,var(--card) 78%,transparent);
+  border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:7px;
+  box-shadow:0 24px 70px rgba(60,40,5,.22), inset 0 0 60px rgba(184,134,11,.06);}
+@media(max-width:760px){.book{margin:calc(var(--bar) + 14px) 10px 40px;padding:38px 20px 56px;outline-offset:4px}}
+
+.kicker{text-align:center;letter-spacing:.42em;font-size:.78rem;color:var(--ink2);text-transform:uppercase;margin:8px 0 22px}
+h1,h2,h3,.goldtxt{
+  font-family:'Playfair Display',Georgia,serif;text-align:center;
+  background:linear-gradient(100deg,#a67c00 0%,#d4af37 22%,#fff3c4 40%,#d4af37 55%,#8a6508 72%,#f3e5ab 90%,#b8860b 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 7s linear infinite;filter:drop-shadow(0 1px 1px rgba(90,60,0,.35));}
+@keyframes shine{to{background-position:220% center}}
+h1{font-size:clamp(3rem,9vw,5.6rem);font-weight:900;margin:.1em 0 .05em;line-height:1.05}
+.subtitle{text-align:center;font-style:italic;font-size:clamp(1.2rem,3.4vw,1.7rem);color:var(--ink);margin:6px 0 26px}
+h2{font-size:clamp(1.7rem,4.6vw,2.5rem);font-weight:900;margin:0 0 6px;line-height:1.2}
+h3{font-size:1.28rem;font-weight:700;margin:2.2em 0 .6em;text-align:left}
+.orn{text-align:center;color:var(--gold);font-size:1.35rem;letter-spacing:.6em;margin:10px 0 26px;text-shadow:0 0 12px rgba(212,175,55,.55)}
+.epigraph{max-width:560px;margin:26px auto;text-align:center;font-style:italic;color:var(--ink2);font-size:1.06rem}
+.coverfoot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:44px;color:var(--ink2)}
+.initials{font-family:'Playfair Display',serif;letter-spacing:.5em;font-size:1.15rem;color:var(--golddeep)} body.night .initials{color:var(--gold2)}
+.greek{text-align:center;font-style:italic;color:var(--ink2);margin-top:34px;line-height:1.7}
+
+.chapter{padding-top:64px;margin-top:64px;border-top:1px solid color-mix(in srgb,var(--gold) 55%,transparent);scroll-margin-top:calc(var(--bar) + 18px)}
+.chapter:first-of-type{border-top:none}
+.chnum{text-align:center;letter-spacing:.4em;font-size:.74rem;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+p{margin:0 0 1.25em;text-align:justify;hyphens:auto}
+.chapter>p:first-of-type::first-letter{
+  font-family:'Playfair Display',serif;font-weight:900;font-size:3.4em;line-height:.82;float:left;
+  padding:.06em .12em 0 0;color:var(--gold);text-shadow:0 0 14px rgba(212,175,55,.5);}
+.dial{margin-left:0}
+blockquote{margin:1.7em 0;padding:16px 22px;border-left:3px solid var(--gold2);position:relative;
+  background:linear-gradient(90deg,rgba(212,175,55,.12),transparent 80%);font-style:italic;color:var(--ink)}
+blockquote::after{content:'❦';position:absolute;right:12px;bottom:6px;color:var(--gold);opacity:.7;font-style:normal}
+.terms{font-size:.95rem;background:var(--card);border:1px dashed var(--gold);border-radius:10px;padding:16px 20px;margin:1.5em 0;line-height:2}
+.terms b{color:var(--golddeep)} body.night .terms b{color:var(--gold2)}
+.plate{margin:52px -20px 18px;text-align:center;letter-spacing:.34em;font-size:.8rem;text-transform:uppercase;
+  color:var(--golddeep);padding:14px 10px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+body.night .plate{color:var(--gold2)}
+.stamp{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:46px 0 26px;
+  font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--info);font-weight:700}
+body.night .stamp{color:var(--goldlight)}
+.stamp .dots{display:flex;gap:5px}
+.stamp i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);display:inline-block}
+.stamp i.f{background:linear-gradient(135deg,var(--gold2),var(--golddeep));box-shadow:0 0 6px rgba(212,175,55,.7)}
+.margin-note{font-family:'Caveat',cursive;font-size:1.35rem;color:var(--blood);transform:rotate(-2deg);
+  text-align:right;margin:-6px 0 18px} body.night .margin-note{color:var(--goldlight)}
+
+/* ── фотографии ── */
+.gallery{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:26px 0 10px}
+.photo{margin:0;width:216px;background:#fffdf4;padding:9px 9px 12px;border:1px solid var(--gold);
+  box-shadow:0 10px 26px rgba(60,40,5,.28), inset 0 0 0 1px #fff;position:relative;
+  transform:rotate(-1.4deg);transition:transform .35s,box-shadow .35s;overflow:hidden}
+.photo:nth-child(2){transform:rotate(1.1deg)} .photo:nth-child(3){transform:rotate(-.6deg)}
+.photo::before{content:'';position:absolute;inset:4px;border:1px solid rgba(184,134,11,.55);pointer-events:none;z-index:2}
+.photo::after{content:'';position:absolute;top:-60%;left:-80%;width:55%;height:220%;transform:rotate(22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,240,.55),transparent);transition:left .6s;z-index:3}
+.photo:hover{transform:rotate(0) translateY(-8px) scale(1.04);box-shadow:0 22px 44px rgba(60,40,5,.4);z-index:5}
+.photo:hover::after{left:130%}
+.photo img{display:block;width:100%;height:288px;object-fit:cover;filter:sepia(.28) contrast(1.03)}
+body.night .photo img{filter:sepia(.3) brightness(.85)}
+.photo figcaption{font-style:italic;font-size:.8rem;color:#6b5b41;text-align:center;padding-top:9px;line-height:1.4}
+.photo.img-fallback img{display:none}
+.photo.img-fallback .ph{display:flex}
+.photo .ph{display:none;height:288px;align-items:center;justify-content:center;font-size:3rem;color:var(--gold);
+  background:repeating-linear-gradient(0deg,rgba(184,134,11,.08) 0 1px,transparent 1px 18px),#f6efdc}
+@media(max-width:560px){.photo{width:44%}.photo img,.photo .ph{height:200px}}
+
+/* ── квизы ── */
+.quiz{margin:40px 0;padding:22px 24px;background:var(--card);border:1px solid var(--gold);border-radius:12px;
+  box-shadow:0 8px 24px rgba(184,134,11,.15);position:relative}
+.quiz::before{content:'❦ экзамен в машине';position:absolute;top:-11px;left:18px;font-size:.7rem;letter-spacing:.24em;
+  text-transform:uppercase;background:var(--paper);padding:0 10px;color:var(--golddeep)} body.night .quiz::before{color:var(--gold2)}
+.quiz .q{font-weight:700;margin-bottom:14px}
+.quiz .opt{display:block;width:100%;text-align:left;font-family:inherit;font-size:.95rem;color:var(--ink);
+  background:transparent;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:9px;
+  padding:11px 14px;margin:7px 0;cursor:pointer;transition:.2s}
+.quiz .opt:hover:not(:disabled){background:var(--goldlight);color:#3c2c05;transform:translateX(4px)}
+.quiz .opt:disabled{cursor:default;opacity:.6}
+.quiz .opt.right{background:linear-gradient(90deg,rgba(62,107,79,.18),transparent);border-color:var(--ok);opacity:1;font-weight:700}
+.quiz .opt.wrong{background:linear-gradient(90deg,rgba(139,38,53,.15),transparent);border-color:var(--blood);opacity:1}
+.quiz .fb{display:none;margin-top:12px;padding:12px 16px;border-radius:9px;font-size:.93rem;line-height:1.65}
+.quiz .fb.show{display:block;animation:pop .35s}
+.quiz .fb.good{background:rgba(62,107,79,.14);border-left:3px solid var(--ok)}
+.quiz .fb.bad{background:rgba(139,38,53,.12);border-left:3px solid var(--blood)}
+.quiz .fb .grade{font-family:'Playfair Display',serif;font-weight:900;font-size:1.15rem;display:block;margin-bottom:4px}
+.quiz .fb.good .grade{color:var(--ok)} body.night .quiz .fb.good .grade{color:#9fd4ae}
+.quiz .fb.bad .grade{color:var(--blood)} body.night .quiz .fb.bad .grade{color:#f0a9b4}
+.quiz .retry{margin-top:10px;font-size:.8rem;padding:6px 12px}
+.quiz .chip{display:inline-block;margin-top:10px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--golddeep);border:1px dashed var(--gold);border-radius:20px;padding:4px 12px} body.night .quiz .chip{color:var(--gold2)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ── оглавление ── */
+.toc{margin:56px 0 0;padding:30px 30px 24px;background:var(--card);border:1px solid var(--gold);border-radius:12px}
+.toc h2{font-size:1.5rem}
+.toc ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;border-bottom:1px dotted color-mix(in srgb,var(--gold) 60%,transparent)}
+.toc a{display:flex;gap:12px;align-items:baseline;padding:10px 4px;color:var(--ink);text-decoration:none;transition:.2s}
+.toc a::before{content:counter(t,upper-roman);font-family:'Playfair Display',serif;color:var(--gold);min-width:44px;font-weight:700}
+.toc a:hover{color:var(--golddeep);transform:translateX(6px)} body.night .toc a:hover{color:var(--gold2)}
+.toc small{margin-left:auto;color:var(--ink2);font-style:italic;white-space:nowrap}
+
+/* ── блокнот ── */
+.nbbtn{position:fixed;right:20px;bottom:20px;z-index:70;width:58px;height:58px;border-radius:50%;cursor:pointer;
+  border:2px solid var(--gold);background:linear-gradient(140deg,var(--goldlight),var(--gold2));color:#4a3608;
+  font-size:1.5rem;box-shadow:0 10px 26px rgba(120,85,0,.45);transition:.25s}
+.nbbtn:hover{transform:scale(1.1) rotate(-6deg)}
+.nbbtn .cnt{position:absolute;top:-6px;right:-6px;background:var(--blood);color:#fff;font-size:.68rem;font-weight:700;
+  min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-family:'PT Serif',serif}
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;z-index:80;transition:right .4s cubic-bezier(.2,.8,.2,1);
+  background:repeating-linear-gradient(0deg,rgba(46,95,110,.14) 0 1px,transparent 1px 24px),
+             repeating-linear-gradient(90deg,rgba(46,95,110,.14) 0 1px,transparent 1px 24px),#f7f1de;
+  border-left:3px solid var(--gold);box-shadow:-18px 0 50px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer header{padding:18px 20px 12px;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:10px}
+.drawer header .t{font-family:'Caveat',cursive;font-size:1.7rem;font-weight:700;color:#3b2f1e;line-height:1.1}
+.drawer header small{display:block;font-family:'PT Serif',serif;font-size:.72rem;color:#6b5b41;letter-spacing:.12em}
+.drawer header .x{margin-left:auto;background:none;border:1px solid var(--gold);border-radius:8px;color:#8a6508;
+  width:34px;height:34px;font-size:1rem;cursor:pointer}
+.drawer .body{flex:1;overflow-y:auto;padding:16px 20px 30px;color:#3b2f1e}
+.drawer .body::-webkit-scrollbar-track{background:#efe6cf}
+.drawer h4{font-family:'Caveat',cursive;font-size:1.4rem;margin:18px 0 8px;color:#8a6508;border-bottom:1px solid #d4af37}
+.drawer .word{font-family:'Caveat',cursive;font-size:1.3rem;line-height:1.45;margin:7px 0;padding-left:6px}
+.drawer .word b{color:#8b2635}
+.drawer .word small{font-family:'PT Serif',serif;font-size:.76rem;display:block;color:#6b5b41;line-height:1.5}
+.drawer .word .star{color:#b8860b}
+.drawer .empty{font-style:italic;font-size:.85rem;color:#6b5b41}
+.drawer footer{padding:12px 20px;border-top:1px solid var(--gold);display:flex;gap:10px;align-items:center}
+.drawer footer .tbtn{font-size:.75rem}
+.scrim{position:fixed;inset:0;background:rgba(11,30,38,.5);z-index:75;opacity:0;pointer-events:none;transition:.35s}
+.scrim.show{opacity:1;pointer-events:auto}
+
+/* ── экзамен ── */
+.exam{margin-top:70px;padding:34px 30px;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--card) 70%,var(--goldlight)));
+  border:2px solid var(--gold);border-radius:14px;scroll-margin-top:calc(var(--bar) + 18px)}
+body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
+.exam .lead{text-align:center;color:var(--ink2);font-style:italic;max-width:560px;margin:0 auto 20px}
+.exam .stage{max-width:620px;margin:0 auto}
+.exam .prog{display:flex;justify-content:center;gap:7px;margin-bottom:18px}
+.exam .prog i{width:10px;height:10px;transform:rotate(45deg);border:1px solid var(--gold)}
+.exam .prog i.done{background:var(--ok);border-color:var(--ok)}
+.exam .prog i.miss{background:var(--blood);border-color:var(--blood)}
+.exam .prog i.cur{background:var(--gold2);box-shadow:0 0 8px rgba(212,175,55,.8)}
+.exam .big{display:block;margin:0 auto;font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;
+  padding:13px 34px;border-radius:30px;border:none;cursor:pointer;color:#3c2c05;
+  background:linear-gradient(100deg,#d4af37,#f3e5ab,#d4af37);background-size:200%;box-shadow:0 8px 22px rgba(184,134,11,.4);transition:.3s}
+.exam .big:hover{background-position:100%;transform:translateY(-2px)}
+.exam .result{text-align:center}
+.exam .result .score{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--gold)}
+.exam .result .verdict{font-style:italic;font-size:1.1rem;margin:10px 0 18px}
+.exam .missed{text-align:left;font-size:.9rem;background:var(--card);border:1px dashed var(--gold);border-radius:10px;padding:14px 18px;margin:0 0 18px}
+.exam .best{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:14px;letter-spacing:.1em}
+
+.fin{text-align:center;margin-top:70px;line-height:2.2}
+.fin .goldtxt{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;display:block;margin:4px 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  h1,h2,h3,.goldtxt{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+@media(max-width:760px){
+  .bar{gap:6px;padding:0 8px}.bar .brand{display:none}
+  .tbtn{padding:6px 8px;font-size:.74rem}
+  .gallery{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="brand">❦ Ангелочек</span>
+  <select id="nav" aria-label="Главы"></select>
+  <span class="sp"></span>
+  <button class="tbtn" id="fsMinus" title="Меньше шрифт">А−</button>
+  <button class="tbtn" id="fsPlus" title="Больше шрифт">А+</button>
+  <button class="tbtn" id="nightBtn" title="Режим Невы">🌙 Нева</button>
+  <button class="tbtn" id="nbTop">📓 <b id="scoreTop">0</b></button>
+</div>
+<div class="thread" id="thread"></div>
+<div class="ribbon" aria-hidden="true"></div>
+
+<div class="book">
+
+  <!-- ОБЛОЖКА -->
+  <header id="cover" style="scroll-margin-top:calc(var(--bar) + 18px)">
+    <div class="kicker">Книга первая · Десять слов в день</div>
+    <h1>Ангелочек</h1>
+    <div class="subtitle">Он научил меня летать</div>
+    <div class="orn">✦ ❦ ✦</div>
+    <div class="epigraph">«Иногда судьба посылает нам людей не для того, чтобы они остались навсегда. А для того, чтобы они разбудили в нас то, что мы сами боялись в себе увидеть».</div>
+    <div class="kicker" style="margin-top:30px">Сто слов · Десять дней</div>
+    <div class="greek">ἄγγελος — вестник.<br>Тот, кто передаёт сообщение, не искажая его.</div>
+    <div class="coverfoot"><span class="initials">Н.&nbsp;А.</span><span style="font-style:italic;font-size:.85rem">полное издание · без вставной новеллы</span></div>
+  </header>
+
+  <!-- ОГЛАВЛЕНИЕ -->
+  <nav class="toc reveal" id="toc">
+    <h2>Оглавление</h2>
+    <ol id="tocList"></ol>
+  </nav>
+
+  <!-- ПРОЛОГ -->
+  <section class="chapter reveal" id="ch0" data-title="Пролог" data-days="10">
+    <div class="chnum">Пролог</div>
+    <h2>Есть люди, с которыми ты не разговариваешь два года и разговариваешь каждый день</h2>
+    <div class="orn">❦</div>
+    <p>Я не знаю, как это устроено. Я врач, я умею объяснять устройство вещей: вот сердечный цикл, вот фаза менструации, вот механизм действия препарата. А это не объясняется. Это просто работает — как свет в квартире, где выключили рубильник, а лампы всё равно горят.</p>
+    <p>Декабрь. Нева ещё не встала, вода идёт чёрная, тяжёлая, город звучит на полтона ниже, чем летом. У меня за спиной две смены и вызов, которого не должно было быть. У меня в прихожей стоят четыре коробки с отчётами, которые никто не просил меня собирать. У меня в шкафу висит платье в чехле, и я четыре года не снимаю чехол.</p>
+    <p>И у меня есть десять дней.</p>
+    <p>С двадцать третьего декабря меня отделяет десять вечеров, и в каждом — по десять незнакомых слов. Сто слов. Я считаю их, как считают таблетки в курсе: не потому что помогает, а потому что структура — это единственное, что можно поставить между собой и паникой.</p>
+    <p>Эта история не про любовь. То есть про любовь, но не только.</p>
+    <p>Про то, как женщина, у которой в шкафу висела одна пара джинсов, а в голове — одна детская кроватка, за четыре года научилась держать спину, считать деньги и говорить «нет».</p>
+    <p>Она начинается не с него. Она начинается с того, что я была никем — и очень устала быть никем.</p>
+    <div class="quiz" data-q="q1"></div>
+    <div class="plate">Нева ещё не встала. Вода чёрная, тяжёлая</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-neva/300/420" alt="Чёрная вода Невы"><span class="ph">❦</span><figcaption>Декабрь. Город на полтона ниже.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-light/300/420" alt="Свет в окне"><span class="ph">❦</span><figcaption>Лампы всё равно горят.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-dress/300/420" alt="Платье в чехле"><span class="ph">❦</span><figcaption>Платье, которое четыре года не снимают с чехла.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 1 -->
+  <section class="chapter reveal" id="ch1" data-title="Глава первая · Двадцать три сорок" data-days="10">
+    <div class="chnum">Глава первая</div>
+    <h2>Двадцать три сорок</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Ключ не попадает в замок с третьего раза, и я стою в собственном подъезде, в декабре, в двух колготках под брюками, и думаю: если сейчас выйдет соседка и спросит, всё ли у меня хорошо, я отвечу «да» — и совру впервые за сутки.</p>
+    <p>Две смены. Потом вызов. Потом электричка, в которой пахнет мокрыми шубами и мандаринами. Потом трамвай. Потом лифт. Потом ключ.</p>
+    <p>Это называется обычная жизнь. Если не считать, что внутри у меня до сих пор горит свет, который включил другой человек.</p>
+    <p class="dial">— Он уснул в двадцать три, — говорит Ксюша, натягивая пуховик в прихожей. — Зубы почистил сам. Требовал, чтобы я проверила.<br>— Он у нас аудитор.<br>— Он у вас директор, — говорит Ксюша и уходит.</p>
+    <p>Я закрываю дверь и стою в темноте, слушая, как в глубине квартиры дышит четырёхлетний человек, который сегодня научился застёгивать куртку и теперь считает, что может всё.</p>
+    <p>Ставлю чайник. Стягиваю сапоги и оставляю их там, где они упали, потому что до дивана слишком далеко, а до батареи — два шага. Включаю его музыку — ту, что теперь навсегда его. Cream Soda входит в комнату, как входит человек, которому здесь рады.</p>
+    <p>В прихожей стоят коробки. Обувные и почтовые, с крышками, подписанными маркером: «2023, недельные», «2023, месячные», «квартальные», «годовые». Три года я вынимала из принтера то, что через минуту уезжало в шредер, и складывала в бумагу. Никто не просил. Я знала: цифры однажды расскажут мне правду обо мне.</p>
+    <p>Внутри крышки первой коробки скотчем приклеена распечатка. Та самая таблица, которую мне год назад прислали в чат и которую я тогда боялась открыть.</p>
+    <blockquote>Выручка минус себестоимость — валовая прибыль. Минус коммерческие, административные, общие, прочие операционные — операционная. Плюс прочие доходы, минус прочие расходы — прибыль до налога. Минус налог. Чистая.</blockquote>
+    <p>И ниже, отдельным островом: первоначальный баланс плюс-минус чистая прибыль минус дивиденды.</p>
+    <p>Год назад я смотрела на неё, как на шкаф с чужими инструментами. Сегодня — как на шпаргалку. Это единственная разница между мной прошлой и мной сегодняшней, которую можно предъявить в суде.</p>
+    <p>Рядом с коробками стоит чемодан. Пустой, вымытый, с биркой, которую я не срезала. Убрать его в антресоль — значит признать. Я не признаю. Я обхожу его ногой каждый вечер, как обходят мебель в доме, где кто-то болеет.</p>
+    <p>На вешалке, в чехле, висит платье.</p>
+    <p>Я сажусь на пол у батареи, потому что здесь теплее, и открываю блокнот в клетку. Сто двадцать рублей, переход, четыре года назад. Страницы кончаются — я покупаю такой же. Всегда такой же.</p>
+    <p><b>Десять слов. Не выписать. Уметь объяснить.</b></p>
+    <div class="terms"><b>Escrow</b> — эскроу. <b>Covenant</b> — ковенант. <b>Default</b> — дефолт. <b>Liquidity</b> — ликвидность. <b>Haircut</b> — дисконт к залогу. <b>Duration</b> — дюрация. <b>Spread</b> — спред. <b>Carry trade</b> — кэрри-трейд. <b>Margin call</b> — маржин-колл. <b>Free cash flow</b> — свободный денежный поток.</div>
+    <p>На полях, мелко, я дописываю то, что дописываю четвёртый год, как молитву, которую не стыдно повторять: ангел — ἄγγελος, вестник. Тот, кто передаёт сообщение, не искажая его.</p>
+    <p>Он назвал меня ангелочком в тот день, когда поймал на вранье. Не сладко. Сухо, как ставят диагноз.</p>
+    <p>За четыре года он ни разу не назвал меня по имени.</p>
+    <p>Чайник щёлкает. Телефон светится: дивиденды легли на накопительный под четырнадцать. Квартира, которую я сдаю, платит ипотеку за ту, в которой я сейчас сижу на полу. Платёж по второй равен цене аренды комнаты в спальном районе — я знаю точно, потому что считала это в тамбуре, между двумя приёмами.</p>
+    <p>Женщина, у которой в шкафу была одна пара джинсов, теперь считает дюрацию подушки.</p>
+    <p>Я поднимаю чашку двумя руками и говорю в пустую кухню:<br>— Нормально.</p>
+    <p>Это его шкала. Это высшая оценка, которую он выдаёт.</p>
+    <p>Телефон вибрирует в двадцать три пятьдесят две. Ирина Львовна, заведующая. Она не звонит ночью. Она вообще не звонит — она пишет в чат в семь утра, коротко, как рентгенолог.</p>
+    <p class="dial">— Слушаю.<br>— Ты дома? — Голос ровный, и от этой ровности у меня холодеет спина. — В пятницу разбор. Вне очереди. Соколова, тридцать четыре года, твоя, с ноября. На тебя написали в комитет. За слишком агрессивную тактику ведения пациентов.<br>— Да, моя, я помню. ВПЧ восемнадцатый, цитология AGC, зона трансформации третья, границу не вижу. Я писала: эксцизия с каналом.<br>— Пётр Андреевич считает, что можно наблюдать.<br>— Наблюдать — это тоже решение, — говорю я. — Просто отсроченное.</p>
+    <p>Пауза. Я слышу, как она дышит через нос, и знаю: она согласна. Она согласна уже неделю.</p>
+    <p class="dial">— Приходи с бумагами. Со всеми. И, милая моя, есть вторая новость. В комиссию поступило обращение. Просят твой архив. Оригиналы.</p>
+    <p>Я ставлю чашку на пол. Медленно, чтобы не звякнуть.</p>
+    <p class="dial">— Какой архив?<br>— Тот, который ты собираешь. Протоколы, УЗИ, исходы. Пишут, что ты ведёшь данные вне контура и делаешь выводы, на которые не имеешь права.</p>
+    <p>У меня в голове очень отчётливо, как на УЗИ, включается шкала: двести семнадцать случаев. Девятнадцать — с нормальной кольпоскопией и плохой гистологией. Четыре — аденокарцинома in situ, которую видели только через канал. Двести семнадцать. Девятнадцать. Четыре. Я знаю эти цифры, как знаю свой размер обуви.</p>
+    <p class="dial">— Ирина Львовна. Кто подписал жалобу?<br>— Это не для разговора по телефону.<br>— Кто. Подписал?</p>
+    <p>Она молчит четыре секунды. Я считаю их, как считаю паузы между сокращениями.</p>
+    <p class="dial">— Ковалёв, — говорит она. — Ты же с ним в одном кабинете сидела до сентября.</p>
+    <p>Да, конечно, я помню. Даже однажды забегала к нему за обувью. У него двое сыновей, старший на четыре года старше Димы, и ножка у Димончика растёт так, что покупать зимние ботинки в магазине — это платить полную цену за три месяца носки. Я это посчитала однажды в ординаторской, на обороте направления, и мне стало нехорошо: стоимость одной пары в пересчёте на день носки была выше, чем мой час работы.</p>
+    <p>Он вынес коробку. Кроссовки, сандалии, зимние с мембраной, ещё в коробке, ещё с биркой — не подошли. Отдал почти за копейки.</p>
+    <p class="dial">— Забирай всё, — сказал он. — Мне сейчас любые деньги.</p>
+    <p>Я стояла в прихожей с этой коробкой и смотрела на неё дольше, чем нужно. Потому что я уже знала, что это такое.</p>
+    <p>Он взял ипотеку под двадцать три. Тогда все брали под двадцать три, потому что все были уверены: ставка вот-вот пойдёт вниз, и через год они рефинансируются под семь. Это была не глупость. Это была массовая, аккуратная, всеобщая уверенность — самая опасная форма риска, потому что её не видно в отчёте о рисках. Все делают — значит, нормально.</p>
+    <p>Ставка не пошла вниз. Она стояла на двадцати двух почти год.</p>
+    <p>Он платил за квартиру, в которой ещё не жил, и за квартиру, в которой жил, и разницу закрывал кредитками. У него была доска — я видела её у него в комнате, аккуратная, разлинованная: карта А, дата платежа, карта Б, снятие, карта В. Он построил себе маленькую финансовую модель и обслуживал её вечерами вместо того, чтобы спать.</p>
+    <blockquote>Это называется carry trade: занять дорого и коротко в надежде, что скоро станет дёшево и длинно. Только у него не было ни хеджа, ни резерва, ни второй ноги сделки. Голая позиция. Плечо один к десяти, и обеспечение — он сам.</blockquote>
+    <p>Потом банки начали забирать квартиры.</p>
+    <p>Я ехала домой с коробкой на коленях и думала: вот она, макроэкономика. Не в презентации. В прихожей, в картонной коробке из-под пылесоса, с детскими сандалиями тридцать второго размера.</p>
+    <p>Кризис ликвидности домохозяйства выглядит именно так. Доход минус обслуживание долга меньше нуля — и человек начинает продавать активы, чтобы закрыть операционку. Он продавал обувь своих детей. Это был его последний ликвидный актив.</p>
+    <p>А я в это время платила 5,7%.</p>
+    <p>Я взяла эти пять миллионов в двадцать четвёртом под 5,7%, когда ставку только начинали задирать, и до сих пор помню, как меня трясло в отделе продаж. До этого момента боялась даже занять тысячу рублей. Долг для меня был кабалой, чем-то из детства, из разговоров взрослых на кухне.</p>
+    <p>Но Макс объяснил мне один раз, без нажима: деньги дешевеют во времени. Если ставка по твоему долгу ниже, чем скорость, с которой деньги теряют покупательную способность, тебе платят за то, что ты должен. Не наоборот.</p>
+    <p>Это не арбитраж — арбитраж безрисковый, а тут риск есть, и я его несла. Это отрицательная реальная ставка по долгу. Мой долг обесценивался быстрее, чем я его отдавала.</p>
+    <p><b>5,7% против 23%.</b></p>
+    <p>Разница между мной и им — не смелость. Он был смелее. Разница — дюрация и цена денег. Я зафиксировала дешёвый длинный долг до того, как деньги подорожали. Он взял дорогой короткий в надежде, что подешевеет.</p>
+    <p>Одна и та же страна, один и тот же год, один и тот же ЦБ.</p>
+    <p>Сейчас я могу купить Диме ботинки в магазине и не считать стоимость дня носки. Я это помню каждый раз, когда застёгиваю на нём липучку.</p>
+    <p>Коробку я забрала. И денег дала больше, чем он просил, — не из милосердия. Из солидарности. Мы оба стояли в одной прихожей. Просто у меня в кармане была одна строчка, которую мне когда-то заставили выучить наизусть.</p>
+    <p class="dial">— Не ври мне, ангелочек, — говорю я себе вслух, тихо, его голосом, потому что больше некому. — Я всё равно проверю.</p>
+    <p>За окном идёт чёрная вода. Чай остывает. Впервые за четыре года мне хочется, чтобы Макс был рядом — не для нежности. Как свидетель.</p>
+    <div class="quiz" data-q="q2"></div>
+    <div class="quiz" data-q="q3"></div>
+    <div class="quiz" data-q="q4"></div>
+    <div class="plate">Четыре коробки с отчётами. Никто не просил</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-boxes/300/420" alt="Коробки с отчётами"><span class="ph">❦</span><figcaption>«2023, недельные». Цифры расскажут правду.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-tea/300/420" alt="Чашка двумя руками"><span class="ph">❦</span><figcaption>— Нормально. Это высшая оценка.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 2 -->
+  <section class="chapter reveal" id="ch2" data-title="Глава вторая · Семьдесят два часа" data-days="10">
+    <div class="chnum">Глава вторая</div>
+    <h2>Семьдесят два часа</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>В кабинете пахнет хлоркой и мандаринами: кто-то принёс коробку и оставил на подоконнике, и весь этаж теперь пахнет детским Новым годом, пока на столе лежат стёкла Соколовой.</p>
+    <p>Пётр Андреевич держит её карту двумя пальцами, как держат чужую грязную тарелку.</p>
+    <p class="dial">— Кольпоскопия удовлетворительная. Цитология сомнительная. Наблюдение через шесть месяцев. Ну не нагнетайте же. Давайте подождём.<br>— Кольпоскопия неудовлетворительная, — говорю я. — Граница не видна. Зона третья. Восемнадцатый тип. Он живёт в канале, Пётр Андреевич. Он не выходит на поверхность, чтобы мы его сфотографировали.<br>— У вас очень уверенный голос для человека без степени.<br>— У меня очень уверенный голос, потому что у меня двести семнадцать случаев, — говорю я. — Не мнение. Выборка.</p>
+    <p>Ирина Львовна поднимает голову.</p>
+    <p class="dial">— Архив, — говорит Пётр Андреевич, и это слово он произносит с удовольствием. — Про него и разговор. Оригиналы, до пятницы. В комиссию. С описью.<br>— Только копии, — говорю я. — С описью, с обезличиванием, под подпись. Оригиналы останутся у меня.<br>— Вы понимаете, что вы сейчас отказываете?<br>— Я понимаю, что бумага, которую я собрала руками, существует в одном экземпляре, — говорю я. — И что она однажды исчезнет, если я отдам её без копии. Мне нужно семьдесят два часа.</p>
+    <p>Он смотрит на меня долго. Потом кладёт карту.</p>
+    <p class="dial">— Пятница. Восемь ноль-ноль.</p>
+    <p>Я выхожу и не иду в коридор злиться. Я иду к окну в конце этажа, где видно трубу, крышу и кусок серого неба, звоню в архив, прошу опись, прошу журнал выдачи и записываю номер.</p>
+    <p>Руки начинают трястись уже после. Как после выстрела.</p>
+    <p>В лифте получаю письмо на почту. Смартлаб Conf, зимняя конференция, двадцать третье декабря. Финальный список спикеров. Я листаю машинально, потому что читаю такие списки четвёртый год, как читают расписание электричек: не потому что поедешь, а потому что там его фамилия.</p>
+    <p>И да, она там есть.</p>
+    <p>Я держу телефон двумя руками, как держат чашку, которую нельзя расплескать. Двери открываются на первом, кто-то входит, женщина в шубе жалуется на пробки на набережной. Я стою и считаю.</p>
+    <p>Четырнадцать. Пятнадцать, шестнадцать, семнадцать, восемнадцать, девятнадцать, двадцать, двадцать один, двадцать два, двадцать три.</p>
+    <p class="dial">— Десять дней, — говорю я вслух.<br>Женщина в шубе оборачивается.<br>— Простите?<br>— Это я не вам.</p>
+    <p>Десять дней. По десять слов в день. Сто слов.</p>
+    <p>У меня было четыре года практики не отдавать то, что собрано руками. И началось всё не в больнице. Началось на кухне, где мир сузился до двух предметов.</p>
+    <p><b>Детская кроватка и кухонный стол.</b></p>
+    <p>Ночами я грела бутылочку и открывала телефон. Приложение показывало красные цифры, и я смотрела на них, как смотрят на температуру у ребёнка: если долго смотреть, станет понятнее. Не становилось.</p>
+    <p>Я покупала не бизнес. Я покупала надежду в красивой упаковке. IPO айти-компаний, эфиры с обещанием кратного роста, люди с идеально белыми зубами и идеально ровной интонацией. Я повторяла за ними вслух. Я платила за право не думать и в голове видела иксы.</p>
+    <p>Помню ночь, когда я закрыла приложение и пошла качать кроватку. Ребёнок спал, а я стояла над ним и думала очень отчётливо: у тебя мать — врач с десятью годами практики, которая не может объяснить, куда делись её деньги.</p>
+    <p>Одежду я покупала, когда старая рвалась, и только на рынке. Рынок не задаёт вопросов и не имеет зеркал в три роста. Диплом лежал в папке, как просроченный пропуск.</p>
+    <p>В тот вечер я ждала своего очередного гуру. Он не пришёл.</p>
+    <p>Вместо него в студии сидел незнакомый мужчина в свитере. Я подумала: «Ну дед какой-то». Записываю это честно, потому что с этой фразы началась моя жизнь.</p>
+    <p>А потом я заметила ведущую.</p>
+    <p>Я тогда очень восхищалась Ахмадулиной — осанкой, паузами, тем, как она держала голос, будто он был тяжёлым предметом. И вот эта женщина вдруг стала другой. Она млела. Не играла — млела. Весь студийный воздух изменил плотность, и все вокруг были счастливы просто от того, что он согласился прийти.</p>
+    <p>Он не обещал иксов.</p>
+    <blockquote>— Дивиденд — это не подарок. Это признание, что компания не знает, куда деть эти деньги лучше.</blockquote>
+    <p>Ведущая спросила что-то про рост в десять раз. Он повернулся к ней и задал вопрос вместо ответа:</p>
+    <blockquote>— А что вы будете делать, если это упадёт вдвое?</blockquote>
+    <p>Она засмеялась. Он не засмеялся.</p>
+    <p>Я села ровнее на своей кухне. Мне захотелось понять, что она в нём нашла.</p>
+    <p>Начала записывать вопросы на полях медицинского журнала — единственной бумаги, которая была под рукой. Между статьями про патологию шейки матки появлялись строчки: «что такое ставка дисконтирования», «почему инфляция — это не всегда плохо», «кто такой Нэш».</p>
+    <p>Я пересмотрела всё. Не «много» — всё. Его интервью с 1998 года, где картинка ещё дрожит, где он моложе, чем я в тот момент, где ещё нет половины компаний, о которых он говорит.</p>
+    <p>Я слушала его в наушниках, пока мыла посуду, пока качала кроватку, пока за окном шёл мокрый снег посёлка. И у меня появилась мечта, до неприличия простая и до неприличия огромная:</p>
+    <p><b>Захотелось увидеть его.</b> Не написать. Не поблагодарить. Просто увидеть.</p>
+    <p>Билет я купила за неделю и никому не сказала.</p>
+    <p>Платье, конечно же, было проблемой. В шкафу висели два свободных, которые я считала классными, потому что они не обтягивали. Я выбрала то, в котором меньше всего была похожа на человека, извиняющегося за своё существование.</p>
+    <p>Я поехала на конференцию. Одна. В платье, которое считала лучшим, с распечатанным списком вопросов, которые не задала никому.</p>
+    <p>В зале говорили на языке, где каждое третье слово было мне незнакомо, и это было унизительно и вкусно одновременно. На сцене — Тимофей, основатель Смартлаба; вокруг — люди, для которых мультипликаторы это не заклинание, а бытовая речь. Я стояла у стены и записывала в телефон слова, как медсестра записывает назначения: не понимая всего, но точно понимая, что это важно.</p>
+    <p>А потом я вышла в коридор, потому что мне нужно было отдышаться.</p>
+    <p>Я нажала кнопку лифта и стала дышать в кулак — как учат перед кольпоскопией, когда руки должны быть тише тебя.</p>
+    <p>Двери открылись.</p>
+    <p><b>В кабине был он.</b></p>
+    <div class="quiz" data-q="q5"></div>
+    <div class="plate">Детская кроватка и кухонный стол</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-kitchen/300/420" alt="Кухня ночью"><span class="ph">❦</span><figcaption>Мир сузился до двух предметов.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-tv/300/420" alt="Эфир в студии"><span class="ph">❦</span><figcaption>«Ну дед какой-то». С этой фразы началась жизнь.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-ticket/300/420" alt="Билет на конференцию"><span class="ph">❦</span><figcaption>Билет за неделю. Никому не сказала.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 3 -->
+  <section class="chapter reveal" id="ch3" data-title="Глава третья · Сорок секунд" data-days="10">
+    <div class="chnum">Глава третья</div>
+    <h2>Сорок секунд</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Двери лифта открылись, и в кабине был он.</p>
+    <p>Тесная кабина. Гул моторов. Запах чужого дорогого пальто. Я помню всё: как считала этажи, как смотрела на цифру над дверью, потому что смотреть на него было нельзя.</p>
+    <p>Судьба любит такие декорации. Когда человек, который перепишет твою жизнь, стоит на расстоянии сорока сантиметров, ты не произносишь исторических фраз. Ты произносишь «здравствуйте» и молишься, чтобы голос не сорвался.</p>
+    <p><b>Сорок секунд. Иногда жизнь меняет не год, а сорок секунд.</b></p>
+    <p>Я видела нас обоих в отражении. Он — спокойный, как человек, который никуда не спешит, потому что везде успевает. Я — с приоткрытым ртом.</p>
+    <p>Он посмотрел на мой бейдж. Прочитал.</p>
+    <p class="dial">— Врач?<br>— УЗИ, — сказала я.</p>
+    <p>Зачем-то уточнила. Как будто это важно. Как будто он спросил не профессию, а разряд.</p>
+    <p class="dial">— Значит, вы умеете смотреть внутрь, — сказал он. — Это редкость. Большинство смотрит на людей снаружи.</p>
+    <p>Цифра над дверью менялась. Я молилась, чтобы голос не сорвался, и боялась вздохнуть лишним литром воздуха: мне казалось, что в этой кабине воздух тоже нормирован и я уже израсходовала лимит.</p>
+    <p class="dial">— Вы принимаете решения при неполной информации? — спросил он.<br>— Каждый день.<br>— И платите за ошибку?<br>— Иногда пациентка платит.</p>
+    <p>Он кивнул. Не сочувственно — профессионально.</p>
+    <p class="dial">— Тогда мы в одной профессии. Только у вас цена ошибки честнее. У меня её можно отсрочить и размазать по кварталам.</p>
+    <p>Двери открылись. Он вышел.</p>
+    <p>Я проехала ещё один этаж, который мне был не нужен, и стояла в пустой кабине, глядя на своё отражение — уже другое. Да, судьба очень любит такие декорации.</p>
+    <p>Я нашла его через два часа. Нашла, как находят нужного врача в коридоре: по толпе, которая смотрит в одну сторону.</p>
+    <p>У кофейной стойки стояли четверо, и все четверо были счастливы. Он держал стаканчик двумя пальцами и слушал человека в жилетке, который говорил быстро и с удовольствием, как говорят люди, продающие идею.</p>
+    <p class="dial">— …ну то есть при таком мультипликаторе это просто подарок, — говорил жилетка. — Я всем говорю: берите, пока дают.<br>— А что вы будете делать, если это упадёт вдвое? — спросил он.</p>
+    <p>Тот же вопрос. Тот же самый. Я узнала его, как узнают знакомую аритмию.</p>
+    <p>Жилетка засмеялся и сказал, что не упадёт.</p>
+    <p>Он не спорил. Он поставил стаканчик на стойку — аккуратно, как ставят инструмент, чтобы не мешал, — и в этот момент я шагнула вперёд, потому что у меня на полях медицинского журнала был вопрос, а вопросов у меня в жизни не так много, чтобы их не задавать.</p>
+    <p class="dial">— Можно я спрошу?</p>
+    <p>Он повернулся. Секунду смотрел, вспоминая, откуда я. Я видела, как он вспомнил: не лицо — бейдж.</p>
+    <p class="dial">— Врач, — сказал он и улыбнулся. — Человек, который смотрит внутрь.<br>— Почему инфляция — это не всегда плохо?</p>
+    <p>Кто-то в компании хмыкнул. Не зло — снисходительно: смотрите, женщина из ниоткуда спросила про инфляцию.</p>
+    <p>Он не хмыкнул.</p>
+    <p class="dial">— У вас есть долги?<br>— Нет, — сказала я. — Я боюсь долгов.<br>— Это дорого, — сказал он. — Страх стоит денег. Инфляция обесценивает не только ваши сбережения. Она обесценивает ваш долг. Если вы должны фиксированную сумму, а деньги дешевеют, вы отдаёте меньше, чем взяли. Не в рублях. В товаре, в часах, в жизни.</p>
+    <p>Я стояла и молчала, и в голове у меня было очень тихо, как бывает, когда наконец видно то, что искала датчиком полтора часа.</p>
+    <p class="dial">— То есть плохо не «долг», — сказала я медленно. — Плохо — долг, который нечем обслуживать.<br>— Плохо — не понимать, чем, — сказал он. — И называть это осторожностью.</p>
+    <p>Он взял стаканчик обратно.</p>
+    <p class="dial">— Что вы читаете?</p>
+    <p>И вот тут я соврала.</p>
+    <p>Я назвала книгу. Популярную, умную, с правильной обложкой. Я держала её в телефоне три недели и не дочитала до второй главы, потому что вечером у меня был ребёнок, а утром — приём, а между ними — я, которой не существовало.</p>
+    <p>Он посмотрел на меня. Не резко. Внимание у него было как хорошее УЗИ: без нажима, но по всем слоям.</p>
+    <blockquote>— Не врите мне, ангелочек. Я всё равно проверю.</blockquote>
+    <p>Компания вокруг засмеялась — легко, привычно, как смеются над шуткой начальника.</p>
+    <p>А я стояла и чувствовала, как у меня горят уши, и не могла понять, почему я не унижена.</p>
+    <p>Он сказал это без злости. Так говорят «у вас температура», глядя на градусник.</p>
+    <p>И тогда я сделала то, что делала всегда, автоматически, тридцать лет подряд. Я прошептала:</p>
+    <p class="dial">— Извините. Я, наверное, глупый вопрос задаю. Я в этом вообще ничего не понимаю, я просто врач.</p>
+    <p>Он поставил стакан.</p>
+    <p class="dial">— Не говорите о себе так.</p>
+    <p>Я растерялась. Я ждала, что он поправит меня по существу — я к этому была готова, я всю жизнь готова к тому, что меня поправят по существу. А он поправил меня по форме.</p>
+    <p class="dial">— Вы извинились дважды за одну минуту. За вопрос и за то, что существуете. Я это слышу. Больше так не делайте.</p>
+    <p>И добавил — буднично, как добавляют «передайте соль»:</p>
+    <p class="dial"><b>— Ангелочек.</b></p>
+    <div class="quiz" data-q="q6"></div>
+    <div class="plate">Сорок секунд. Иногда жизнь меняет не год, а сорок секунд</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-elevator/300/420" alt="Зеркальная кабина лифта"><span class="ph">❦</span><figcaption>Сорок сантиметров. Цифра над дверью.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-coffee/300/420" alt="Стаканчик на стойке"><span class="ph">❦</span><figcaption>Поставил стаканчик, как ставят инструмент.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 4 -->
+  <section class="chapter reveal" id="ch4" data-title="Глава четвёртая · Ангелочек" data-days="10">
+    <div class="chnum">Глава четвёртая</div>
+    <h2>Ангелочек</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Я поехала домой и всю дорогу злилась.</p>
+    <p>Ангелочек. Ну конечно. Мужчина в дорогом пальто, у которого стаканчик стоит на стойке, как инструмент, назвал женщину из лифта ангелочком. Открытка. Календарик. Котик с крылышками.</p>
+    <p>Ангелочек. Мне тридцать с чем-то. Я не сплю ночами. Я принимаю решения, от которых зависит, будет у женщины матка или не будет. Я стою с датчиком десять лет. Какой я тебе ангелочек.</p>
+    <p>Дома я сказала это зеркалу. Зеркало промолчало, как обычно.</p>
+    <p>А через неделю я поняла.</p>
+    <p>Он не про милоту. Он вообще не про внешность — про внешность он говорил отдельно и отдельно, спокойно, как о погоде за окном. Ангелочек он говорил ровно в те секунды, когда я начинала себя уменьшать. Это было не обращение. Это был стоп-кран. Слово, вставленное в разговор так, чтобы я об него споткнулась и услышала, что я только что сказала.</p>
+    <blockquote>Ангел — это не тот, кто милый. Ангел — это тот, кто летает.</blockquote>
+    <p>Он назвал меня так, когда я ещё ходила. Когда я вообще не отрывала ног от земли и не собиралась. Он выдал мне имя авансом — как выдают кредит под будущую выручку, которой ещё нет, но которую кто-то уже посчитал.</p>
+    <p>Дома я открыла ноутбук и набрала в поиске «ангел этимология», потому что мне надо было чем-то закрыть это слово, как закрывают рану, пока не доедешь до больницы.</p>
+    <p>И прочитала.</p>
+    <p><b>Ἄγγελος. Вестник. Посланник. Тот, кто передаёт сообщение.</b></p>
+    <p>Не про крылья. Не про невинность. Не про милоту.</p>
+    <p>Про функцию.</p>
+    <p>Я сидела и смотрела в экран, и мне было очень жарко, потому что я вдруг поняла последовательность: я соврала про книгу — он поймал искажение сигнала. И назвал меня не «милой». Он назвал меня должностью, которую я не занимала.</p>
+    <p>Я написала ему. Первое сообщение в жизни, четыре строки, я перечитала их одиннадцать раз.</p>
+    <p><i>«Ангел — вестник. Тот, кто передаёт сообщение, не искажая его. Вы про это?»</i></p>
+    <p>Ответ пришёл через сорок минут. Одна строка.</p>
+    <blockquote>«Про это. Книгу дочитайте или не называйте. Второе честнее и дешевле».</blockquote>
+    <p>Я засмеялась вслух, в пустой кухне, в двадцать три сорок, и разбудила бы ребёнка, если бы он не спал как человек, который отработал смену.</p>
+    <p>Первое, что он велел, при второй встрече, вообще не имело отношения к деньгам.</p>
+    <p>Мы стояли на улице у выхода, он поднимал воротник, шёл мокрый снег, тот самый, отвратительный, петербургский, который не падает, а висит.</p>
+    <p class="dial">— Спорт, — проговорил он жёстко и чётко. — Нужно начинать заниматься спортом каждый день. Гиподинамия убивает быстрее глупости.</p>
+    <p>Я ехала домой и злилась уже на второе слово.</p>
+    <p>Он назвал меня жирдячкой. Он посмотрел на меня в моём свободном платье, которое я считала классным, потому что оно не обтягивало, и увидел то, что я старательно не показывала зеркалам.</p>
+    <p>Я плакала в трамвае — коротко, технично, как плачут врачи: два вдоха, выдох, дальше по расписанию.</p>
+    <p>А потом купила абонемент.</p>
+    <p>Не в фитнес-клуб с зеркалами и мальчиками у стойки. В бассейн. Там не надо быть красивой. Там надо быть в воде.</p>
+    <p>Хлорка. Кафель. Женщины в шапочках, которым абсолютно всё равно, как я выгляжу, потому что они выглядят как все мы: мокрые, красные, живые. Тренер Галина, шестьдесят два года, голос как у завхоза.</p>
+    <p class="dial">— Руки не бросай. Ты не дрова рубишь.</p>
+    <p>Через месяц я пошла на аквааэробику — потому что в двенадцать ноль-ноль туда пускали по тому же абонементу, а я умею считать не только проценты. И там, в воде, под музыку, которую в помещении слышно как через стену, я впервые за несколько лет засмеялась вслух в присутствии посторонних. Просто так. Не потому что смешно. Потому что тело вспомнило, что оно умеет ещё и это.</p>
+    <p>Максим всегда говорил: бегай по два часа в день.</p>
+    <p>Но я схитрила и купила самокат.</p>
+    <p>Пятнадцать километров в день, до и после смены. Холодный руль, ветер в лицо, ноги гудят, голова впервые за день молчит. Город вечером пустой, красивый, и он весь мой, потому что я единственная, кто едет по нему не по делу, а по любви.</p>
+    <p>Я похудела на восемь килограммов за три месяца и не заметила, в какой момент перестала покупать одежду, которая не обтягивает.</p>
+    <p>Да, Макс всегда говорил, что я очень красивая. Говорил буднично, как говорят о погоде за окном: без подарка, без заслуги, без «за то что». И я не могла спорить с фактом, потому что факт был произнесён тем же голосом, которым произносят «выручка выросла на двенадцать процентов».</p>
+    <p>Я рассказывала ему про свои инвестиционные провалы. Он всегда шутил и смеялся. Не зло — так смеются, когда видят человека, который пытался плыть, не зная, что вода мокрая.</p>
+    <p>В тот вечер Макс позвонил мне в двадцать три сорок — я потом заметила, что он вообще всегда звонил мне в это время, будто у него тоже была смена, которая заканчивалась вместе с моей.</p>
+    <p><i>«У меня для тебя задание. Блокнот. Каждый день десять незнакомых слов. Не выписать — уметь объяснить».</i></p>
+    <p>И следом — список.</p>
+    <div class="terms"><b>Контанго. Бэквордация. Спот. Фьючерс. Базис. Дюрация. Купон. Оферта. Дисконт. Маржа.</b></div>
+    <p><i>«Завтра в двадцать один ноль-ноль спрошу».</i></p>
+    <p>Я посмотрела на часы. Двадцать три пятьдесят одна.</p>
+    <p>У меня было десять минут до конца смены, ещё один приём УЗИ по просьбе коллеги, дорога, ребёнок — и ни одного знакомого слова.</p>
+    <p>Боже! Зачем мне это! Отправила ему сообщение следом…</p>
+    <blockquote>— Без знаний ты будешь только терять. Не «может быть». Будешь.</blockquote>
+    <p>Вечером наедине он спрашивал. Выучила? Не «выучила», а «объясни».</p>
+    <p>Если я объясняла красиво, но пусто, он говорил: «Это ты запомнила, умничка. А теперь просто пойми».</p>
+    <div class="quiz" data-q="q7"></div>
+    <div class="plate">Хлорка. Кафель. Женщины в шапочках</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-pool/300/420" alt="Бассейн"><span class="ph">❦</span><figcaption>Там не надо быть красивой. Там надо быть в воде.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-scooter/300/420" alt="Вечерний город"><span class="ph">❦</span><figcaption>Пятнадцать километров в день. По любви.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-snow/300/420" alt="Мокрый снег"><span class="ph">❦</span><figcaption>Петербургский снег: не падает, а висит.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 5 -->
+  <section class="chapter reveal" id="ch5" data-title="Глава пятая · Десять слов" data-days="10">
+    <div class="chnum">Глава пятая</div>
+    <h2>Десять слов</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Блокнот я купила в переходе. В клетку, за сто двадцать рублей, с серой обложкой, на которой было написано что-то про офис.</p>
+    <p>Я села в ординаторской между двумя пациентками, открыла первую страницу и вывела дату. Так, как выводят дату в истории болезни: потому что если есть дата, значит, это документ, а не мечта.</p>
+    <div class="terms"><b>Контанго</b> — фьючерс дороже спота. <b>Бэквордация</b> — фьючерс дешевле спота. <b>Спот</b> — сейчас. <b>Фьючерс</b> — потом. <b>Базис</b> — разница между ними. <b>Дюрация</b> — чувствительность цены облигации к ставке, а ещё средневзвешенный срок платежа. <b>Купон</b> — периодический процент. <b>Оферта</b> — право досрочно погасить или предъявить к выкупу. <b>Дисконт</b> — скидка. <b>Маржа</b> — разница между ценой и себестоимостью, а на бирже ещё и залог.</div>
+    <p>Я выучила их, как выучивают классификацию: не понимая, но точно.</p>
+    <p>Каждый вечер он гонял меня. Не «выучила?», а «объясни».</p>
+    <p>В перерыве мы встречались в машине у набережной, потому что у него было двадцать минут между встречами, а у меня — сорок, и это была наша арифметика.</p>
+    <p>Я объясняла красиво. Я слышала себя со стороны и наслаждалась: слова шли ровно, с правильными паузами, я даже употребила «средневзвешенный» так, как употребляют его люди, которые с ним выросли.</p>
+    <p>Он молча слушал, потом говорил: главное — не запоминать, а понять.</p>
+    <p>Я сидела и злилась на блокнот. На серую обложку. На сто двадцать рублей. Потом открывала его снова и снова пыталась понять.</p>
+
+    <h3>9. Контанго и бэквордация</h3>
+    <p>Контанго — когда фьючерс дороже спота: рынок берёт с тебя плату за то, что товар понесут за тебя во времени — хранение, деньги, ставка.</p>
+    <p>Бэквордация — когда фьючерс дешевле спота: товар нужен прямо сейчас, за «сейчас» платят премию.</p>
+    <p>Я сидела над этими двумя словами и вдруг поняла не про нефть. Про себя.</p>
+    <p>Всю жизнь я жила в бэквордации: мне нужно было всё немедленно — любовь, подтверждение, результат, — и я платила за это «сейчас» огромную премию. Он учил меня контанго: терпение стоит денег, но время работает на того, кто умеет ждать.</p>
+    <p><i>Первый финансовый термин, который вылечил мне характер.</i></p>
+    <div class="quiz" data-q="q8"></div>
+
+    <h3>10. Теория игр</h3>
+    <p>Он рассказывал про теорию игр, и я пропала.</p>
+    <p>Дилемма заключённого. Равновесие Нэша — состояние, из которого никому не выгодно выходить одному, даже если всем вместе было бы лучше. Я слушала и узнавала свою жизнь: сколько лет я находилась в равновесии, где мне было плохо, но выйти первой было страшно.</p>
+    <blockquote>— Люди не злые. Люди в стимулах. Измени стимулы — изменишь игру.</blockquote>
+    <p>Я перестала спрашивать «за что они так со мной». Я начала спрашивать: «в какую игру я играю и кто написал правила».</p>
+    <p>Оказалось, правила могу писать я. Это была самая дорогая строчка во всём курсе, и она не стоила ни рубля.</p>
+    <div class="quiz" data-q="q9"></div>
+
+    <h3>11. Мультипликаторы</h3>
+    <p>P/E. EV/EBITDA. Net Debt/EBITDA. P/B. ROIC.</p>
+    <p>Он вбил в меня главное: «дёшево» и «стоит мало» — разные вселенные.</p>
+    <p>P/E за 4 — это может быть подарок, а может быть рынок, который уже знает то, чего не знаешь ты. Долг живёт в EV, а не в P — и поэтому два одинаковых P/E могут означать две противоположные судьбы. А ROIC ниже WACC — это компания, которая усердно работает, чтобы становиться дешевле.</p>
+    <p>Я, врач, вдруг узнала знакомую логику: анализ без контекста — это не анализ. Гемоглобин без ферритина, УЗИ без анамнеза, P/E без долга. Одинаковая ошибка, разные вывески.</p>
+    <div class="quiz" data-q="q10"></div>
+
+    <h3>12. DCF</h3>
+    <p>Потом он сказал: «Теперь считай стоимость».</p>
+    <p>DCF. Дисконтированные денежные потоки. Прогноз, ставка дисконтирования, терминальная стоимость. Я считала ночами, после смен, и злилась на терминалку, которая весила в моей модели больше, чем все честные годы прогноза вместе.</p>
+    <blockquote>— Вот. Ты нашла главную ложь красивых моделей. Всё решает то, что ты придумала про «после».</blockquote>
+    <p>Я поняла: стоимость — не мнение и не картинка. Стоимость — арифметика с честно названными допущениями. И честность допущений важнее точности формулы.</p>
+    <p>В медицине так же: не тот хорош, кто уверен, а тот, кто знает границы своего знания.</p>
+    <div class="quiz" data-q="q11"></div>
+
+    <h3>13. Распечатка</h3>
+    <p>У меня была распечатка, которую я заламинировала и повесила над столом. Шпаргалка от какой-то школы Сколково, вся финансовая отчётность на одном листе, три этажа одного дома.</p>
+    <blockquote>Первый этаж — сколько заработали:<br>Выручка − Себестоимость = Валовая прибыль − Коммерческие − Административные − Общие − Прочие операционные = Операционная прибыль + Прочие доходы − Прочие расходы = Прибыль до налога − Налог = Чистая прибыль.</blockquote>
+    <blockquote>Второй этаж — чем владеем и кому должны:<br>Текущие активы + Основные средства (минус накопленная амортизация) + НМА + Долгосрочные инвестиции = Активы.<br>Кредиторка + накопленные обязательства + доходы будущих периодов + краткосрочные кредиты + долгосрочные кредиты = Обязательства.<br>Уставный + добавочный + нераспределённая прибыль − казначейские акции = Капитал.</blockquote>
+    <blockquote>Третий этаж — где деньги:<br>Чистая прибыль + амортизация + неденежные расходы − неденежные доходы = денежная прибыль. ± дебиторка, запасы, расходы будущих периодов, кредиторка, накопленные обязательства, доходы будущих периодов = OCF. − капзатраты + продажи активов ± финансовые инструменты = CFI. ± кредиты, акционерный капитал, дивиденды, проценты = CFF.<br>Деньги на начало + OCF + CFI + CFF = деньги на конец.</blockquote>
+    <p>Я смотрела на этот лист, как на анатомический атлас. И однажды он ожил.</p>
+
+    <h3>14. «Где деньги?»</h3>
+    <p>Он спросил меня об этом в четверг, в половине одиннадцатого вечера, когда я только сняла халат.</p>
+    <p class="dial">— Компания показала прибыль. Почему на счёте пусто?</p>
+    <p>Я начала говорить про кризис, про рынок, про курс. Он молчал. Я замолчала. И вдруг услышала себя со стороны — я говорила как пациентка, которая объясняет, почему она не пила таблетки.</p>
+    <p class="dial">— Дебиторка, — сказала я. — Мы отгрузили, признали выручку, а денег не получили. Прибыль есть, кассы нет. И ещё запасы: мы купили на склад, деньги ушли, а расход придёт потом.<br>— Хорошо, — сказал он.</p>
+    <p>…Через неделю мы гуляли по набережной, и он спросил, почему фьючерс на нефть дороже нефти сегодня.</p>
+    <p>Я начала мямлить про хранение. Про танкеры, про резервуары, про страховку — я добросовестно выучила всё, что пишут в первых абзацах.</p>
+    <p class="dial">— Про время, — сказал он. — Рынок берёт плату за то, что понесёт груз за вас. Хранение, деньги, риск. Это контанго. А если товар нужен всем немедленно — за «немедленно» платят премию. Это бэквордация.</p>
+    <p>Гранит. Ветер с Невы. Вода всегда темнее неба.</p>
+    <p>Я смотрела на чёрную воду и вдруг поняла не про нефть.</p>
+    <p>Всю жизнь я жила в бэквордации. Мне нужно было всё сразу: любовь, подтверждение, результат, ответ на звонок. Немедленно. И я платила за это «немедленно» огромную премию — деньгами, годами, собой. Красные цифры в приложении были не убытком. Они были премией за то, что я не хотела ждать.</p>
+    <p class="dial">— Я поняла, — сказала я.<br>— Что?</p>
+    <p>Я не смогла сказать. Мне было стыдно и слишком лично, и я стояла у воды в своём пальто, и мне казалось, что если я произнесу это вслух, он услышит, как во мне что-то переставляется, как позвонок.</p>
+    <p>Макс не требовал. Он умел не требовать там, где ответ уже пошёл.</p>
+
+    <h3>15. Очередное задание, оглавление</h3>
+    <p>Потом он сказал слово, которого я не знала: MBA.</p>
+    <p>До этого момента я думала, что менеджер — это продавец. Я, врач, всерьёз полагала, что управлять — значит уговаривать.</p>
+    <p class="dial">— Найди учебник. Выпиши содержание.</p>
+    <p>Я выписала. От руки. И это был первый раз, когда я увидела знание как карту, а не как кучу.</p>
+    <p>Финансовый менеджмент. Операционный. Стратегический. Отраслевой. Стохастика. Юнит-экономика. Корпоративные стратегии. Миссии. Как ставят стратегические цели — и чем цель отличается от мечты. Метрики. KPI.</p>
+    <p class="dial">— Теперь иди по порядку, — сказал он.</p>
+    <p>Я пошла. Я до сих пор иду.</p>
+    <p>Почти каждый день, когда у него было свободное время, он устраивал мне экзамен.</p>
+    <p>Вопрос — ответ. Вопрос — ответ. Иногда десять вопросов, иногда тридцать. Интернет разрешён — он специально разрешал, и это было самое хитрое в его педагогике: когда можно найти ответ, но времени мало, видно, кто понимает, а кто ищет.</p>
+    <p>Я боялась опозориться так, как не боялась ни одной защиты, ни одного консилиума. У меня потели ладони. Я путала EBIT и EBITDA. Один раз сказала «дюрация — это срок до погашения» и услышала тишину, которая была хуже крика.</p>
+    <blockquote>— Не знаю — тоже ответ. Только дорогой. Незнание стоит денег, а притворство — репутации.</blockquote>
+    <p>С тех пор я говорю «я не знаю, я проверю» — и это одна из самых сильных фраз в моём профессиональном арсенале.</p>
+    <p>Потом было зеркало.</p>
+    <p class="dial">— Тебе нужен лексикон, — сказал он. — Ты умная, но говоришь как человек, который извиняется за то, что говорит.</p>
+    <p>Задание было зверское: заучивать его интервью наизусть. Перед зеркалом. Каждую фразу — по сотне раз.</p>
+    <p>Я стояла в ванной, с зубной щёткой в стакане вместо микрофона, и повторяла. Сначала как попугай. Потом — и это было волшебство — я начала слышать, где он делает паузу. Где снижает голос, чтобы его услышали внимательнее. Где не отвечает сразу, потому что пауза — тоже часть ответа.</p>
+    <p>Однажды в дверях появился Димка.</p>
+    <p class="dial">— Мам, ты с кем разговариваешь?<br>— С собой.<br>— А почему ты так говоришь? Ты обычно так не говоришь.</p>
+    <p>Он ходил за мной как хвостик и так смешно повторял за мной экономические термины.</p>
+    <p>Через месяц я поймала себя на том, что говорю с заведующей его интонацией. Не словами — дыханием. Она перестала перебивать меня на середине фразы, и я тогда списала это на её характер.</p>
+    <p><b>Это был не её характер. Это была моя пауза.</b></p>
+    <p>У него было правило, которое я потом украла и применяю к пациенткам.</p>
+    <blockquote>— Объясни так, чтобы понял человек не из профессии. Если не можешь — ты не понял.</blockquote>
+    <p>Я объясняла ему дисконтирование через беременность: сегодняшний рубль и рубль через год — это как «сейчас» и «потом», между ними ставка, риск и время. Я объясняла амортизацию через износ датчика. Объясняла юнит-экономику через приём: сколько стоит привести пациентку, сколько она приносит, сколько остаётся после того, как оплачены врач, кабинет, расходники. CAC, LTV, contribution margin — на языке женской консультации.</p>
+    <p>Он смеялся и говорил: «Вот теперь это твоё».</p>
+    <p><i>Знание становится твоим только в тот момент, когда ты можешь его понять и отдать.</i></p>
+    <p>Он устроил мне экзамен, который я помню как роды: долго, страшно, и потом невозможно поверить, что это сделала ты.</p>
+    <p>Компания. Отчётность за три года. Задание: собрать три отчёта, посчитать мультипликаторы, построить DCF, назвать допущения, дать вердикт и защитить его.</p>
+    <p class="dial">— В каком формате?<br>— В трёх формах. Прибыли и убытки, движение денег, баланс. И свяжите их между собой. Если они не сходятся — вы не считаете, вы фантазируете.</p>
+    <p>Я открыла первый файл в электричке, между Заневским постом и городом, и через двадцать минут поняла, что не знаю, где взять цифру, которая соединяет одно с другим.</p>
+    <p><b>Баланс не сходился.</b></p>
+    <div class="plate">Блокнот в клетку. Сто двадцать рублей. Переход</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-notebook/300/420" alt="Блокнот в клетку"><span class="ph">❦</span><figcaption>Если есть дата — это документ, а не мечта.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-car/300/420" alt="Машина у набережной"><span class="ph">❦</span><figcaption>Двадцать минут и сорок. Наша арифметика.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-mirror/300/420" alt="Зеркало и щётка"><span class="ph">❦</span><figcaption>Зубная щётка вместо микрофона. По сотне раз.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 6 -->
+  <section class="chapter reveal" id="ch6" data-title="Глава шестая · Нормально" data-days="5">
+    <div class="chnum">Глава шестая</div>
+    <h2>Нормально</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Сегодня семнадцатое декабря, двадцать три сорок, и до разбора тридцать два часа. На столе — Соколова. В ноутбуке — компания, которой уже нет в том виде, в каком она была тогда.</p>
+    <p>Я считаю её четвёртый год. Не потому что нужна она. Потому что в тот вечер я впервые в жизни довела три формы до сходимости, и с тех пор знаю: если сходится у компании, сойдётся и у женщины.</p>
+    <p>Четыре ночи.</p>
+    <p>Первый я потратила на то, чтобы выписать всё в столбик, как выписывают назначения. Выручка. Себестоимость. Валовая. Коммерческие. Административные. Общие. Прочие операционные. Операционная. Прочие доходы. Прочие расходы. Прибыль до налога. Налог. Чистая.</p>
+    <p>Я делала это с удовольствием, потому что это было похоже на мою работу: сначала описать, что видишь, потом думать.</p>
+    <p>Второй вечер я строила денежные потоки. Чистая прибыль плюс амортизация плюс неденежные расходы минус неденежные доходы, плюс-минус изменения в дебиторке, в запасах, в расходах будущих периодов, в кредиторке, в накопленных обязательствах. Операционный поток. Потом капитальные затраты, покупки нематериальных, деньги от продажи активов — инвестиционный. Потом кредиты, проценты, акционерный капитал, дивиденды — финансовый.</p>
+    <p>И деньги на начало плюс все три потока должны были дать деньги на конец.</p>
+    <p>Не давали.</p>
+    <p><b>Минус сорок два миллиона. Ровно, красиво, издевательски.</b></p>
+    <p>Я сидела на полу у батареи, обняв колени, и думала очень спокойно, как думают перед обмороком: он ошибся во мне. Сейчас это выяснится. Он посмотрит на мои три формы, увидит дырку в сорок два миллиона и поймёт, что перед ним не мыслитель, а женщина, которая выучила слова и надела их поверх халата.</p>
+    <p>Я плакала один раз. Недолго, просто всхлипнула от бессилия.</p>
+    <p>Потом встала и пошла проверять строку за строкой — потому что в медицине меня научили одному: если картина не сходится, ищи не болезнь, ищи свою ошибку.</p>
+    <p>Я нашла её в половине двенадцатого.</p>
+    <p><b>Проценты по кредитам.</b></p>
+    <p>Я учла их дважды. Один раз — в прочих расходах, там, где им и место в отчёте о прибылях и убытках. И второй раз — в финансовом потоке, отдельной строкой, потому что в таблице, которую мне прислали, они там были напечатаны. И я, добросовестная ученица, посчитала и там, и там.</p>
+    <p>Деньги ушли дважды. Их не было в двух местах одновременно — они были в одном, а я списала их два раза.</p>
+    <p>Детская, смешная ошибка. Сорок два миллиона, из-за которых я почти сдалась.</p>
+    <p>Я села и захохотала. Одна, в кухне, в половине двенадцатого, с распечаткой в руках. Димка спал за стеной. Чайник шумел. Баланс сошёлся до рубля, и это было самое красивое зрелище, которое я видела за год — красивее Невы, красивее себя в новом платье.</p>
+    <p>У меня получилось в четверг.</p>
+    <p>Он слушал, не перебивая. Я говорила двадцать минут: что за компания, что я вижу в динамике, какие взяла допущения и почему именно эти, где я не уверена, что я считаю риском, а что — просто шумом. Я назвала вердикт. Я назвала цену, при которой купила бы, и цену, при которой не купила бы ни за что.</p>
+    <p>Он задал три вопроса.</p>
+    <p>Первый — про то, откуда я взяла ставку дисконтирования. Я ответила.</p>
+    <p>Второй — про дебиторку: почему я решила, что её рост — это продажи, а не проблема. Я ответила и добавила, что могу ошибаться, и что проверю по кварталам.</p>
+    <p>Третий был не про компанию.</p>
+    <blockquote>— Что вы будете делать, если это упадёт вдвое?</blockquote>
+    <p>Я посмотрела на него и сказала:</p>
+    <p class="dial">— Докуплю, если вердикт не изменится. И не докуплю, если изменится. Цена — не аргумент. Аргумент — компания.</p>
+    <p>Он молчал.</p>
+    <p>Пауза была длиной в четыре секунды. Я знаю, потому что считала. Я всегда считаю его паузы, как считаю паузы между сокращениями — это единственная привычка, которую он мне не прививал, она у меня была до него, из десяти лет практики.</p>
+    <p class="dial"><b>— Нормально, — сказал он.</b></p>
+    <p>Я знаю его шкалу. «Нормально» — это высшая оценка, которую он выдаёт. Выше не бывает. Выше — только тишина, в которой он смотрит и не говорит ничего, и от этой тишины у меня до сих пор дрожат руки.</p>
+    <p>Я вышла на улицу, меня переполняло.</p>
+    <p>Это было не «он меня похвалил».</p>
+    <p>Это было: я довела до сходимости то, что не моё. Чужую компанию, чужие деньги, чужую жизнь — и она сошлась. Значит, я умею.</p>
+    <p>В наушниках — «Хулиномика» Алексея Маркова, где матом объясняют то, что учебники объясняют скучно. Потом Лефевр, «Воспоминания биржевого спекулянта», 1923 год, человек, чьё имя было не его именем. Я слушала и понимала: за сто лет не изменилось ничего, потому что не изменилась человеческая природа.</p>
+    <p>Он велел вечером поискать истории успеха и начать заучивать имена. Не восхищаться — разбирать.</p>
+    <p>Кто, в каком году, какой актив, почему именно тогда, что было у него, чего не было у других: доступ, издержки, время сделки, терпимость к неопределённости. Я с интересом выписывала фамилии и рядом — механику.</p>
+    <p>И постепенно «повезло» превратилось в «совпали четыре условия, три из которых можно было создать».</p>
+    <p>Я перестала верить в чудо и поверила в конструкцию. Это, кстати, не сделало жизнь скучнее. Наоборот: конструкция — это то, что можно повторить.</p>
+    <p>А вот здесь я начала понимать, чему он меня учил на самом деле.</p>
+    <p>Я наношу на шейку матки раствор уксусной кислоты — и жду. И то, что было невидимым, проявляется: ацетобелый эпителий, мозаика, пунктация, зона трансформации. Патология не появляется из ниоткуда — она была всегда. Просто нужен был реагент и терпение.</p>
+    <p><b>Он учил меня наносить реагент на компанию.</b></p>
+    <p>Отчётность — это ткань. Денежный поток — это проявление. Долг — это то, что не видно при обычном осмотре. Мультипликатор — это увеличение. И точно так же, как в кольпоскопии, здесь нельзя ставить диагноз по одной картинке: нужна динамика, нужны разные растворы, нужен опыт.</p>
+    <p>Я не сменила профессию. Я расширила область видимости.</p>
+    <p>И ещё: УЗИ — единственный метод, где врач видит живое движение, а не фотографию. Я не фотограф. Я свидетель. Он сделал меня свидетелем ещё и в финансах — я больше не смотрю на скриншоты котировок, я смотрю на процесс.</p>
+    <div class="quiz" data-q="q12"></div>
+    <div class="plate">Баланс сошёлся до рубля</div>
+
+    <div class="stamp"><span>18 декабря</span><span class="dots" data-passed="5"></span><span>осталось пять дней · пятьдесят слов</span></div>
+    <p>В восемь ноль-ноль в кабинете стояло трое (женщина от страховой, мужчина из комитета и ещё один, который не представился и всё записывал) и один запах — хлорка, мандарины, чужой кофе в бумажных стаканах.</p>
+    <p class="dial">— Персональные данные вне контура, — говорит женщина. — Это серьёзно.<br>— Да, — говорю я. — Поэтому у меня нет персональных данных вне контура.</p>
+    <p>Я кладу на стол журнал. Код вместо фамилии. Ключ соответствия — в сейфе медархива, доступ по журналу выдачи, каждая выдача с датой и подписью. Согласия на обработку — в карте. Опись — в двух экземплярах, второй с их подписью от двадцать первого декабря.</p>
+    <p>Она листает долго.</p>
+    <p class="dial">— Кто вас учил так вести документацию?<br>— Один человек, — говорю я. — Он не врач.</p>
+    <p>Мужчина из комитета хмыкает. Тот, кто не представился, впервые поднимает глаза.</p>
+    <p>Я говорила одиннадцать минут. Я подготовила одиннадцать минут, потому что двенадцать — это уже доклад, а доклад на разборе слушают иначе: снисходительно.</p>
+    <p>Я показываю цитологию: AGC, атипичные железистые клетки. Я показываю тип ВПЧ: восемнадцатый. Я показываю протокол кольпоскопии: зона трансформации третья, граница не визуализируется, осмотр неудовлетворительный.</p>
+    <p class="dial">— Восемнадцатый тип не выходит на поверхность, — говорю я. — Он живёт в канале. Мы его не видим не потому, что его нет. Мы его не видим потому, что смотрим не туда.<br>— Это по вашим данным? — спрашивает Пётр Андреевич.<br>— Двести семнадцать случаев. Девятнадцать — с удовлетворительной кольпоскопией и плохой гистологией. Четыре — аденокарцинома in situ. Все четыре пропущены на этапе осмотра. Все четыре найдены в канале.<br>— Ваша личная выборка.<br>— Да, — говорю я. — Другой у меня нет. Я её собрала.</p>
+    <p>Он улыбается уголком рта, и я понимаю, что это «личная» он произнёс как «домашняя». Как «варенье, которое вы принесли на кафедру».</p>
+    <p>Голосуют быстро. Никакой гипердиагностики, она непозволительна.</p>
+    <p>Шесть месяцев наблюдения. Повторная цитология. Явка в апреле.</p>
+    <p>Я продолжаю стоять.</p>
+    <p class="dial">— Внесите в протокол моё особое мнение, — говорю я. — Дословно. И дату.</p>
+    <p>В комнате становится очень тихо. Тишина — не уважительная и не неловкая. Особое мнение на разборе не пишут. Особое мнение пишут, когда собираются потом с ним жить.</p>
+    <p class="dial">— Вы понимаете, что это будет в документе? — спрашивает Ирина Львовна.<br>— Для этого и нужны документы.</p>
+    <p>Пётр Андреевич смотрит на меня долго. Потом пожимает плечом.</p>
+    <p class="dial">— Пишите, — говорит он. — На здоровье.</p>
+    <p>Ковалёв сидит через два стула и не поднимает глаз. У него новые часы — я замечаю это машинально, как замечаю сосудистый рисунок. Новые часы и старый ремень. Ремень перетянут на новую дырку.</p>
+    <p>Я знаю этот признак. Так худеют не в спортзале.</p>
+    <p><b>Я всегда опаздывала.</b></p>
+    <p>Он ждал, посматривая на часы. Я подбегала — запыхавшаяся, с растрёпанными волосами, с извинениями, которые застревали в горле. Он качал головой и улыбался так, что в груди становилось тепло и стыдно одновременно.</p>
+    <p>А потом мы шли. Гранит, ветер с Невы, огни фонарей, вода, которая всегда темнее, чем небо. Мы целовались у всех на виду, и нам было плевать на прохожих. Его рука на моей талии — и я была не просто женщиной, я была героиней.</p>
+    <p>Он научил меня ценить минуту — тем, что тратил свои минуты на ожидание меня. Я до сих пор прихожу вовремя. Не потому, что дисциплина. Потому что я помню, как выглядит человек, который ждёт.</p>
+    <div class="plate">Он научил меня ценить минуту — тем, что тратил свои минуты на ожидание меня</div>
+
+    <h3>26. Фагот</h3>
+    <p>Потом мы ловили такси и ехали в театр, где он играл с оркестром.</p>
+    <p><b>Максим играл на фаготе.</b></p>
+    <p>В тот вечер четыре года назад я сидела в первом ряду Мариинского и держала на коленях программку, как держат результат анализа, который ещё не расшифровала.</p>
+    <p>Фагот — это два с половиной метра деревянной трубки, сложенные вдвое, и двойная трость, которую надо смочить, прежде чем она заговорит. Я узнала это за неделю до концерта, потому что я не умею приходить на что-то, не подготовившись: я посмотрела четыре видео, прочитала две статьи и выучила слово «контрафагот» — просто чтобы оно у меня было.</p>
+    <p>Его почти не слышно как соло. Он не блестит. Он не берёт верхних нот, от которых публика ахает и потом пишет в соцсетях.</p>
+    <p><b>Он держит низ.</b></p>
+    <p>Я сидела и слушала, и на восемнадцатой минуте поняла физически, грудной клеткой: вот этот бархатный, тёмный звук — это не сопровождение. Это пол. Убери его — и всё, что сверху, повиснет в воздухе и осыплется. Скрипки будут визжать. Флейты будут пищать. Здание осядет.</p>
+    <p>Я смотрела на человека, который держит на себе весь оркестр и при этом не выходит на поклон первым.</p>
+    <p>У меня в груди было так плотно от гордости, что я держала программку двумя руками, чтобы не выдать дрожь.</p>
+    <p>Он был не просто мой наставник. Он был моя судьба. Я знала это с точностью датчика.</p>
+    <p>Аплодисменты. Встают. Кричат «браво» с балкона. Дирижёр указывает рукой на группы: скрипки, виолончели, деревянные.</p>
+    <p>Деревянные встают.</p>
+    <p><b>Стул фагота пустой.</b></p>
+    <p>Я вижу его отчётливо: пустой стул, пюпитр, ноты, брошенная на спинку чёрная куртка. Инструмента нет. Значит, он ушёл не на пять минут. Он ушёл с футляром.</p>
+    <p>Я вышла к служебному входу, потому что у меня были цветы — глупые, огромные, белые хризантемы, купленные у метро, — и потому что я ещё не знала, что есть двери, к которым не подходят.</p>
+    <p>Он стоял у чёрной машины. Пальто нараспашку, футляр в левой руке. Рядом — мужчина в короткой куртке, с папкой. Не музыкант. У музыкантов другие руки.</p>
+    <p>Он говорил быстро и тихо, и я не слышала слов, но я видела плечи. У него были плечи человека, который держит низ за трёх.</p>
+    <p>Он поднял голову и увидел меня.</p>
+    <p>Я шагнула вперёд — на два шага, с хризантемами, как идиотка, как женщина из лифта.</p>
+    <p>Он поднял руку. Не помахал. Показал ладонь: стой.</p>
+    <p>И сел в машину.</p>
+    <p>Телефон завибрировал, когда я стояла на снегу с цветами, которые начали замерзать в целлофане.</p>
+    <blockquote>«Сегодня не могу. Всё нормально».</blockquote>
+    <p>Я читала эти четыре слова и чувствовала, как во мне включается профессиональное, холодное, спокойное.</p>
+    <p>«Всё нормально» — это первая фраза, в которой он мне соврал.</p>
+    <p>Я узнала её мгновенно. Я сама говорю её пациенткам по двадцать раз в неделю.</p>
+    <div class="plate">Он держит низ</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-theatre/300/420" alt="Мариинский театр"><span class="ph">❦</span><figcaption>Первый ряд. Программка двумя руками.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-bassoon/300/420" alt="Пустой стул в оркестре"><span class="ph">❦</span><figcaption>Деревянные встают. Стул фагота пустой.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-flowers/300/420" alt="Белые хризантемы на снегу"><span class="ph">❦</span><figcaption>Цветы, которые начали замерзать в целлофане.</figcaption></figure>
+    </div>
+
+    <div class="stamp"><span>19 декабря, ночь</span><span class="dots" data-passed="6"></span><span>осталось четыре дня · сорок слов</span></div>
+    <p>Круглосуточный копицентр на Гороховой пахнет горячим пластиком и растворимым кофе. Парень за стойкой называет меня «шеф» и не смотрит в бумаги. Это лучшее, что случалось со мной за неделю.</p>
+    <p>Двести семнадцать протоколов. Я раскладываю их по годам, снимаю степлеры, кладу в лоток. Аппарат тянет лист, вспыхивает зелёным, выплёвывает копию — и я чувствую то же, что чувствую, когда датчик наконец находит нужное сечение.</p>
+    <p>Опись я делаю в таблице. Номер. Дата. Обезличенный код. Тип исследования. Заключение. Исход.</p>
+    <p>Восемь столбцов. Как в той распечатке, которая приклеена скотчем внутри крышки коробки: сначала описать, что видишь, потом считать, потом думать. Люди думают, что аналитика — это про озарение. Аналитика — это про то, что у тебя есть столбец «исход» и ты его не поленился заполнить.</p>
+    <p>В два часа ночи я дохожу до строки 114 и останавливаюсь.</p>
+    <p>Но об этом — через страницу. Сначала мне нужно вспомнить один ужин, потому что без него я бы в ту ночь сделала глупость.</p>
+    <p><b>Я стала ходить на врачебные конференции в дорогие рестораны.</b></p>
+    <p>Сначала стеснялась до ужаса.</p>
+    <p>А потом посмотрела: профессора, доктора наук, заведующие — все едят ножом и вилкой, спокойно, не спеша, и никто не рождается с этим знанием. Все когда-то научились.</p>
+    <p>«Отель Европа». «Гельвеция». «Астория». «Космос». «Новотель» на Маяковской. «Амбассадор». «Хилтон». Лахта Центр. Сервировка, приборы, вода, свет, дорогие блюда, которые надо есть медленно.</p>
+    <p>Врачебная конференция, вечерний банкет, столы на двадцать человек, и приборы, которых больше, чем пальцев.</p>
+    <p>Я села и в течение сорока секунд поняла, что не знаю, что делать с тремя вилками.</p>
+    <p>Слева три. Справа два ножа и ложка. Сверху бокал для воды, бокал для белого, бокал для красного — и я не понимала, зачем человеку столько воды.</p>
+    <p>Я взяла ту, что лежала ближе.</p>
+    <p>Пожилой профессор напротив — доктор наук, человек с руками, которые спасли больше людей, чем я видела за жизнь, — посмотрел на мой прибор, потом на рыбу, потом снова на меня.</p>
+    <p>И незаметно поменял свои приборы местами.</p>
+    <p><b>Так, чтобы моя ошибка стала его выбором.</b></p>
+    <p class="dial">— Все когда-то учились, — сказал он тихо. — Ешьте. Остынет.</p>
+    <p>Я до сих пор помню, как у меня отпустило плечи. Не «стало легче» — именно отпустило, физически, как отпускает после того, как вправишь вывих.</p>
+    <p>Через два стола мужчина в костюме без галстука наклонился ко мне:</p>
+    <p class="dial">— А вы, простите, чья? Он вас привёз?</p>
+    <p>Вопрос был не про логистику. Вопрос был про собственность.</p>
+    <p>Я поставила вилку. Правильную.</p>
+    <p class="dial">— Я сама приехала, — сказала я.</p>
+    <p>Он усмехнулся и отвернулся, и мне было плевать, потому что в тот момент я поняла главное правило этого стола, и оно оказалось не про приборы.</p>
+    <p>Максим сказал мне это позже, в машине, когда я спросила, зачем вообще нужны все эти вилки, если рыба одинаковая.</p>
+    <blockquote>— Этикет — не про превосходство. Этикет — про то, чтобы другим не было неловко рядом с тобой. Тот, кто тычет в чужую вилку, — не аристократ. Он просто плохо воспитан и нашёл себе оправдание.</blockquote>
+    <p>Я записала это в блокнот на следующий день. Между «офертой» и «дисконтом».</p>
+    <p>Оно пригодилось мне в больнице больше, чем половина фармакологии.</p>
+    <p>В два часа десять минут я дописываю опись до строки 114.</p>
+    <div class="terms">№114. 12 ноября. Соколова А. В. Кольпоскопия. Неудовлетворительная. TZ3. Рекомендация: диагностическая эксцизия с исследованием канала.</div>
+    <p>Я встаю, иду к первой коробке, вынимаю папку «ноябрь» и листаю.</p>
+    <p>Сто двенадцать. Сто тринадцать. Сто пятнадцать.</p>
+    <p>Я листаю обратно. Медленно, как листают, когда очень хотят, чтобы это была своя невнимательность.</p>
+    <p>Сто двенадцать. Сто тринадцать. Сто пятнадцать.</p>
+    <p>Я перекладываю всю коробку на пол копицентра. Парень за стойкой поднимает голову.</p>
+    <p class="dial">— Потеряли?<br>— Проверяю, — говорю я.</p>
+    <p><b>В описи была строка.<br>В коробке не было листа.</b></p>
+
+    <div class="stamp"><span>19 декабря</span><span class="dots" data-passed="6"></span><span>осталось четыре дня · сорок слов</span></div>
+    <p>Журнал выдачи хранится в архиве, в шкафу, который никто не запирает, потому что кому нужны чужие протоколы.</p>
+    <p>Я нахожу декабрь за восемь минут.</p>
+    <div class="terms">10.12. Папка «ноябрь», л. 108–121. Ковалёв Д. С. Для сверки. Подпись.</div>
+    <p>Я фотографирую страницу. Дважды — общим планом и крупно, чтобы читалась дата и подпись. Кладу журнал на место ровно так, как он лежал.</p>
+    <p>И не звоню ему.</p>
+    <p>Не потому что благородная. Потому что я четыре года училась у человека, который задавал один и тот же вопрос: что вы будете делать, если это упадёт вдвое? И я знала: если позвонить сейчас, я получу не информацию, а его страх. Страх — это шум. Мне нужна была выборка.</p>
+    <p>Я вышла на улицу, и в наушниках заиграло то, что теперь навсегда его, и мне стало смешно и страшно одновременно, потому что я поняла: я делаю то, чему он меня научил, против того, что он мне оставил.</p>
+    <p>Приглашение пришло в чат за девять дней.</p>
+    <blockquote>НОВЫЙ ВЫЗОВ!!! Корпоративное мероприятие в стрелковом клубе. Контроль над ситуацией. Концентрация, фокус, уверенность. Выйти за рамки привычного мира)))</blockquote>
+    <p>Я прочитала его четыре раза. Я, врач ультразвуковой диагностики, у которой в сумке лежит датчик стоимостью в мою первую машину, должна была идти стрелять.</p>
+    <p>Я написала: «Зачем?»</p>
+    <p>Он ответил: «Потому что ты боишься громкого».</p>
+    <p>Это было попадание в десятку до выстрела.</p>
+    <p>Я, врач, стояла на рубеже и училась дышать. Вдох — половина — выдох — пауза — и только потом палец. Между двумя ударами сердца. Тишина внутри важнее мишени снаружи.</p>
+    <p>Рубеж. Наушники. Запах масла и холодной стали. Инструктор — сухой мужчина лет пятидесяти, у которого не было ни одного лишнего движения.</p>
+    <p class="dial">— Дышите, — сказал он. — Вдох. Половина. Выдох. Пауза.</p>
+    <p>Я стояла и не могла попасть в этот ритм, потому что у меня в голове шёл приём: в двенадцать тридцать пациентка с кровотечением, в четырнадцать — кольпоскопия, в шестнадцать — созвон с заведующей.</p>
+    <p class="dial">— Вы дёргаете, — сказал инструктор. — Не тяните. Отпустите.</p>
+    <p>И тогда я узнала движение.</p>
+    <p>Так я работаю. Так я держу датчик, когда сосуд идёт близко и надо не дрогнуть. Так я веду кольпоскоп: наношу раствор и жду. Не спешу. Не подгоняю. Дожидаюсь, пока проявится.</p>
+    <p><b>Вдох. Половина. Выдох. Пауза.<br>Между двумя ударами сердца.<br>Палец сам.</b></p>
+    <p>Я сняла наушники и посмотрела на мишень, и у меня в груди стало очень тихо.</p>
+    <p>Восемь. Девять. Десять. Десять. Девять.</p>
+    <p>Артур, менеджер из инвестбанка, который стрелял до меня и громко объяснял всем, что у него дома есть ружьё, попал на семь и три раза мимо.</p>
+    <p class="dial">— Нормально, — сказал Максим.</p>
+    <p>Я обернулась к нему, и он смотрел не на мишень. Он смотрел на моё лицо.</p>
+    <p class="dial">— Запомни его, — сказал он.<br>— Что?<br>— Твоё лицо сейчас. Я хочу, чтобы ты запомнила это ощущение ликования. Оно тебе понадобится.</p>
+    <p>Я засмеялась — потому что мне было тридцать с лишним, потому что я только что попала в десятку, потому что у меня впервые за год не болела шея.</p>
+    <p>Он достал из внутреннего кармана конверт. Обычный, белый, без надписи.</p>
+    <p class="dial">— Пять имён, — сказал он. — Телефоны. Порядок важен. Если меня не будет — звони сверху вниз. Не пиши в мессенджеры. Просто звони.</p>
+    <p>Я открыла. Пять строк его почерком — того самого, узкого, с наклоном влево, который я узнаю на любой салфетке.</p>
+    <p>И шестая строка.</p>
+    <p><b>6. Вы.</b></p>
+    <p>Я засмеялась.</p>
+    <p>Он не засмеялся.</p>
+    <p>И тогда я впервые в жизни испугалась не за себя.</p>
+    <div class="quiz" data-q="q13"></div>
+    <div class="plate">Восемь. Девять. Десять. Десять. Девять</div>
+
+    <div class="stamp"><span>20 декабря</span><span class="dots" data-passed="7"></span><span>осталось три дня · тридцать слов</span></div>
+    <p>Сегодняшние десять слов я выписываю в приёмном покое, ожидая, пока освободится кабинет УЗИ, и только вечером понимаю, что все они — про одно.</p>
+    <div class="terms"><b>Restructuring</b> — реструктуризация. <b>Forbearance</b> — отсрочка по требованию кредитора. <b>Collateral</b> — залог. <b>Foreclosure</b> — обращение взыскания. <b>Auction</b> — торги. <b>Grace period</b> — льготный период. <b>Covenant breach</b> — нарушение ковенант. <b>Debt service</b> — обслуживание долга. <b>Negative equity</b> — отрицательный капитал. <b>Deficiency</b> — непокрытый остаток.</div>
+    <p><b>Десять слов про то, как разоряются люди.<br>Ни одного про то, как их спасают.</b></p>
+    <p>Я смотрю на страницу и думаю: язык честнее нас. Он выдаёт то, что мы действительно думаем, ещё до того, как мы это сформулировали.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-copy/300/420" alt="Копицентр ночью"><span class="ph">❦</span><figcaption>Гороховая. Горячий пластик. «Шеф».</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-target/300/420" alt="Мишень"><span class="ph">❦</span><figcaption>Тишина внутри важнее мишени снаружи.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 7 -->
+  <section class="chapter reveal" id="ch7" data-title="21–23 декабря · Осталось два дня" data-days="2">
+    <div class="chnum">Двадцать один — двадцать три декабря</div>
+    <h2>Осталось два дня. Двадцать слов</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>В десять ноль-ноль я кладу на стол Ирине Львовне копию описи и коробку копий.</p>
+    <p class="dial">— Оригиналы у меня, — говорю я. — Опись в двух экземплярах. Подпишите, пожалуйста, приём с указанием количества листов.<br>— Вы как нотариус, — говорит она.<br>— Я как врач, который однажды будет объяснять, откуда у него цифры.</p>
+    <p>Она подписывает. Ставит дату. И, не поднимая глаз, говорит очень тихо:</p>
+    <p class="dial">— Ковалёв брал папку. Ты в курсе?<br>— В курсе.<br>— Он не такой.<br>— Я знаю, — говорю я. — Он в ипотеке под двадцать три.</p>
+    <p>Она поднимает голову. Мы смотрим друг на друга две секунды, и в этих двух секундах происходит больше, чем за весь пятничный разбор.</p>
+    <p class="dial">— Понятно, — говорит она.</p>
+    <p>И больше ничего. Но я выхожу с ощущением, что у меня появился второй фронт, и на нём кто-то уже занял позицию.</p>
+    <p>В ординаторской, между двумя пациентками, я открываю приложение и покупаю Сбер.</p>
+    <p><b>Двести восемьдесят шесть. Шестьсот тысяч.</b> Вся свободная наличность, которую я держала на накопительном.</p>
+    <p>Я нажимаю «купить» и сижу с телефоном в руке, и мне спокойно. Не потому что я знаю будущее. Потому что я знаю, что цена — не аргумент. Аргумент — компания.</p>
+    <p>Это единственное наследство, которое нельзя отнять по суду.</p>
+    <p>А в июле я ехала в электричке и почти сходила с ума.</p>
+    <p>Три часа до конца последнего дня покупки под дивиденды. Я неделю думала про Сбер. Он падал почти две недели, ровным, тупым, обидным падением, и я ждала — не «дна», я не умею ловить дно, — я ждала, когда мне станет понятно, что цена перестала быть аргументом.</p>
+    <p>И тут график проваливается. Резко, вертикально, как падает давление.</p>
+    <p>Я начинаю переводить из СПБ Банка в Сбер Онлайн. Триста тысяч. Лимит, страх, привычка — я не перевожу большие суммы одним движением, я режу их, как режут наркоз на дозы.</p>
+    <p>Нажимаю «перевести». Сеть пропадает.</p>
+    <p>Электричка идёт через мёртвую зону, потом связь возвращается, потом снова исчезает. Я сижу с телефоном, поднятым к окну, как поднимают руку, чтобы поймать сигнал на даче, и женщина напротив смотрит на меня с сочувствием.</p>
+    <p>Перевод. Купить. Перевод. Купить.</p>
+    <p>Пять раз по триста.</p>
+    <p>На пятом экране висит «проверьте соединение», и я говорю вслух, в тамбуре, тихо, но с чувством:</p>
+    <p class="dial">— Ну пожалуйста.</p>
+    <p>Мимо идут сосны. Пахнет мандаринами и мокрыми шубами — в электричке всегда одинаково, в июле и в декабре.</p>
+    <p>И я вспоминаю Ozon.</p>
+    <p>Как я купила его на всё, что было. Как началась СВО, санкции, блокировка расписок, перевод в незнакомый Кит Финанс. Полтора года я не могла даже видеть эти бумаги в приложении — они лежали мёртвым грузом в серой строке, и я думала: ну всё, это плата за то, что я не понимала, что покупаю.</p>
+    <p>А потом перевод состоялся, и я открыла счёт, и они выросли в пять раз.</p>
+    <p>Он рассказывал мне тогда про М.Видео. Как купил, когда на них все забили, и как продавал, когда они выросли в несколько раз. Не как хвастался — как объяснял механику: паника — это не информация. Паника — это скидка за чужой страх.</p>
+    <p>Я была спокойна именно из-за этих его рассказов. Не из-за веры в него. Из-за того, что он дал мне прецеденты.</p>
+    <p>Последние триста уходят, когда поезд выходит из зоны.</p>
+    <p>Я купила на всё. На всю подушку. И почувствовала не страх — тишину.</p>
+    <p>В воскресенье, на внебиржевых торгах, Сбер вырос на девять процентов. В понедельник — ещё. Потом восстановился, потом ещё плюс полтинник.</p>
+    <p>Я продала на третий день, на пике, и меня трясло так, что я вышла из ординаторской в коридор, чтобы никто не видел.</p>
+    <p>И вот что было изящно.</p>
+    <p>Я продала бумагу — и осталась с дивидендом. Потому что право на дивиденд остаётся у того, кто был в реестре, а не у того, кто держит акцию сегодня. Т+1. Я успела рассчитаться. Я знала это заранее, потому что он однажды заставил меня объяснить разницу между датой сделки и датой расчётов три раза подряд, пока я не перестала путать.</p>
+    <p>Я держала три дня. Пришли жирные дивиденды. Я положила их к остальным под четырнадцать процентов, и они тоже стали работать.</p>
+    <p>Я тогда написала ему одну строку: <i>«Я поняла, зачем ты заставлял меня понимать»</i>.</p>
+    <p>Он ответил: <i>«Наконец-то»</i>.</p>
+    <div class="quiz" data-q="q14"></div>
+    <div class="plate">Паника — это скидка за чужой страх</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-train/300/420" alt="Электричка, сосны"><span class="ph">❦</span><figcaption>Телефон к окну. Пять раз по триста.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-pines/300/420" alt="Сосны за окном"><span class="ph">❦</span><figcaption>В электричке всегда одинаково: июль и декабрь.</figcaption></figure>
+    </div>
+    <p>В 19:40 телефон вибрирует трижды. Ирина Львовна.</p>
+    <p>Я беру трубку и слышу не её голос, а фон: каталка, чей-то плач, объявление по громкой.</p>
+    <p class="dial">— Соколова в приёмном покое, — говорит она. — Кровотечение. Обильное. Она назвала твою фамилию.</p>
+
+    <div class="stamp"><span>22 декабря, без двадцати час ночи</span><span class="dots" data-passed="9"></span><span>остался один день · десять слов</span></div>
+    <p>Алина Соколова сидит на кушетке в приёмном, серая, с бумажным полотенцем между ладонями, и говорит мне первую фразу, которую я буду вспоминать все оставшиеся дни:</p>
+    <p class="dial">— Я не хотела вас беспокоить. Мне сказали, что это нормально.</p>
+    <p>Кто сказал, я знаю. Это написано в протоколе от восемнадцатого декабря, за подписью шести человек.</p>
+    <p>Я надеваю перчатки. Я смотрю. Кровь идёт из канала — не из шейки, не из эрозии, не из травмы после полового акта, которое мне любезно предположил дежурный. Из канала. Оттуда, куда я просила заглянуть инструментом, а не глазами.</p>
+    <p class="dial">— Алина, — говорю я. — Я вас госпитализирую. И я сделаю всё, чтобы завтра вам взяли материал.<br>— Это плохо?</p>
+    <p>Я держу её руку и думаю одну секунду — ровно одну, потому что дольше — это уже про меня, а не про неё.</p>
+    <p class="dial">— Это то, что мы должны были посмотреть в ноябре, — говорю я. — Сейчас мы это посмотрим.</p>
+    <p>Дежурный, молодой, уставший, говорит мне в коридоре:</p>
+    <p class="dial">— По протоколу наблюдение шесть месяцев. Вы кто ей?</p>
+    <p>Я поворачиваюсь.</p>
+    <p>Я делаю паузу. Ту самую, которой училась в ванной с зубной щёткой вместо микрофона: пауза перед главным — не для эффекта, а чтобы человек успел закрыть рот.</p>
+    <p class="dial">— Я её врач, — говорю я. — И моё особое мнение внесено в протокол восемнадцатого декабря. Пункт четвёртый. Прочитайте перед тем, как ещё раз скажете мне «нормально».</p>
+    <p>Он смотрит на меня. Потом уходит читать.</p>
+    <p>У меня трясутся руки. Уже после. Как всегда.</p>
+    <p>В час ночи я уже дома.</p>
+    <p>Дима спит поперёк кровати, заняв семьдесят процентов площади, как миноритарий, который на самом деле контролирует общество.</p>
+    <div class="margin-note">Дима любит спать 😴</div>
+    <p>Я подхожу к шкафу и снимаю с платья чехол.</p>
+    <p>Оно висит и молчит. Кремовое, с золотом в нитке, то самое, в котором я стояла в примерочной и смотрела на женщину, которую не выбирала много лет, — и она наконец была мной.</p>
+    <p>Я держу ткань в руке тридцать секунд.</p>
+    <p>И надеваю чехол обратно.</p>
+    <p>У него наступило трудное время. Я это знаю. Я не знала какое — он не рассказывал, и я не имела права требовать. Но говорила себе: у взрослого мужчины есть работа, у работы есть тайны.</p>
+    <p>Я продолжала учиться. Делала домашние задания после смен, в тамбуре, в ординаторской, в машине. Мальчик двадцати трёх лет спросил меня на семинаре: «Вы из банка?» Я сказала: «Я врач». Он посмотрел на меня как на чудо, и мне это чудо очень нравилось.</p>
+    <p>Я думала о нём всё время. Я была уверена: плохое время пройдёт, он вернётся, а я успею стать той, кем он меня задумал.</p>
+    <p>Я училась. Общалась со студентами. Жила.</p>
+    <p>Десять слов написаны утром, в приёмном покое, между каталкой и стендом с расписанием. Все десять — про то, как разоряются люди.</p>
+    <p>Я смотрю на страницу. Потом беру ручку и пишу одиннадцатое. Впервые за четыре года — одиннадцатое.</p>
+    <div class="plate">Платье в чехле, которое четыре года не снимают</div>
+
+    <div class="stamp"><span>22 декабря</span><span class="dots" data-passed="9"></span><span>остался один день · десять слов</span></div>
+    <p>В шесть сорок я снимаю с платья чехол.</p>
+    <p>Ничего не случилось. Не было приглашения, не было театра, не было его звонка. Есть обычный рабочий день: эксцизия в восемь, приём с девяти, кольпоскопия в одиннадцать, УЗИ до вечера.</p>
+    <p>Я крашусь сорок минут, а не два часа. Я не проверяю себя в каждом стекле лифта. Я надеваю пальто поверх платья и иду по декабрьской соли в туфлях, и мне тепло изнутри, как от чая, выпитого слишком быстро.</p>
+    <p>В ординаторской Люда поднимает глаза от журнала.</p>
+    <p class="dial">— Ой. У вас праздник?<br>— Нет, — говорю я. — Вторник.</p>
+    <p>Она смеётся и возвращается в журнал, а я вешаю пальто и вижу в стекле шкафа женщину, которую не выбирала много лет.</p>
+    <p>В восемь ноль-ноль Алина Соколова ложится в кресло, и я говорю ей то, что говорю всем:</p>
+    <p class="dial">— Будет неприятно тридцать секунд. Потом терпимо. Если станет плохо — скажите, я остановлюсь.<br>— А если найдёте что-то плохое?<br>— Тогда мы будем это лечить, — говорю я. — Плохое — это не то, что нашли. Плохое — это то, что не искали.</p>
+    <p>Под халатом на мне платье. Кремовое, с золотом в нитке. Медсестра видит только мои руки, и никто в этой комнате не знает, во что я одета, и это самое честное, что со мной случалось: платье оказалось не для того, чтобы кто-то оценил. Оно оказалось для того, чтобы я не пряталась.</p>
+    <p>Я делаю вдох. Половину. Выдох. Пауза.</p>
+    <p><b>Между двумя ударами сердца.</b></p>
+    <p>Так меня научили в стрелковом клубе люди, которые не имели ни малейшего понятия, что учат меня работать. Не тяните. Отпустите. Десять лет датчика — и всё-таки понадобился человек со стороны, чтобы объяснить мне, что у меня уже есть эта мышца.</p>
+    <p>Петля идёт ровно. Канал я беру отдельно, маркирую, отправляю на срочное.</p>
+    <p>В 8:40 я звоню в патологию и говорю слово «срочно» тем голосом, которым его надо говорить: без нажима, без просьбы, с интонацией человека, который знает, что сейчас будет делать патолог.</p>
+    <p>В 9:15 он звонит сам.</p>
+    <p class="dial">— Слушай, — говорит он, и по этому «слушай» я уже стою ровно. — Железистая атипия. Выраженная. Криостат — штука грубая, но я тебе скажу так: я бы на твоей пациентке не успокаивался. Жди плановую. Похоже на AIS.</p>
+    <p><b>Аденокарцинома in situ. В канале.</b> У женщины тридцати четырёх лет, которой шесть человек в кабинете с мандаринами на подоконнике назначили наблюдение через шесть месяцев.</p>
+    <p>Я говорю:</p>
+    <p class="dial">— Спасибо. Пришлю направление с пометкой.</p>
+    <p>Я кладу трубку, и только потом замечаю, что стою в коридоре, в халате поверх платья, и у меня на перчатке кровь, а в двух метрах ходит женщина с термосом и рассказывает кому-то про внучку.</p>
+    <p>Я не иду в угол плакать. Я иду и заполняю направление.</p>
+    <p>Потому что моё особое мнение от восемнадцатого декабря, пункт четвёртый, лежит в протоколе. Дословно. С датой. И теперь у него есть продолжение, которое никто не сможет назвать личной выборкой, домашним вареньем и эмоциональной женщиной без степени.</p>
+    <blockquote>Документ — это не бумага. Документ — это память, которая не зависит от того, кто сегодня начальник.</blockquote>
+    <p>Меня научил этому человек, который заставлял связывать между собой три формы отчётности. Если они не сходятся — вы не считаете, вы фантазируете.</p>
+    <p><b>У меня сошлось.</b></p>
+    <p>В 9:50 телефон вибрирует в кармане халата.</p>
+    <p>Это Ковалёв.</p>
+    <p><i>«Не в больнице. Адрес скину. Пожалуйста».</i></p>
+    <p>Я смотрю на слово «пожалуйста» дольше, чем на остальное.</p>
+    <p>За четыре года я выучила много английских терминов, но самые дорогие слова в любом языке — простые. «Пожалуйста» стоит ровно столько, сколько стоит человек, который его написал.</p>
+    <div class="plate">Между двумя ударами сердца</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-hospital/300/420" alt="Коридор больницы"><span class="ph">❦</span><figcaption>Халат поверх платья. Никто не знает.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-gloves/300/420" alt="Перчатки"><span class="ph">❦</span><figcaption>Руки трясутся уже после. Как всегда.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-doc/300/420" alt="Документ с датой"><span class="ph">❦</span><figcaption>Документ — это память.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 8 -->
+  <section class="chapter reveal" id="ch8" data-title="Финал · Двадцать три процента" data-days="1">
+    <div class="chnum">Финал</div>
+    <h2>Двадцать три процента</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Его прихожая пахнет обувью и детским пластилином.</p>
+    <p>На стене — та самая магнитная доска.</p>
+    <p>Я не отвожу взгляд. Я смотрю прямо, потому что отвести взгляд — это и есть жест, который унижает.</p>
+    <p>Даты. Кредитки. Даты платежей по кредиткам. Стрелочки. Три цвета маркера. Целая логистическая операция по переброске денег из одного кармана в другой, чтобы каждый карман в свой день выглядел платёжеспособным.</p>
+    <p>Я видела такие таблицы у компаний. Их называют платёжным календарём, и в них нет ничего постыдного, пока в них есть источник денег. У него источника нет. У него есть только календарь.</p>
+    <p class="dial">— Я не брал, — говорит он. — То есть взял. По журналу. Для сверки. Я вернул всё, кроме одного.</p>
+    <p>Он достаёт из куртки лист. Сложенный вчетверо, разглаженный ладонью, тёплый.</p>
+    <p><b>Протокол №114 от 12 ноября.</b></p>
+    <p class="dial">— Он был нужен, чтобы показать, что ты задним числом всё переписала, — говорит Ковалёв. — Что ты рекомендации вносила потом. Чтобы это выглядело как… — он мнётся, — как самодеятельность.<br>— А я их вносила в ноябре.<br>— Я знаю, — говорит он. — Я поэтому и не отдал.</p>
+    <p>Он садится на пуфик, слишком маленький для взрослого мужчины, и у меня внутри что-то делает поворот, как поворачивается ребёнок на УЗИ, когда наконец видно сердце в нужной проекции.</p>
+    <p class="dial">— Кто попросил?<br>— Я не могу.<br>— Дмитрий Сергеевич. У вас двое детей и ипотека под двадцать три процента. Вас уже попросили один раз. Второй раз попросит не он. Второй раз придёт письмо из банка.</p>
+    <p>Он поднимает голову.</p>
+    <p>Я переворачиваю крышку от коробки с обувью и достаю ручку.</p>
+    <p>Три столбца. Как учили. Сначала описать, что видишь.</p>
+    <div class="terms">Доход: он, сто сорок пять. Жена в декрете, пособие. Итого около ста шестидесяти.<br>Обслуживание долга: ипотека восемьдесят семь. Кредитки — минимальные платежи двадцать два. Потребительский — четырнадцать. <b>Сто двадцать три тысячи.</b><br>Остаётся тридцать семь на четверых. ЖКХ, еда, садик, лекарства, обувь. <b>Минус.</b></div>
+    <p>Не «немного не хватает». Минус каждый месяц, как говорят люди, которые умеют произносить это слово без стыда.</p>
+    <p class="dial">— Вы брали в двадцать четвёртом, — говорю я.<br>— В феврале. Под двадцать три. Все брали, все говорили — ставка скоро вниз, рефинансируюсь через год.<br>— А потом ставка год держалась двадцать два.<br>— Откуда вы знаете?<br>— Я считала, — говорю я. — Я тогда тоже боялась. Я считала это в тамбуре.</p>
+    <p>Я переворачиваю крышку и пишу с другой стороны.</p>
+    <p class="dial">— Младший сын какого года?<br>— Девятнадцатого.</p>
+    <p>Я поднимаю глаза.</p>
+    <p class="dial">— Дмитрий Сергеевич. У вас право на рефинансирование по семейной программе. Шесть процентов.</p>
+    <p>Он смотрит на меня, как смотрят на врача, который сказал слово, которого не было в очереди.</p>
+    <p class="dial">— Мне не сказали.<br>— Банк не обязан вам говорить. Банк зарабатывает на том, что вы не спросили.</p>
+    <p>Я пишу дальше: сумма остатка, срок, аннуитет. Считаю на калькуляторе в телефоне, потому что считать в уме такие вещи — это рисоваться, а не считать.</p>
+    <p><b>Тридцать четыре тысячи вместо восьмидесяти семи.</b></p>
+    <p>Пятьдесят три тысячи в месяц. Шестьсот тридцать шесть в год. Это не деньги. Это его младший сын, который перестанет быть статьёй расходов.</p>
+    <p>Он берёт крышку двумя руками, как берут результат биопсии.</p>
+    <p class="dial">— Документы?<br>— Список напишу. Заявление подадите сами, я не смогу за вас. И ещё: с даты подачи не берите новых кредиток. Ни одной. Иначе вам откажут по показателю долговой нагрузки, и вы решите, что я вас обманула.</p>
+    <p>Он кивает.</p>
+    <p>Я не даю ему денег. Я думала об этом в трамвае — у меня есть свободные деньги, я могла бы закрыть его кассовый разрыв на три месяца.</p>
+    <p>Это было бы красиво и абсолютно бесполезно. Через три месяца он вернулся бы в ту же доску, только теперь ещё и должный мне, то есть управляемый дважды.</p>
+    <blockquote>Я не покупаю его верность. Я убираю у него кредитора.</blockquote>
+    <p class="dial">— Кто попросил? — спрашиваю я снова.</p>
+    <p>Он говорит имя.</p>
+    <p class="dial">— Гринёв. Сергей Павлович. Он сказал, что поможет с рефинансированием, у него есть люди в банке. Он сказал: подпиши, это формальность, её всё равно проверят, а ты будешь при деле.</p>
+    <p>Я стою в прихожей, где пахнет пластилином, и мне становится очень холодно и очень ясно.</p>
+    <p>Я знала это имя.</p>
+    <p>Он сидел через два стола от меня в Lucky One, в костюме без галстука, среди приборов, которых больше, чем пальцев.</p>
+    <p>И спросил, чья я.</p>
+    <p>Вечером я вышла на набережную. Ветер с Невы, гранит, огни фонарей, вода темнее неба.</p>
+    <p>Я пришла первой — и это, пожалуй, единственная деталь, по которой можно измерить все четыре года.</p>
+    <p><b>Я никого не ждала. Я просто шла.</b></p>
+    <div class="quiz" data-q="q15"></div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-board/300/420" alt="Магнитная доска с датами"><span class="ph">❦</span><figcaption>Платёжный календарь без источника денег.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-lid/300/420" alt="Крышка от коробки с расчётом"><span class="ph">❦</span><figcaption>Три столбца. Сначала описать, что видишь.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 9 -->
+  <section class="chapter reveal" id="ch9" data-title="Продолжение · Ноябрь, который был до" data-days="1">
+    <div class="chnum">Продолжение</div>
+    <h2>Ноябрь, который был до</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <div class="plate" style="margin-top:20px">Ноябрь 2024-го. До сегодняшнего вторника — два года и один месяц</div>
+    <p>Мы расстались в ноябре, и я жила как живут после операции: аккуратно, по расписанию, не поднимая тяжёлого.</p>
+    <p>Он лежал в стойке у метро, глянцевый, тёплый от чужих рук. Новый ЖК на берегу Невы, там, где начинается улица Дыбенко. Бизнес-класс. Несколько домов, а в центре — две огромные горящие башни.</p>
+    <p>Они горели на рендере тем самым закатным огнём, каким горит стекло, когда солнце уже ушло, а дом ещё держит его в себе.</p>
+    <p>Я стояла у турникета и не могла идти.</p>
+    <p><b>Потому что это был Атлантис.</b></p>
+    <p>Не похож. Не напомнил. Это был он — тот самый, с пальмами, с аквариумом в стене, тот, про который я сказала глупость на террасе в Сиракузах, под мигающим фонарём, и он поставил бокал и сказал: «Хорошо. Поедем».</p>
+    <p>Через несколько дней мы с подругами забежали в кафе — просто перекусить после работы. И на стене была огромная картина: дубайские острова в форме листка клевера, моя аналогия, я иначе не умею. А в центре — горящий отель.</p>
+    <p>Меня взорвало.</p>
+    <p>Я говорю это честно, без литературных оправданий: я приняла инвестиционное решение по картинке на стене кафе. Я, врач, человек доказательной медицины, купила квартиру потому, что дважды за неделю увидела сон, напечатанный на бумаге.</p>
+    <p>На следующий день я поехала в отдел продаж.</p>
+    <p>На руках была наличность на двушку шестьдесят метров — те самые деньги от Ozon. Расписки, которые полтора года лежали мёртвой строкой в приложении, заблокированные, переведённые в незнакомый Кит Финанс, невидимые. А когда перевод состоялся, они выросли в пять раз, и я продала их в ноябре, ровно тогда, когда мне нужно было перестать бояться.</p>
+    <p>Он рассказывал мне про М.Видео: как купил, когда все забили, и как продавал, когда выросло в несколько раз. Я была спокойна не потому, что верила в него. Я была спокойна, потому что у меня были прецеденты.</p>
+    <p>Мне не хватало пяти миллионов.</p>
+    <p>Дом сдавался через год. Ставку только начинали поднимать, и мне дали 5,7%.</p>
+    <p>Я сидела в отделе продаж с калькулятором и физически чувствовала, как во мне сопротивляется женщина, которая панически боялась занять тысячу рублей. Кредит был для неё кабалой, пожизненной, с процентами, которые растут, пока ты спишь.</p>
+    <p>А я уже знала другое.</p>
+    <p>Я знала, что инфляция обесценивает не только сбережения. Она обесценивает долг. Что если ты должна фиксированную сумму, а деньги дешевеют, ты отдаёшь меньше, чем взяла — не в рублях, в товарах, в часах, в жизни. Что плохо не «долг». Плохо — долг, который нечем обслуживать, и привычка называть свой страх осторожностью.</p>
+    <p><b>Я подписала.</b></p>
+    <p>Сейчас ставка семнадцать, а недавно была двадцать два. Народ брал под двадцать три с надеждой рефинансироваться «через год, когда снизят». Год не снижали. Люди оставались без квартир, банки выставляли залогов на торги, а мои коллеги играли в схемы с кредитками и продавали детскую обувь, чтобы закрыть очередной минимальный платёж.</p>
+    <p>Разница между мной и ими — не характер. Не смелость. Не удача.</p>
+    <p><b>Разница — пятьдесят три страницы оглавления MBA, которые я переписала от руки, потому что мне велели.</b></p>
+    <p>Я не гений. Я просто знала, где посмотреть.</p>
+    <div class="plate">Попытка удержать мечту</div>
+    <p>Двадцать три сорок. Чай остыл, и я об этом даже не расстроилась.</p>
+    <p>У Алины Соколовой аденокарцинома in situ, и её ведут по онкопротоколу, и всё будет хорошо. Мы потеряли месяц. Мы не потеряли её. Это единственная строчка этой книги, которая имеет значение.</p>
+    <p>Ковалёв подал заявление. Если одобрят — тридцать четыре тысячи вместо восьмидесяти семи, и его младший сын перестанет быть статьёй расходов. Он отдал протокол №114 сам. Я не буду делать вид, что это его оправдывает. Я просто знаю теперь, что человека можно купить не деньгами, а его собственным страхом, и что единственный способ его выкупить обратно — убрать страх.</p>
+    <p>По лаборатории будет проверка. Я не мстила. Я приложила опись.</p>
+    <p>Дом опоздает на квартал. Деньги на эскроу, платёж 5,7%, ставка семнадцать, и я держу эту ипотеку как держат удачную позицию: не потому что везёт, а потому что посчитано.</p>
+    <p>Я стала замечать, что со мной говорят по-другому. Ловлю восхищение в глазах — и не смущаюсь, а благодарю. Спорю с начальством спокойно, с цифрами. Перестала позволять вытирать об меня ноги. Кто-то скажет: нездоровая зависимость. Я скажу: вы просто не видели, как я работаю, когда меня любят. Я работаю как реактор. Моя главная лампочка — не дисциплина. Дисциплина — это провод. Любовь — это ток.</p>
+    <p>Фагот почти не слышно. Он не блестит, не берёт верхних нот, не собирает овации. Но убери его — и здание осядет.</p>
+    <p>Два года я ждала, что кто-то снова возьмёт на себя низ.</p>
+    <p><b>В декабре я поняла: низ теперь мой.</b></p>
+    <blockquote>Иногда судьба посылает нам людей не для того, чтобы они остались навсегда. А для того, чтобы они разбудили в нас то, что мы сами боялись в себе увидеть.</blockquote>
+    <p>Он называл меня своим проектом. Я останусь его лучшим проектом. Просто у проекта вырос автор — и это единственное, в чём я с ним поспорю, и я готова защищать это мнение перед любым советом директоров, с цифрами, с описью, с датой.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-towers/300/420" alt="Горящие башни на рендере"><span class="ph">❦</span><figcaption>Стекло держит солнце, когда оно уже ушло.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-sign/300/420" alt="Подпись на договоре"><span class="ph">❦</span><figcaption>Я подписала. Не потому что везёт — посчитано.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-embank/300/420" alt="Набережная вечером"><span class="ph">❦</span><figcaption>Я пришла первой. Я никого не ждала.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 10 -->
+  <section class="chapter reveal" id="ch10" data-title="Смартлаб Conf · Ноль дней" data-days="0">
+    <div class="chnum">Смартлаб Conf</div>
+    <h2>23 декабря. Ноль дней. Последние десять слов</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Я надеваю то кремовое платье второй день подряд.</p>
+    <p>Впервые за полгода я повторяюсь. Коллеги, которые полгода обсуждали, что я ни разу не пришла в одном и том же, этого не увидят, потому что коллеги не ходят на инвестиционные конференции. А я стою в лифте и ловлю себя на том, что мне всё равно, и это, пожалуй, самая дорогая покупка за четыре года. Дороже квартиры.</p>
+    <p>Бейдж мне печатают на стойке. Фамилия, имя, и ниже — графа «компания». Я говорю: «Я врач». Девушка вежливо печатает «частная практика».</p>
+    <p>В зале восемь сотен человек, и все они говорят на языке, где каждое третье слово мне знакомо — теперь знакомо, и от этого хочется сесть и заплакать от благодарности к блокноту за сто двадцать рублей.</p>
+    <p>Он на сцене в третьей панели. Свитер. Тот же самый свитер, чёрт возьми, или такой же.</p>
+    <p>Восемь метров. Я сижу в четвёртом ряду и считаю их, как считаю паузы.</p>
+    <p>Он говорит про ставку, про денежную массу, про то, почему снижение откладывается. Я слушаю не смысл — я знаю смысл, я читала это у него сто раз, я проговаривала эти фразы перед зеркалом с зубной щёткой в стакане. Я слушаю дыхание. Где он делает паузу. Где снижает голос, чтобы услышали внимательнее. Где не отвечает сразу, потому что пауза — тоже часть ответа.</p>
+    <p>Мой голос устроен так же. Я взяла его. Он мне отдал.</p>
+    <p>Потом Q&amp;A. Микрофон пускают по рядам, и очередь выстраивается у прохода, и я встаю в неё, и у меня потеют ладони, как перед первым квизом в машине.</p>
+    <p>Мне дают микрофон.</p>
+    <p class="dial">— Здравствуйте, — говорю я. — Я врач. Ультразвуковая диагностика, гинекология.</p>
+    <p>Зал шумит. Кто-то сзади говорит: «а это ещё что».</p>
+    <p class="dial">— У меня двести семнадцать случаев за три года, — говорю я. — Я их собрала сама, никто меня не просил. Девятнадцать из них — с нормальным осмотром и плохим исходом. Четыре — с процессом, который не виден при стандартном осмотре, потому что он находится там, куда не смотрят.</p>
+    <p>Я делаю паузу. Не для эффекта. Чтобы восемьсот человек успели закрыть рты.</p>
+    <p class="dial">— Вчера я его нашла. У женщины тридцати четырёх лет, которой коллеги назначили наблюдение через шесть месяцев.</p>
+    <p>Тишина — тишины. Я знаю эту тишину — так звучит кабинет, где восемь человек и шестеро старше.</p>
+    <p class="dial">— Я не про медицину, — говорю я. — Я про цену отсрочки. Вы весь день говорите про риск и про то, что риск надо оценивать. Я хочу сказать одну вещь, которую поняла не здесь. Наблюдение — это тоже позиция. Просто она без стопа. Вы держите её и называете осторожностью, а платите за неё временем, которого у пациентки может не быть.</p>
+    <p>Я поднимаю глаза.</p>
+    <p class="dial">— У меня к вам вопрос.</p>
+    <p>Он смотрит на меня. Не как на женщину из четвёртого ряда. Как на человека, задавшего вопрос по существу.</p>
+    <p class="dial">— Слушаю, — говорит он.</p>
+    <p>И я задаю ему его вопрос. Тот самый, который он задавал ведущей в студии, и жилетке у кофейной стойки, и мне в машине у набережной, и мне в четверг, когда я защитила свою первую компанию.</p>
+    <blockquote>— А что вы будете делать, если это упадёт вдвое?</blockquote>
+    <p>Зал смеётся — легко, узнав легенду, узнав его собственную присказку, брошенную ему обратно женщиной с бейджем «частная практика».</p>
+    <p>Он не смеётся.</p>
+    <p>Он берёт паузу. Четыре секунды. Я считаю.</p>
+    <p class="dial"><b>— Я не знаю, — говорит он. — Я проверю.</b></p>
+    <p>И зал смеётся громче, потому что это смешно — услышать от него то, что он всегда требовал от других.</p>
+    <p>А я стою с микрофоном и плачу, потому что это не смешно. Это значит, что он не соврал мне тогда. Это значит, что «не знаю — тоже ответ» было не педагогическим приёмом. Это значит, что он сам живёт так, как учил меня, и я четыре года была не ученицей, а свидетелем.</p>
+    <p>Я отдаю микрофон девочке из очереди и сажусь.</p>
+    <p>Сосед справа, мужчина в жилетке, наклоняется и говорит:</p>
+    <p class="dial">— Powerful. Вы откуда, простите?<br>— Из женской консультации, — говорю я.</p>
+    <p>Он не находит, что на это ответить, и это тоже маленькая победа, и я записываю её в тот же день.</p>
+    <p>Я ухожу раньше фуршета. Не потому что обидно. Потому что мне в семь утра, и потому что я не хочу разговаривать с людьми в жилетках о том, чья я.</p>
+    <p>Лифт. Тот же зеркальный кафель, тот же гул.</p>
+    <p>Двери открываются.</p>
+    <p><b>В кабине он.</b></p>
+    <p>Сорок сантиметров, зеркальная стенка, запах дорогого пальто — шерсть, мороз, чуть-чуть табака от кого-то другого.</p>
+    <p>Я вижу нас обоих в отражении. Он — спокойный, как человек, который никуда не спешит. Я — с прямой спиной и мокрыми глазами, и мне не стыдно ни того, ни другого.</p>
+    <p>Он не говорит «здравствуй».</p>
+    <p>Он говорит:</p>
+    <p class="dial"><b>— Ангелочек.</b></p>
+    <p>И вкладывает мне в руку блокнот. В клетку. Серая обложка, сто двадцать рублей, переход.</p>
+    <p>Двери закрываются.</p>
+    <p>Я стою в пустой кабине и открываю.</p>
+    <p>Его почерк — узкий, с наклоном влево, тот, который я узнаю на любой салфетке.</p>
+    <p>Девять слов. Не случайных: девять терминов, которых я не знала, когда мы познакомились, и которые я теперь объясню кому угодно с закрытыми глазами.</p>
+    <p>И десятое. Десятое слово — моё имя.</p>
+    <p><b>Он его написал.</b></p>
+    <p><i>Вестник получил своё имя обратно.</i></p>
+    <div class="quiz" data-q="q16"></div>
+    <div class="plate">Девять слов. И десятое — моё имя</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-conf/300/420" alt="Конференц-зал"><span class="ph">❦</span><figcaption>Восемьсот человек. Четвёртый ряд. Восемь метров.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-mic/300/420" alt="Микрофон"><span class="ph">❦</span><figcaption>Пауза — чтобы восемьсот успели закрыть рты.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-lift2/300/420" alt="Лифт, зеркало"><span class="ph">❦</span><figcaption>Сорок сантиметров. Прямая спина. Не стыдно.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 11 -->
+  <section class="chapter reveal" id="ch11" data-title="Мандушевац" data-days="0">
+    <div class="chnum">Мандушевац</div>
+    <h2>Вода, которую загребают для того, кого любят</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Шенген мне дали за пять дней. Пакет собрала сама: справка, выписка, бронь, страховка, билеты с пересадкой. Я никого не попросила помочь, и это было приятнее, чем одобрение визы.</p>
+    <p>Дима со мной. Он всю дорогу спрашивает, где мы будем жить, и я говорю: в отеле с колоннами. Он соглашается на колонны.</p>
+    <p>Загреб начинается с шаттла. Маленький жёлтый автобус, восемь евро, каждые двадцать минут. Мы не бежим — мы идём спокойно, потому что нам некуда опаздывать.</p>
+    <p>Отель называется иначе. Не Croatia Palace. Просто Palace, и он не белый, а жёлтый, и плюща на колоннах нет, и роз у фонтана тоже нет.</p>
+    <p>Фуникулёр едет шестьдесят четыре секунды, а не тридцать. Сон всегда экономит на деталях и никогда — на главном.</p>
+    <p>В полдень с башни Лотршчак стреляет пушка. Я знала это из интернета и всё равно вздрогнула. Вздрогнули все, кроме голубей.</p>
+    <p>На Ткаличевой есть малыш на качелях. Он настоящий. Я сажаю Диму рядом и фотографирую без вспышки.</p>
+    <p class="dial">— Красивый, — говорю я. — Как эта улица.</p>
+    <p>На площади Бана Елачича стоит фонтан. Девушка склоняется к воде и собирает её ладонями.</p>
+    <p>Табличка говорит: <b>Мандушевац</b>.</p>
+    <p>Я сажусь на бортик. Дима залезает рядом, смотрит на воду, потом на меня.</p>
+    <p class="dial">— Мам, а что тут делать?<br>— Тут, — говорю я, — загребают воду для того, кого любят.</p>
+    <p>Он думает три секунды. Потом закатывает рукав, набирает воду в ладони — половина выливается по дороге, как всегда бывает у детей, — и протягивает мне.</p>
+    <p class="dial"><b>— Я загребу воды для тебя.</b></p>
+    <p>Я принимаю. Двумя руками, как принимают самое дорогое.</p>
+    <p>И плачу — технично, два вдоха, выдох, дальше, — а потом нетехнично, потому что он пугается и начинает вытирать мне лицо своей ладонью, мокрой, и от этого становится только хуже, и мы хохочем оба, и прохожие улыбаются нам, потому что мы выглядим счастливыми.</p>
+    <p>Вечером я покупаю в киоске блокнот в клетку. Здесь он стоит два евро, а не сто двадцать рублей.</p>
+    <p>Пишу десять слов. Девять — про диагностику, по-английски, как учили.</p>
+    <p>Десятое — моё имя. Своей рукой.</p>
+    <p>Он написал его однажды в лифте, за сорок секунд, и я не напишу его здесь.</p>
+    <p><b>Но теперь я умею писать его сама.</b></p>
+    <p>Я не знаю, увидимся ли мы. Я не строю позицию на надежде — меня учили, что надежда без расчёта называется голой позицией.</p>
+    <p>Я знаю другое.</p>
+    <p>Фагот почти не слышно. Он не блестит, не берёт верхних нот, не собирает овации. Но убери его — и здание осядет.</p>
+    <p>Два года я ждала, что кто-то снова возьмёт на себя низ.</p>
+    <p><b>В сентябре, на площади, с мокрыми ладонями, я поняла: низ теперь мой, и он звучит.</b></p>
+    <div class="quiz" data-q="q17"></div>
+    <div class="plate">Я загребу воды для тебя</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-fountain/300/420" alt="Фонтан Мандушевац"><span class="ph">❦</span><figcaption>Девушка собирает воду ладонями.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-hands/300/420" alt="Детские ладони с водой"><span class="ph">❦</span><figcaption>Половина выливается по дороге. Как всегда у детей.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-zagreb/300/420" alt="Красные крыши Загреба"><span class="ph">❦</span><figcaption>Фуникулёр: 64 секунды. Сон экономит на деталях.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 12 -->
+  <section class="chapter reveal" id="ch12" data-title="Пять имён" data-days="0">
+    <div class="chnum">Пять имён</div>
+    <h2>Конверт, который ждал четыре года</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>По приезду, разбирая коробки, я нахожу конверт.</p>
+    <p>Тот самый. Белый, без надписи, из стрелкового клуба. Пять имён его почерком, узким, с наклоном влево. И шестая строка: «Вы».</p>
+    <p>Четыре года я не звонила ни по одному.</p>
+    <p>Я беру телефон и набираю первое имя.</p>
+    <p>Гудки. Восемь секунд.</p>
+    <p class="dial">— Да, — говорит мужской голос, усталый, пожилой. — Кто это?</p>
+    <p>Я называю себя. Он молчит так долго, что я успеваю испугаться.</p>
+    <p class="dial">— Он просил не передавать вам ничего, — говорит голос. — Но он не запрещал вам спрашивать.</p>
+    <p style="text-align:center;color:var(--gold);letter-spacing:.6em">• • •</p>
+    <p>Июнь.</p>
+    <p>Лев Маркович. Адвокат, семьдесят один год, офис на Петроградской, окна во двор-колодец.</p>
+    <p class="dial">— Садитесь. Чай?<br>— Воду, если можно.</p>
+    <p>Он смотрит на меня поверх очков и говорит:</p>
+    <p class="dial">— Он говорил, что вы не пьёте. Я не поверил. Все врут про такие вещи.</p>
+    <p>И рассказывает.</p>
+    <p>Тот год. Совет директоров. Слияние, которое должно было спасти холдинг и которое было устроено так, что через восемнадцать месяцев забрало бы всё. Гарантии, личные поручительства, подписи, которых от него ждали в комнате с видом на Москву-реку.</p>
+    <p>Партнёр, у которого случился инсульт прямо на совещании. Друг, который перестал видеть на один глаз после Смартлаба и подозревал отслойку сетчатки. Тридцать восемь человек в управляющей компании и четыреста двадцать в дочках, у которых не было ни плана Б, ни подушки.</p>
+    <p>Он мог подписать и остаться при всём.</p>
+    <p><b>Он не подписал.</b></p>
+    <p class="dial">— Он потерял контроль над головой холдинга, — говорит Лев Маркович. — Сохранил людей. Это была плохая сделка. Он сам мне сказал: «Лев Маркович, я впервые в жизни посчитал не то, что заработаю, а то, что кто-то потеряет».</p>
+    <p>Я сижу и держу стакан воды двумя руками.</p>
+    <p class="dial">— Почему он не сказал мне?<br>— Потому что вы бы стали его спасать. А он не хотел, чтобы вы тратили на это свою жизнь. Он вас берёг. Глупо, по-мужски, но берёг.</p>
+    <p>Я не забираю свои слова обратно, те, что я сказала ему в тот вечер про ночные встречи. Они были живые. Но я знаю теперь их цену.</p>
+    <p>Лев Маркович достаёт из ящика салфетку. Сложенную вчетверо, разглаженную ладонью.</p>
+    <p class="dial">— Он просил передать одну фразу. Только если вы спросите сами. Не раньше.</p>
+    <p>Я разворачиваю.</p>
+    <p>Его почерк. Четыре слова.</p>
+    <blockquote>«Скажите ей: не подписал».</blockquote>
+    <p>Я снова как будто слышу шёпот, четыре утра, штору, которая дышит, и низкий голос на английском, которого я тогда почти не понимала.</p>
+    <p><i>I will not sign it.</i></p>
+    <p><b>Он не соврал мне ни разу.<br>Он просто тогда не сказал.</b></p>
+    <p>Я понимаю, почему он вынужден был тогда оставить меня. Такая нагрузка, которая выпала на твою долю два года назад, нечеловечески огромна.</p>
+    <p>Он защищал свой мир, свою компанию…</p>
+    <div class="quiz" data-q="q18"></div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-envelope/300/420" alt="Белый конверт"><span class="ph">❦</span><figcaption>Пять имён. И шестая строка: «Вы».</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-napkin/300/420" alt="Салфетка, сложенная вчетверо"><span class="ph">❦</span><figcaption>Четыре слова его почерком.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 13 -->
+  <section class="chapter reveal" id="ch13" data-title="Финал · Низ теперь наш" data-days="0">
+    <div class="chnum">Финал</div>
+    <h2>Низ теперь наш</h2>
+    <div class="orn">✦ ❦ ✦</div>
+    <p>Москва. Башня Федерация, триста семьдесят четыре метра, офис на верхних этажах, панорамная терраса пентхауса. Небо от розового к золотому, огни мегаполиса мерцают.</p>
+    
+    <p>Я стою на террасе.</p>
+    <p>Бирюзовое платье — то самое, которое я искала три месяца, которое висело в чехле и ждало своего часа. Час наступил. Ветер с высоты восьмидесятого этажа трогает ткань, и платье живёт, дышит, двигается вместе со мной, как живое.</p>
+    <p>Москва подо мной.</p>
+    <p>Не подо мной — вокруг. Город раскинулся во все стороны, как раскрывается ткань под датчиком, когда наконец находишь нужное окно. Огни, дороги, реки, мосты, башни. Всё это огромное, живое, чужое — и одновременно моё. Потому что я стою здесь. Потому что я имею право стоять здесь.</p>
+    <p>Я смотрю на Москву и понимаю.</p>
+    <p>Понимаю вдруг, ясно, как ясный снимок на экране аппарата: всё, чему он меня учил, было для этого момента. Блокнот с десятью словами каждый день. Квизы в машине. «Не врите мне, ангелочек». Зеркало и зубная щётка вместо микрофона. Контанго у чёрной воды. «Мнение без выборки — это шум». Дюрация. Бэквордация. Спот. Фьючерс. Купон. Оферта. Дисконт. Маржа.</p>
+    <p>M&amp;A. EBITDA. NPV. Ставка дисконтирования. Свободный денежный поток.</p>
+    <p>Я учила всё это — и не понимала зачем. Мне казалось, что я просто повторяю за ним, как ребёнок повторяет за взрослым, не понимая смысла. Я думала: зачем мне это? Я врач. Я держу датчик десять лет. Я знаю, что такое мозаика сосудов и белый эпителий. Зачем мне мультипликаторы и юнит-экономика?</p>
+    <p><b>Теперь я знаю зачем.</b></p>
+    
+    <p>Он смотрит на меня. Спокойно. Без улыбки, но с тем выражением, которое я знаю лучше любого другого. Выражение человека, который слушает. По-настоящему. Не кивает, не поддакивает, не торопит. Слушает.</p>
+    <p class="dial">— Я специально училась, — говорю я. — Чтобы помогать тебе.</p>
+    <p style="text-align:center;color:var(--gold);letter-spacing:.6em">• • •</p>
+    <p>Тишина. Москва гудит внизу, но здесь, на восьмидесятом этаже, тихо. Ветер. Ткань платья. Его дыхание.</p>
+    <p class="dial">— Все эти годы, — продолжаю я. — Блокнот. Квизы. Зеркало. MBA. Я думала, что учусь для себя. Что становлюсь сильнее для себя. Что покупаю квартиру для себя. Что собираю архив для себя. А потом я поняла: я училась для нас. Чтобы когда ты вернёшься — а я знала, что ты вернёшься, я просто знала, — я могла встать рядом. Не за тобой. Не перед тобой. Рядом.</p>
+    <p>Он молчит. Смотрит на меня. И я вижу, как что-то меняется в его глазах. Не слёзы — он не плачет, он никогда не плачет, он из тех, кто держит. Но что-то мягкое, тёплое, живое. Как свет, который включают в комнате, где давно никого не было.</p>
+    <p class="dial">— Два года, — говорю я. — Два года я ждала, что кто-то снова возьмёт на себя низ. Что кто-то придёт и скажет: «Я здесь, я держу, ты можешь отдыхать». Я ждала. Я злилась. Я плакала. Я покупала акции Сбера в электричке с пропадающим интернетом и думала: зачем я это делаю, кому это нужно, он не увидит, не оценит, не скажет «нормально».</p>
+    <p>Я делаю паузу. Ветер. Москва. Его плечо рядом с моим.</p>
+    <p class="dial">— А потом ты вернулся. И я поняла: я ждала не того, кто возьмёт на себя низ. Я ждала тебя. Не функцию. Не роль. Тебя. Живого. Тёплого. С галстуком-бабочкой, съехавшей набок. С блокнотом. С твоим «ангелочек», которое ты говоришь, когда я начинаю извиняться за то, что существую.</p>
+    <p>Я смотрю ему в глаза.</p>
+    <p class="dial"><b>— И теперь мы держим его вместе. Низ теперь наш. Не мой. Не твой. Наш.</b></p>
+    <p>Он обнимает меня за плечи. Крепко. Не как держат хрупкое — как держат своё. Как держат то, что принадлежит тебе по праву, и ты не отпустишь, даже если весь мир скажет «отпусти».</p>
+    <p class="dial">— Низ теперь наш, — повторяет он тихо. И я слышу в его голосе то, чего не слышала два года. Уверенность. Не в себе — в нас.</p>
+    <p>Мы стоим так долго.</p>
+    <p>Москва темнеет. Огни загораются один за другим, как фонари на Верхнем городе, которые зажигает человек с длинным шестом. Я думаю об этом фонарщике и улыбаюсь. Он не зажигает свет внутри фонаря. Газ там уже есть. Он просто подносит огонь и ждёт, пока займётся.</p>
+    <p><b>Он был моим фонарщиком. Газ был во мне всегда. Он просто поднёс огонь.</b></p>
+    <p class="dial">— Пойдём, — говорит он. — Дима скоро проснется.</p>
+    <p>Мы заходим внутрь. Пентхаус тёплый, тихий, пахнет кофе и чем-то ещё — чем-то, что я не могу назвать, но что знаю лучше любого запаха. Пахнет домом. Моим домом. Нашим домом.</p>
+    <p>Дима спит за стеной. Я слышу его дыхание — ровное, глубокое, детское. Он спит так, как спят только дети: всем телом, без остатка, без тревоги. У него его глаза и его нос. У него его упрямство и его смех. У него его будущее, которое я держу в своих руках каждый день, когда иду на работу, когда считаю цифры, когда держу датчик, когда говорю «нет» начальству.</p>
+    <div class="margin-note">и да — Дима любит спать 😴💛</div>
+    <p>Я ставлю будильник на шесть.</p>
+    <p>Открываю блокнот. Десять новых слов на завтра. Русский и английский. Две колонки. Я пишу их каждый вечер, уже много лет. Сначала — потому что он велел. Потом — потому что привыкла. Теперь — потому что это моё. Это мой голос, мой язык, мой способ говорить с миром на равных.</p>
+    <p>Максим обнимает меня за плечи. Сзади. Тихо. Я чувствую его подбородок на своей макушке.</p>
+    <p class="dial">— Что пишешь? — спрашивает он.<br>— Новые слова.<br>— Какие?</p>
+    <p>Я улыбаюсь. Не оборачиваюсь. Пишу.</p>
+    <p class="dial">— «Дом», — говорю я. — По-английски — home. И по-русски — дом. Одно и то же слово. Но разный вес.</p>
+    <p>Он молчит. Целует меня в макушку.</p>
+    <p class="dial">— Ты права, — говорит он. — Разный вес.</p>
+    <p>Я стою у окна.</p>
+    <p>Дима спит. Москва внизу. Нева далеко, но я чувствую её — чёрную воду, декабрь, лёд, который ещё не встал. Я чувствую её всегда, где бы ни была. Она течёт во мне, как кровь.</p>
+    <p>Я думаю о том, что он сказал мне однажды. Давно. Когда я плакала и не могла остановиться, и мне было стыдно, и я пыталась объяснить, почему плачу, и слова не складывались, и я чувствовала себя слабой, и мне было стыдно за слабость.</p>
+    <p>Он посмотрел на меня и сказал:</p>
+    <blockquote>— Слёзы — это не слабость. Это избыточная ликвидность любви. У неё слишком большой объём, чтобы уместиться в одном сердце, и она переливается через край. Не закрывай кран. Пусть течёт.</blockquote>
+    <p>Он говорил со мной как с аналитиком. Даже когда я плакала. Даже когда я была мокрая, красная, с опухшим лицом и трясущимися руками. Он не говорил «успокойся». Не говорил «всё будет хорошо». Не говорил «не плачь».</p>
+    <p>Он говорил: избыточная ликвидность.</p>
+    <p>И это лечило лучше любых утешений. Потому что я не чувствовала себя слабой. Я чувствовала себя человеком, у которого много любви. Это разные вещи. Огромные, как Москва с восьмидесятого этажа, разные вещи.</p>
+    <p>Он научил меня этому. Не плакать — а понимать, почему плачешь. Не стыдиться — а называть. Не прятать — а показывать. Не извиняться — а говорить.</p>
+    <p><b>Он научил меня главному: то, что я люблю, не обязано быть доступным для всех. Оно обязано быть настоящим для меня.</b></p>
+    <p>Я закрываю блокнот.</p>
+    <p>Ставлю его на тумбочку. Рядом с телефоном, на котором его фотография — не рабочая, не парадная, а та, где он смеётся, где бабочка съехала, где он похож не на генерального директора, а на мальчишку, который только что выиграл в карты.</p>
+    <p>Я ложусь. </p>
+    <p>Я закрываю глаза.</p>
+    <p>И думаю:</p>
+    <p>Да, он изменил мою жизнь. Он дал мне крылья.</p>
+    <p>Он не дал мне рыбу. Не дал мне удочку. Он дал мне небо. И сказал: лети. А я сказала: я не умею. А он сказал: ангелочек, ангелы не умеют ходить. Они умеют только летать. Ты просто забыла.</p>
+    <p>Я не забыла. Я вспомнила.</p>
+    <p><b>Я лечу.</b></p>
+    <div class="quiz" data-q="q19"></div>
+    <div class="fin">
+      <span class="goldtxt">Ты — его лучший проект. Но больше ты не проект.</span>
+      <span class="goldtxt">Ты — его Дом.</span>
+      <span class="goldtxt">А он — твой.</span>
+      <span class="goldtxt">Низ теперь наш.</span>
+      <span class="goldtxt">Свет горит.</span>
+      <span class="goldtxt">Газ есть.</span>
+      <span class="goldtxt">Огонь поднесён.</span>
+      <span class="goldtxt" style="font-size:2.2rem">Я лечу.</span>
+    </div>
+    <div class="plate">Газ есть · Мой дом</div>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-moscow/300/420" alt="Москва с высоты"><span class="ph">❦</span><figcaption>Не подо мной — вокруг.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-lantern/300/420" alt="Фонарщик"><span class="ph">❦</span><figcaption>Газ был во мне всегда. Он поднёс огонь.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-home/300/420" alt="Окно пентхауса"><span class="ph">❦</span><figcaption>Дом. Home. Разный вес.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ЭКЗАМЕН -->
+  <section class="exam reveal" id="exam">
+    <div class="chnum">Тренажёр</div>
+    <h2>Экзамен. Вопрос — ответ</h2>
+    <div class="orn">❦</div>
+    <p class="lead">«Интернет разрешён. Но времени мало — видно, кто понимает, а кто ищет». Десять вопросов из книги. Отвечай не «выучила», а «объясни».</p>
+    <div class="stage" id="examStage">
+      <button class="big" id="examStart">Начать экзамен</button>
+      <div class="best" id="examBest"></div>
+    </div>
+  </section>
+
+  <div class="coverfoot" style="margin-top:60px">
+    <span class="initials">Н.&nbsp;А.</span>
+    <span style="font-style:italic;font-size:.85rem">Книга первая · сто слов · десять дней</span>
+  </div>
+</div>
+
+<!-- БЛОКНОТ -->
+<button class="nbbtn" id="nbBtn" title="Блокнот в клетку">📓<span class="cnt" id="nbCnt">0</span></button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Блокнот">
+  <header>
+    <div><div class="t">Блокнот в клетку</div><small>СТО ДВАДЦАТЬ РУБЛЕЙ · ПЕРЕХОД</small></div>
+    <button class="x" id="nbClose" title="Закрыть">✕</button>
+  </header>
+  <div class="body">
+    <h4>Объяснено на экзаменах ✦</h4>
+    <div id="nbEarned"><p class="empty">Пока пусто. Отвечай на вопросы в главах — слова появятся здесь сами. Не выписать — уметь объяснить.</p></div>
+    <h4>Выписано в декабре</h4>
+    <div class="word">Escrow · Covenant · Default · Liquidity · Haircut · Duration · Spread · Carry trade · Margin call · Free cash flow</div>
+    <div class="word">Контанго · Бэквордация · Спот · Фьючерс · Базис · Дюрация · Купон · Оферта · Дисконт · Маржа</div>
+    <div class="word">Restructuring · Forbearance · Collateral · Foreclosure · Auction · Grace period · Covenant breach · Debt service · Negative equity · Deficiency</div>
+    <div class="word" style="color:#8b2635">…и десятое слово — моё имя. Своей рукой.</div>
+  </div>
+  <footer>
+    <span style="font-family:'Caveat',cursive;font-size:1.2rem;color:#3b2f1e">Объяснено: <b id="nbScore">0</b> слов</span>
+    <button class="tbtn" id="nbReset" style="margin-left:auto">Новый блокнот</button>
+  </footer>
+</aside>
+
+<script>
+(function(){
+'use strict';
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+
+/* ── данные квизов ── */
+var POOL=[
+{id:'q1',q:'Зачем героиня считает слова и дни, «как считают таблетки в курсе»?',o:['Чтобы не сойти с ума от скуки','Структура — единственное, что можно поставить между собой и паникой','Это требование Максима'],a:1,why:'Не потому что помогает. Потому что структура держит. Считай не панику — считай слова.',t:{en:'Structure',ru:'Структура',d:'Опора между собой и паникой: дата, столбец, счёт.'}},
+{id:'q2',q:'Escrow (эскроу) — это…',o:['Кредит под высокий процент','Условное депонирование: деньги у третьей стороны до выполнения условий','Штраф за просрочку'],a:1,why:'Деньги покупателя лежат у безопасной третьей стороны, пока застройщик не выполнит условия. Дом опоздает на квартал — но деньги защищены.',t:{en:'Escrow',ru:'Эскроу',d:'Деньги у третьей стороны до выполнения условий сделки.'}},
+{id:'q3',q:'Ковалёв занял дорого и коротко, надеясь, что скоро станет дёшево и длинно. Без хеджа и резерва. Это…',o:['Разумное рефинансирование','Carry trade — голая позиция, плечо 1:10, обеспечение — он сам','Арбитраж без риска'],a:1,why:'Арбитраж безрисковый, а тут — голая позиция. Массовая уверенность «все делают — значит нормально» не видна в отчёте о рисках.',t:{en:'Carry trade',ru:'Кэрри-трейд',d:'Занять дорого и коротко в надежде на дешёвый длинный долг. Без хеджа — голая позиция.'}},
+{id:'q4',q:'Разница между её ипотекой 5,7% и его 23% — это не смелость. Это…',o:['Удача и связи','Дюрация и цена денег: она зафиксировала дешёвый длинный долг до подорожания денег','Размер первоначального взноса'],a:1,why:'Отрицательная реальная ставка: долг обесценивался быстрее, чем она его отдавала. Одна страна, один год, один ЦБ — разные судьбы.',t:{en:'Duration',ru:'Дюрация',d:'Чувствительность цены к ставке; средневзвешенный срок платежа. Не срок до погашения!'}},
+{id:'q5',q:'«У меня очень уверенный голос, потому что у меня…» Что делает данные аргументом на разборе?',o:['Степень и звание','Двести семнадцать случаев — выборка, а не мнение','Уверенная интонация'],a:1,why:'217 случаев, 19 — с нормальной кольпоскопией и плохой гистологией, 4 — AIS только через канал. Мнение без выборки — это шум.',t:{en:'Sample',ru:'Выборка',d:'Не мнение, а собранные случаи со столбцом «исход».'}},
+{id:'q6',q:'«Инфляция обесценивает не только ваши сбережения. Она обесценивает…»',o:['Ваш фиксированный долг: отдаёшь меньше, чем взял — в товаре, в часах, в жизни','Только наличные под матрасом','Ничего, инфляция всегда зло'],a:0,why:'Плохо не «долг». Плохо — долг, который нечем обслуживать, и привычка называть свой страх осторожностью.',t:{en:'Real rate',ru:'Реальная ставка',d:'Номинальная ставка минус инфляция. Отрицательная — тебе платят за то, что ты должен.'}},
+{id:'q7',q:'Ἄγγελος (ангел) в этимологии — это…',o:['Милый котик с крылышками','Вестник: тот, кто передаёт сообщение, не искажая его','Невинный ребёнок'],a:1,why:'Не про крылья и не про милоту. Про функцию. Он назвал её должностью, которую она ещё не занимала — авансом.',t:{en:'Ἄγγελος',ru:'Вестник',d:'Передаёт сообщение без искажения. Ангел — тот, кто летает.'}},
+{id:'q8',q:'Фьючерс дороже спота. Рынок берёт плату за хранение, деньги, время. Это…',o:['Бэквордация','Контанго','Маржин-колл'],a:1,why:'Контанго: терпение стоит денег, но время работает на того, кто умеет ждать. Первый термин, который вылечил ей характер.',t:{en:'Contango',ru:'Контанго',d:'Фьючерс дороже спота: плата за перенос товара во времени.'}},
+{id:'q9',q:'Равновесие Нэша — это состояние, из которого…',o:['Всем выгодно выйти одновременно','Никому не выгодно выходить одному, даже если всем вместе было бы лучше','Никто не может войти'],a:1,why:'«Люди не злые. Люди в стимулах. Измени стимулы — изменишь игру». Правила могу писать я.',t:{en:'Nash equilibrium',ru:'Равновесие Нэша',d:'Никому не выгодно выходить одному. Меняй стимулы — меняй игру.'}},
+{id:'q10',q:'Где «живёт» долг компании — и почему два одинаковых P/E могут означать противоположные судьбы?',o:['Долг живёт в P, поэтому P/E всё показывает','Долг живёт в EV, а не в P — смотри EV/EBITDA и Net Debt/EBITDA','Долг не влияет на оценку'],a:1,why:'«Дёшево» и «стоит мало» — разные вселенные. Гемоглобин без ферритина, УЗИ без анамнеза, P/E без долга — одна ошибка.',t:{en:'EV/EBITDA',ru:'Мультипликаторы',d:'Долг в EV, не в P. ROIC ниже WACC — компания работает, чтобы становиться дешевле.'}},
+{id:'q11',q:'«Главная ложь красивых DCF-моделей» — это…',o:['Слишком точные формулы','Терминальная стоимость: всё решает то, что ты придумала про «после»','Высокая ставка налога'],a:1,why:'Терминалка весит больше всех честных лет прогноза. Стоимость — арифметика с честно названными допущениями.',t:{en:'DCF',ru:'Дисконтированные потоки',d:'Честность допущений важнее точности формулы. Особенно про «после».'}},
+{id:'q12',q:'Баланс не сходился на 42 миллиона. Причина?',o:['Компания скрывала выручку','Проценты по кредитам учтены дважды: в P&L и в финансовом потоке','Ошибка в курсе валют'],a:1,why:'Деньги были в одном месте, а списаны два раза. Если картина не сходится — ищи не болезнь, ищи свою ошибку.',t:{en:'Three statements',ru:'Три формы',d:'P&L, CF и баланс связаны. Не сходятся — не считаете, а фантазируете.'}},
+{id:'q13',q:'Ритм выстрела, который оказался ритмом её работы с датчиком:',o:['Задержать дыхание и тянуть','Вдох — половина — выдох — пауза. Между двумя ударами сердца','Быстро вдохнуть и нажать'],a:1,why:'Не тяните. Отпустите. Тишина внутри важнее мишени снаружи. «Запомни это лицо. Оно тебе понадобится».',t:{en:'Pause',ru:'Пауза',d:'Пауза — тоже часть ответа. И часть выстрела. И часть кольпоскопии.'}},
+{id:'q14',q:'Она продала Сбер на третий день — и осталась с дивидендом. Почему?',o:['Дивиденд платят всем навсегда','Право на дивиденд у того, кто был в реестре; Т+1 — она успела рассчитаться','Брокер подарил'],a:1,why:'Дата сделки ≠ дата расчётов. Он заставил объяснить разницу три раза подряд, пока не перестала путать. «Наконец-то».',t:{en:'T+1 / record date',ru:'Т+1 и реестр',d:'Дивиденд — тому, кто в реестре на отсечку. Расчёты — на следующий день.'}},
+{id:'q15',q:'«Я не даю ему денег. Я…» — почему не закрыть кассовый разрыв Ковалёва?',o:['Жалко денег','Через три месяца он вернулся бы в ту же доску, ещё и должный мне. Я убираю у него кредитора','Он не просил'],a:1,why:'Красиво и абсолютно бесполезно. Человека можно купить его страхом — выкупить обратно можно, убрав страх. 6% вместо 23%.',t:{en:'Debt service',ru:'Обслуживание долга',d:'Доход минус обслуживание меньше нуля — минус каждый месяц. Лечи причину, не симптом.'}},
+{id:'q16',q:'«Наблюдение — это тоже позиция. Просто она…»',o:['Без риска','Без стопа: платишь за неё временем, которого у пациентки может не быть','С гарантией'],a:1,why:'Цена отсрочки. Держите и называете осторожностью — а платите временем. И на его вопрос он сам ответил: «Я не знаю. Я проверю».',t:{en:'Position without stop',ru:'Позиция без стопа',d:'Отсрочка — тоже решение. Просто оплаченное чужим временем.'}},
+{id:'q17',q:'«Надежда без расчёта называется…»',o:['Вера в чудо','Голая позиция','Долгосрок'],a:1,why:'Она не строит позицию на надежде. Но воду для того, кого любят, загребают двумя руками — и это тоже расчёт сердца.',t:{en:'Naked position',ru:'Голая позиция',d:'Без хеджа, без резерва, без второй ноги сделки. Обеспечение — ты сам.'}},
+{id:'q18',q:'«Скажите ей: не подписал». Что это значило?',o:['Он отказался от сделки, потерял контроль над холдингом — и сохранил 458 человек','Он не подписал открытку','Он забыл ручку'],a:0,why:'Впервые посчитал не то, что заработает, а то, что кто-то потеряет. Он не соврал ни разу. Он просто тогда не сказал.',t:{en:'I will not sign it',ru:'Не подписал',d:'Плохая сделка для себя — сохранённые люди. Он берёг. Глупо, по-мужски, но берёг.'}},
+{id:'q19',q:'«Слёзы — это не слабость. Это…»',o:['Нервный срыв','Избыточная ликвидность любви: объём больше одного сердца, переливается через край','Гормональный фон'],a:1,why:'Не закрывай кран. Пусть течёт. Он говорил с ней как с аналитиком даже когда она плакала — и это лечило лучше утешений.',t:{en:'Excess liquidity of love',ru:'Ликвидность любви',d:'Слишком большой объём для одного сердца. Не слабость — много любви.'}}
+];
+var byId={};POOL.forEach(function(q){byId[q.id]=q;});
+var earned=store.get('angel_earned',{});
+
+function score(){return Object.keys(earned).length;}
+function syncScore(){var s=score();['nbCnt','nbScore','scoreTop'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=s;});renderEarned();}
+function renderEarned(){
+  var box=document.getElementById('nbEarned');var ids=Object.keys(earned);
+  if(!ids.length){box.innerHTML='<p class="empty">Пока пусто. Отвечай на вопросы в главах — слова появятся здесь сами. Не выписать — уметь объяснить.</p>';return;}
+  box.innerHTML=ids.map(function(id){var t=byId[id].t;return '<div class="word"><span class="star">✦</span> <b>'+t.en+'</b> — '+t.ru+'<small>'+t.d+'</small></div>';}).join('');
+}
+
+/* ── квизы в главах ── */
+function buildQuiz(host,q){
+  host.innerHTML='<div class="q">'+q.q+'</div>'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>';}).join('')+'<div class="fb"></div>';
+  var fb=host.querySelector('.fb');
+  function lock(chosen){
+    var opts=host.querySelectorAll('.opt');
+    opts.forEach(function(b,i){b.disabled=true;if(i===q.a)b.classList.add('right');else if(i===chosen)b.classList.add('wrong');});
+  }
+  function showGood(){
+    fb.className='fb show good';
+    fb.innerHTML='<span class="grade">— Нормально.</span>'+q.why+'<br><span class="chip">✦ +1 слово в блокнот: '+q.t.en+'</span>';
+  }
+  function showBad(){
+    fb.className='fb show bad';
+    fb.innerHTML='<span class="grade">— Это ты запомнила, умничка. А теперь просто пойми.</span>'+q.why+'<br><button class="tbtn retry">Попробовать ещё</button>';
+    fb.querySelector('.retry').addEventListener('click',function(){buildQuiz(host,q);});
+  }
+  if(earned[q.id]!==undefined){lock(earned[q.id]);showGood();return;}
+  host.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.dataset.i;lock(i);
+      if(i===q.a){earned[q.id]=i;store.set('angel_earned',earned);syncScore();showGood();}
+      else showBad();
+    });
+  });
+}
+document.querySelectorAll('.quiz').forEach(function(host){var q=byId[host.dataset.q];if(q)buildQuiz(host,q);});
+
+/* ── оглавление + навигация ── */
+var chapters=[].slice.call(document.querySelectorAll('.chapter'));
+var tocList=document.getElementById('tocList'),nav=document.getElementById('nav');
+var opts='<option value="cover">❦ Обложка</option>';
+chapters.forEach(function(ch){
+  var li=document.createElement('li');
+  var days=ch.dataset.days;
+  li.innerHTML='<a href="#'+ch.id+'"><span>'+ch.dataset.title+'</span><small>'+(days==='0'?'ноль дней':'осталось '+days+' дн.')+'</small></a>';
+  tocList.appendChild(li);
+  opts+='<option value="'+ch.id+'">'+ch.dataset.title+'</option>';
+});
+opts+='<option value="exam">✦ Экзамен. Вопрос — ответ</option>';
+nav.innerHTML=opts;
+nav.addEventListener('change',function(){var el=document.getElementById(nav.value);if(el)el.scrollIntoView({behavior:'smooth'});});
+
+/* ── дни-ромбики ── */
+document.querySelectorAll('.stamp .dots').forEach(function(d){
+  var passed=+d.dataset.passed,h='';
+  for(var i=0;i<10;i++)h+='<i class="'+(i<passed?'f':'')+'"></i>';
+  d.innerHTML=h;
+});
+
+/* ── прогресс + активная глава ── */
+var thread=document.getElementById('thread'),ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    thread.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    var cur='cover';
+    chapters.forEach(function(ch){if(ch.getBoundingClientRect().top<140)cur=ch.id;});
+    var ex=document.getElementById('exam');if(ex.getBoundingClientRect().top<140)cur='exam';
+    if(nav.value!==cur)nav.value=cur;
+    ticking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ── шрифт / ночь ── */
+var fs=store.get('angel_fs',1);
+function applyFs(){document.documentElement.style.setProperty('--fs',fs);store.set('angel_fs',fs);}
+document.getElementById('fsPlus').addEventListener('click',function(){fs=Math.min(1.3,+(fs+0.08).toFixed(2));applyFs();});
+document.getElementById('fsMinus').addEventListener('click',function(){fs=Math.max(0.85,+(fs-0.08).toFixed(2));applyFs();});
+applyFs();
+var nightBtn=document.getElementById('nightBtn');
+function applyNight(on){document.body.classList.toggle('night',on);nightBtn.textContent=on?'☀️ День':'🌙 Нева';store.set('angel_night',on);}
+nightBtn.addEventListener('click',function(){applyNight(!document.body.classList.contains('night'));});
+applyNight(store.get('angel_night',false));
+
+/* ── блокнот ── */
+var drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+function openNb(o){drawer.classList.toggle('open',o);scrim.classList.toggle('show',o);}
+document.getElementById('nbBtn').addEventListener('click',function(){openNb(true);});
+document.getElementById('nbTop').addEventListener('click',function(){openNb(true);});
+document.getElementById('nbClose').addEventListener('click',function(){openNb(false);});
+scrim.addEventListener('click',function(){openNb(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')openNb(false);});
+document.getElementById('nbReset').addEventListener('click',function(){
+  if(!confirm('Новый блокнот? Все объяснённые слова сотрутся. Страницы кончаются — я покупаю такой же.'))return;
+  earned={};store.set('angel_earned',earned);syncScore();
+  document.querySelectorAll('.quiz').forEach(function(host){var q=byId[host.dataset.q];if(q)buildQuiz(host,q);});
+});
+syncScore();
+
+/* ── экзамен ── */
+var stage=document.getElementById('examStage'),best=store.get('angel_best',null);
+function bestLine(){document.getElementById('examBest')&&0;var b=stage.querySelector('.best');if(b)b.textContent=best!==null?('Лучший результат: '+best+'/10'+(best===10?' — «Нормально». Выше не бывает.':'')):'';}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var ex={qs:[],i:0,ok:0,miss:[]};
+function examProg(){
+  var h='<div class="prog">';
+  for(var k=0;k<10;k++){var cls=k<ex.i?(ex.miss.indexOf(k)>-1?'miss':'done'):(k===ex.i?'cur':'');h+='<i class="'+cls+'"></i>';}
+  return h+'</div>';
+}
+function examQ(){
+  var q=ex.qs[ex.i];
+  stage.innerHTML=examProg()+'<div class="quiz" style="margin:0"><div class="q">Вопрос '+(ex.i+1)+'/10. '+q.q+'</div>'+
+    q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>';}).join('')+'<div class="fb"></div></div>';
+  var fb=stage.querySelector('.fb');
+  stage.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.dataset.i;
+      stage.querySelectorAll('.opt').forEach(function(x,k){x.disabled=true;if(k===q.a)x.classList.add('right');else if(k===i)x.classList.add('wrong');});
+      var good=i===q.a;
+      if(good)ex.ok++;else ex.miss.push(ex.i);
+      fb.className='fb show '+(good?'good':'bad');
+      fb.innerHTML='<span class="grade">'+(good?'— Нормально.':'— Не знаю — тоже ответ. Только дорогой.')+'</span>'+q.why+'<br><button class="big" style="margin-top:14px;font-size:.9rem;padding:10px 26px">'+(ex.i<9?'Следующий вопрос':'Вердикт')+'</button>';
+      fb.querySelector('.big').addEventListener('click',function(){ex.i++;if(ex.i<10)examQ();else examDone();});
+    });
+  });
+}
+function examDone(){
+  if(best===null||ex.ok>best){best=ex.ok;store.set('angel_best',best);}
+  var v=ex.ok===10?'«Нормально». Это высшая оценка. Выше — только тишина, в которой он смотрит и не говорит ничего.':
+        ex.ok>=8?'Почти. Пауза длиной в четыре секунды — и «нормально».':
+        ex.ok>=5?'«Это ты запомнила, умничка. А теперь просто пойми». Открой блокнот и вернись.':
+        '«Не знаю — тоже ответ. Только дорогой. Незнание стоит денег, а притворство — репутации». Блокнот ждёт.';
+  var missed=ex.miss.length?'<div class="missed"><b>Повторить:</b><br>'+ex.miss.map(function(k){var t=ex.qs[k].t;return '✦ <b>'+t.en+'</b> — '+t.d;}).join('<br>')+'</div>':'';
+  stage.innerHTML='<div class="result"><div class="score">'+ex.ok+'/10</div><div class="verdict">'+v+'</div>'+missed+'<button class="big" id="examAgain">Ещё раз. Вопрос — ответ</button><div class="best">Лучший результат: '+best+'/10</div></div>';
+  document.getElementById('examAgain').addEventListener('click',startExam);
+}
+function startExam(){ex={qs:shuffle(POOL).slice(0,10),i:0,ok:0,miss:[]};examQ();}
+document.getElementById('examStart').addEventListener('click',startExam);
+bestLine();
+
+/* ── появление глав ── */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+
+/* ── фото: мягкая деградация без сети ── */
+document.querySelectorAll('.photo img').forEach(function(img){
+  img.addEventListener('error',function(){img.closest('.photo').classList.add('img-fallback');});
+});
+})();
+</script>
+</body>
+</html>
