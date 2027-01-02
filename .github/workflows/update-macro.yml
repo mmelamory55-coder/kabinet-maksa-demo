@@ -1,0 +1,43 @@
+name: "Макро-компас: обновление данных"
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # каждые 6 часов
+  workflow_dispatch: {}      # кнопка "Run workflow" в вкладке Actions
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_macro.py"
+      - ".github/workflows/update-macro.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch Smart-Lab and update files
+        run: python scripts/update_macro.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "macro-robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add macro-data.json macro-compass.html
+          if git diff --cached --quiet; then
+            echo "Данные не изменились — коммит не нужен"
+          else
+            git commit -m "auto: макро-данные Smart-Lab $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
