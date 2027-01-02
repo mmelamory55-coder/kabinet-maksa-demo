@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Исследовательский терминал квантового анализа эмитентов Мосбиржи — Кабинет Макса</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/600.css">
+<style>
+:root{
+--bg1:#2a0813;--bg2:#4a1025;--bg3:#1c050d;--surf:#3d0e1f;
+--gold:#d9b877;--gold-l:#efd9a7;--gold-d:#c49a58;
+--rose:#c9788a;--rose-d:#a05568;--ivory:#f4e8d6;--dim:#d8c4ab;--ink:#3a2410;
+--ok:#7cc88c;--ok-bg:rgba(124,200,140,.14);--bad:#e08585;--bad-bg:rgba(224,133,133,.13);
+--warn:#e6b45a;--info:#8fb8d8;--tpl:#c39bd8;--tpl-bg:rgba(160,110,200,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:19px}
+body{font-family:'Manrope','Segoe UI',sans-serif;color:var(--ivory);line-height:1.65;min-height:100vh;
+background:radial-gradient(1100px 600px at 85% -10%,rgba(201,120,138,.16),transparent 60%),
+radial-gradient(900px 700px at -10% 45%,rgba(217,184,119,.09),transparent 55%),
+linear-gradient(160deg,var(--bg2),var(--bg1) 45%,var(--bg3));}
+h1,h2,h3,h4,.serif{font-family:'Playfair Display',Georgia,serif}
+::selection{background:var(--gold);color:var(--ink)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--bg3)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold-l),var(--gold-d));border-radius:8px;border:3px solid var(--bg3)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+header{position:sticky;top:0;z-index:60;background:rgba(28,5,13,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,184,119,.3)}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 24px;max-width:1180px;margin:0 auto}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.25rem;color:var(--gold-l);cursor:pointer;margin-right:14px;line-height:1.1}
+.logo small{display:block;font-family:'Manrope';font-size:.58rem;letter-spacing:3px;color:var(--rose);font-weight:800}
+.nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:.86rem;padding:8px 11px;border-radius:10px;transition:.2s;white-space:nowrap}
+.nav a:hover{color:var(--gold-l);background:rgba(217,184,119,.12)}
+.nav a.on{color:var(--gold-l);background:rgba(217,184,119,.16);box-shadow:inset 0 -2px 0 var(--gold)}
+.nav a.navcalc{color:var(--gold-l);border:1px solid rgba(217,184,119,.55);background:rgba(217,184,119,.1);box-shadow:0 0 14px rgba(217,184,119,.18)}
+.section{padding:34px 0 60px}
+h1{font-size:2rem;color:var(--gold-l);line-height:1.2}
+h2{font-size:1.5rem;color:var(--gold-l);margin-bottom:8px}
+.sub{color:var(--dim);margin-bottom:18px;max-width:900px}
+.note{font-size:.85rem;color:var(--dim)}
+.panel{background:rgba(255,255,255,.04);border:1px solid rgba(217,184,119,.3);border-radius:20px;padding:26px;margin-bottom:22px}
+.btn{display:inline-block;cursor:pointer;border:none;text-decoration:none;font-weight:800;font-size:.95rem;padding:12px 22px;border-radius:13px;transition:.22s;font-family:'Manrope'}
+.btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:var(--ink)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,184,119,.3)}
+.btn-rose{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff}
+.btn-sm{padding:8px 15px;font-size:.82rem;border-radius:10px}
+.ab{min-width:38px;height:38px;padding:0 12px;border-radius:9px;border:1px solid rgba(217,184,119,.4);background:rgba(217,184,119,.07);color:var(--ivory);font-weight:800;font-size:.82rem;cursor:pointer;transition:.18s;font-family:'Manrope'}
+.ab:hover{border-color:var(--gold-l);background:rgba(217,184,119,.16)}
+.ab.on{background:rgba(217,184,119,.22);color:var(--gold-l);border-color:var(--gold-l)}
+.gtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.gtools input[type=text]{flex:1;min-width:220px;background:rgba(0,0,0,.28);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:11px 15px;font-family:inherit;font-size:.95rem}
+.gtools input:focus{outline:none;border-color:var(--gold-l)}
+.addform{background:rgba(0,0,0,.22);border:1px dashed rgba(217,184,119,.5);border-radius:15px;padding:20px;margin-top:18px}
+.addform h4{color:var(--gold-l);margin-bottom:12px;font-size:1.05rem}
+.addform input,.addform textarea,.addform select{width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:10px 14px;font-family:inherit;font-size:.92rem;margin-bottom:10px}
+.addform textarea{min-height:74px;resize:vertical;line-height:1.55}
+.addform input:focus,.addform textarea:focus,.addform select:focus{outline:none;border-color:var(--gold-l)}
+.addform select option{background:var(--bg1);color:var(--ivory)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+@media(max-width:760px){.frow,.frow3{grid-template-columns:1fr}}
+.empty{color:var(--dim);font-style:italic;padding:16px 0}
+.ibtn{background:none;border:1px solid rgba(217,184,119,.35);color:var(--dim);min-width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:.82rem;transition:.18s;padding:0 8px}
+.ibtn:hover{color:var(--gold-l);border-color:var(--gold);background:rgba(217,184,119,.12)}
+.badge{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 11px;border-radius:20px;border:1px solid transparent;vertical-align:middle}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.b-warn{background:rgba(230,180,90,.15);color:var(--warn)}
+.b-info{background:rgba(143,184,216,.15);color:var(--info)}
+.b-tpl{background:var(--tpl-bg);color:var(--tpl);border-color:rgba(160,110,200,.5)}
+.b-dim{background:rgba(216,196,171,.12);color:var(--dim)}
+.qtabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.qtab{cursor:pointer;border:1px solid rgba(217,184,119,.4);background:rgba(0,0,0,.2);color:var(--dim);font-weight:800;font-size:.88rem;padding:12px 18px;border-radius:13px;font-family:'Manrope';transition:.2s;text-align:left}
+.qtab small{display:block;font-weight:600;font-size:.7rem;color:var(--rose);letter-spacing:.5px}
+.qtab.on{color:var(--gold-l);border-color:var(--gold-l);background:rgba(217,184,119,.14);box-shadow:0 0 16px rgba(217,184,119,.15)}
+.qform{display:none}
+.qform.on{display:block}
+.qcard{background:linear-gradient(160deg,rgba(61,14,31,.9),rgba(42,8,19,.9));border:1px solid rgba(217,184,119,.3);border-radius:15px;padding:18px 20px;margin-bottom:14px}
+.qcard.tpl{border-color:rgba(160,110,200,.55);box-shadow:0 0 0 1px rgba(160,110,200,.25)}
+.qcard h3{color:var(--gold-l);font-size:1.15rem;margin-bottom:4px}
+.qhead{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.qhead .sp{margin-left:auto;display:flex;gap:6px}
+table.qt{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+table.qt th{color:var(--rose);text-align:left;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-bottom:1px solid rgba(217,184,119,.3)}
+table.qt td{padding:7px 10px;border-bottom:1px solid rgba(217,184,119,.12);color:var(--dim);vertical-align:top}
+table.qt td b{color:var(--ivory)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kv .k{background:rgba(0,0,0,.25);border:1px solid rgba(217,184,119,.2);border-radius:12px;padding:10px 14px}
+.kv .k small{display:block;color:var(--rose);font-size:.66rem;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.kv .k b{color:var(--gold-l);font-size:1.05rem}
+.ledger2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+@media(max-width:760px){.ledger2{grid-template-columns:1fr}}
+.ledger2 .side{background:rgba(0,0,0,.22);border-radius:12px;padding:12px 15px;border:1px solid rgba(217,184,119,.18)}
+.ledger2 .side small{display:block;color:var(--rose);font-size:.66rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.pbar{height:9px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose-d),var(--gold));border-radius:6px}
+.evslots{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.evslots span{font-size:.74rem;background:rgba(143,184,216,.1);border:1px solid rgba(143,184,216,.3);color:var(--info);border-radius:9px;padding:4px 10px}
+.evslots span.miss{opacity:.5;border-style:dashed}
+.mbachip{display:inline-block;font-size:.72rem;font-weight:700;background:rgba(201,120,138,.13);border:1px solid rgba(201,120,138,.4);color:var(--rose);border-radius:9px;padding:3px 10px;margin:2px 4px 2px 0}
+.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+.meter .bar{flex:1;min-width:160px;height:12px;background:rgba(0,0,0,.35);border-radius:7px;position:relative;overflow:visible}
+.meter .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--rose-d),var(--gold))}
+.meter .bar em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--info);opacity:.8}
+.slider{display:grid;grid-template-columns:220px 1fr 90px;gap:12px;align-items:center;margin:10px 0}
+@media(max-width:760px){.slider{grid-template-columns:1fr;gap:4px}}
+.slider label{font-weight:700;font-size:.88rem;color:var(--ivory)}
+.slider input[type=range]{width:100%;accent-color:var(--gold)}
+.slider output{color:var(--gold-l);font-weight:800;text-align:right}
+.src{font-size:.74rem;color:var(--info)}
+.src a{color:var(--info)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);z-index:120;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:var(--ink);font-weight:800;padding:13px 24px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;transition:.3s;max-width:90vw;font-size:.9rem}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast button{margin-left:10px;border:none;background:rgba(58,36,16,.2);color:var(--ink);font-weight:800;border-radius:8px;padding:4px 10px;cursor:pointer}
+details.study{margin-top:10px}
+details.study summary{cursor:pointer;color:var(--gold-l);font-weight:700;font-size:.85rem}
+.foot{padding:26px 0 46px;color:var(--dim);font-size:.8rem;border-top:1px solid rgba(217,184,119,.2)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav">
+<div class="logo" onclick="location.href='index.html#home'">Кабинет Макса<small>КИРА &amp; МАКС</small></div>
+<a href="index.html#home">Главная</a>
+<a href="index.html#topics">Темы</a>
+<a href="index.html#glossary">Глоссарий</a>
+<a href="index.html#mult">Мультипликаторы</a>
+<a href="index.html#reports">3 отчёта</a>
+<a href="index.html#exam">Экзамен</a>
+<a href="index.html#finlab">✦ Калькуляторы</a>
+<a href="index.html#gallery">Галерея</a>
+<a href="quant-terminal.html" class="navcalc on" title="Исследовательский терминал квантового анализа эмитентов Мосбиржи">✦ Квант-терминал</a>
+</nav>
+</header>
+
+<div class="wrap section">
+<h1>Исследовательский терминал квантового анализа эмитентов Мосбиржи</h1>
+<p class="sub">Исследования из <b>@kladovye</b> и архива <b>@cladovye</b> — не «каша-таблица», а <b>три связанные формы-калькулятора</b>: всё сходится по тикеру, датам и столбцу «ИСХОД». Блок «Менеджмент и Совет директоров» — главный источник количественного альфа-сигнала. Данные хранятся в твоём браузере; котировки — живой MOEX ISS (без ключей).</p>
+
+<div class="panel">
+<div class="gtools">
+<input type="text" id="qSearch" placeholder="Любое написание: Полюс, PLZL, Софтлайн, SOFL, id37065, МТС, Диасофт, ВТБ, ЛСР, Совкомбанк, Мосбиржа, Селектел, Яндекс…" onkeydown="if(event.key==='Enter')qOpen()">
+<button class="btn btn-gold btn-sm" onclick="qOpen()">Открыть досье</button>
+<button class="ab" onclick="qToggleAdd()">+ Добавить тикер Мосбиржи</button>
+</div>
+<div class="gtools" id="qChips"></div>
+<div class="addform" id="qAddBox" style="display:none">
+<h4>+ Новый эмитент Мосбиржи</h4>
+<div class="frow">
+<input type="text" id="qNewTicker" placeholder="Тикер: например, SELG">
+<input type="text" id="qNewName" placeholder="Название (если пусто — подтянем с MOEX ISS)">
+</div>
+<button class="btn btn-gold btn-sm" onclick="qAddTicker()">Найти на Мосбирже и добавить</button>
+<span class="note" style="margin-left:10px">Если ISS недоступен — заполни название вручную, кнопка добавит эмитента offline.</span>
+</div>
+</div>
+
+<div id="qDossier" style="display:none">
+<div class="panel">
+<div class="qhead">
+<h2 id="qCoName" style="margin:0"></h2>
+<span class="badge b-info" id="qCoTicker"></span>
+<span class="badge b-dim" id="qCoSector"></span>
+</div>
+<div class="kv" id="qCoKv"></div>
+<div class="qtabs">
+<button class="qtab on" id="qt1" onclick="qTab(1)">Форма №1 · Прогноз → Исход → Слом<small>покрытие брокерами · лига точности · консенсус</small></button>
+<button class="qtab" id="qt2" onclick="qTab(2)">Форма №2 · Менеджмент и Совет директоров<small>летопись по годам · GFI · Governance Discount</small></button>
+<button class="qtab" id="qt3" onclick="qTab(3)">Форма №3 · Драйверы, Шумы, Облигации<small>Event Study AR/CAR · долговой паспорт · стресс-калькулятор</small></button>
+</div>
+</div>
+
+<!-- ================= ФОРМА 1 ================= -->
+<div class="qform on" id="qf1">
+<div class="panel">
+<h2>Калиброванный консенсус и лига брокеров</h2>
+<p class="note">Карточки с фиолетовым бейджем <span class="badge b-tpl">ШАБЛОН СХЕМЫ · demo_template</span> исключены из консенсуса и лиги — выборка никогда не загрязняется примерами.</p>
+<div class="kv" id="qConsensus"></div>
+<div id="qLeague"></div>
+<div class="gtools">
+<button class="btn btn-rose btn-sm" onclick="qCheckOutcomes()">⟳ Сверить исходы с MOEX ISS</button>
+<span class="note">Для карточек, у которых горизонт уже прошёл: цена закрытия на дату горизонта → ДОСТИГНУТ / ПРОМАХ + ошибка в п.п.</span>
+</div>
+</div>
+<div id="qCoverage"></div>
+<div class="addform">
+<h4 id="qCovFormTitle">+ Добавить карточку покрытия (брокер × документ × сценарий)</h4>
+<div class="frow3">
+<input type="text" id="cBroker" placeholder="Брокер: АТОН, БКС, Сбер CIB…">
+<input type="text" id="cDoc" placeholder="Документ: «Стратегия 4К26», с. 12">
+<input type="text" id="cScenario" placeholder="Сценарий: базовый / бычий / медвежий">
+</div>
+<div class="frow3">
+<input type="text" id="cPubDate" placeholder="Дата публикации: ГГГГ-ММ-ДД">
+<input type="text" id="cPriceDate" placeholder="Дата цен внутри модели: ГГГГ-ММ-ДД">
+<input type="text" id="cEntry" placeholder="Вход в модельный портфель: ГГГГ-ММ-ДД @ цена ₽">
+</div>
+<div class="frow3">
+<input type="text" id="cTarget" placeholder="Таргет, ₽ (пусто = нет данных)">
+<input type="text" id="cRating" placeholder="Рейтинг: BUY / HOLD / SELL">
+<input type="text" id="cHorizon" placeholder="Горизонт, мес (например, 12)">
+</div>
+<div class="frow">
+<input type="text" id="cAssump" placeholder="Допущения: ставка ЦБ 16%; rf 13%; ke 19%; дивы — мораторий; проект — Сухой Лог; раскрытие — сокращённое">
+<input type="text" id="cBreak" placeholder="Где сломалось: например, покупка через 124 дня после governance-слома">
+</div>
+<div class="frow">
+<input type="text" id="cSrc" placeholder="Источник (URL или файл/страница)">
+<select id="cProv">
+<option value="verified_public">verified_public — проверенный публичный источник</option>
+<option value="user_pdf_extract">user_pdf_extract — извлечено из моего PDF</option>
+<option value="user_text">user_text — мой текст/конспект</option>
+<option value="demo_template">demo_template — ШАБЛОН СХЕМЫ (вне консенсуса)</option>
+</select>
+</div>
+<button class="btn btn-gold btn-sm" onclick="qCovSave()">Записать карточку</button>
+<span class="note" id="cEditHint" style="margin-left:10px"></span>
+</div>
+</div>
+
+<!-- ================= ФОРМА 2 ================= -->
+<div class="qform" id="qf2">
+<div class="panel">
+<h2>Количественный контур менеджмента</h2>
+<div class="kv" id="qGovKv"></div>
+<div class="meter" id="qIndepMeter"></div>
+<div class="frow3">
+<label class="note">Качество раскрытия
+<select id="qDisclosure" onchange="qSetDisclosure(this.value)" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px">
+<option value="1">Полное МСФО (1.0)</option>
+<option value="0.5">Задержка раскрытия (0.5)</option>
+<option value="0.3">Сокращённая отчётность (0.3)</option>
+</select></label>
+<label class="note">Макс. премия за governance, п.п. к ke
+<input type="text" id="qGovMax" value="6" onchange="qSetGovMax(this.value)" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px"></label>
+<div class="note" style="align-self:end">GFI = доля исполненных гайденсов (ЧАСТИЧНО = % выполнения). Governance Score = 0.5·GFI + 0.2·независимость СД + 0.2·раскрытие + 0.1·стабильность команды. Премия к ke = (1 − Score) × максимум.</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Реестр Совета директоров и C-level</h2>
+<div id="qRoster"></div>
+<div class="addform">
+<h4>+ Записать директора / топ-менеджера</h4>
+<div class="frow3">
+<input type="text" id="rName" placeholder="ФИО (или «сводно: 12 директоров»)">
+<select id="rBody"><option>Совет директоров</option><option>Правление</option><option>C-level</option></select>
+<input type="text" id="rRole" placeholder="Роль: председатель, независимый директор, CEO…">
+</div>
+<div class="frow3">
+<select id="rStatus"><option>действует</option><option>ушёл</option><option>переизбран</option></select>
+<select id="rIndep"><option value="0">не независим</option><option value="1">независим</option><option value="">не указано</option></select>
+<input type="text" id="rDates" placeholder="Даты: с 2024-06 по 2026-05">
+</div>
+<div class="frow">
+<input type="text" id="rReason" placeholder="Причина смены / решение">
+<input type="text" id="rImpact" placeholder="Влияние на стратегию и котировки">
+</div>
+<div class="frow">
+<input type="text" id="rSummary" placeholder="Сводно (опционально): всего=12; независимых=6">
+<input type="text" id="rSrc" placeholder="Источник: файл/с. или URL">
+</div>
+<button class="btn btn-gold btn-sm" onclick="qRosterAdd()">Записать в реестр</button>
+</div>
+</div>
+
+<div class="panel">
+<h2>Накопительная летопись по годам</h2>
+<div class="gtools" id="qYears"></div>
+<div class="gtools" id="qLedgerFilters"></div>
+<div id="qLedger"></div>
+<div class="addform">
+<h4 id="qLedFormTitle">+ Записать гайденс / решение СД</h4>
+<div class="frow3">
+<input type="text" id="lDate" placeholder="Дата: ГГГГ-ММ-ДД (или год)">
+<select id="lType"><option value="guidance">гайденс / обещание рынка</option><option value="decision">решение СД / смена менеджмента</option><option value="disclosure">качество раскрытия</option></select>
+<select id="lStatus"><option>В РАБОТЕ</option><option>УСПЕХ</option><option>ЧАСТИЧНО</option><option>ПРОВАЛ</option><option>СЛОМ</option></select>
+</div>
+<div class="frow">
+<textarea id="lPlan" placeholder="Слева: План / Гайденс / Ожидание рынка (с ориентиром из презентации IR)"></textarea>
+<textarea id="lFact" placeholder="Справа: Факт / Результат / Решение (из отчётности или раскрытия)"></textarea>
+</div>
+<div class="frow3">
+<input type="text" id="lPct" placeholder="% выполнения (например, 74)">
+<input type="text" id="lAr" placeholder="Реакция цены / Abnormal Return, % (например, −8.4)">
+<input type="text" id="lMba" placeholder="MBA-модули: capital_allocation, corporate_governance…">
+</div>
+<textarea id="lCause" placeholder="Причина и анализ: почему так вышло и что это меняет"></textarea>
+<div class="frow3">
+<input type="text" id="lEvPres" placeholder="Доказательство 1 — Презентация: файл/слайд">
+<input type="text" id="lEvRep" placeholder="Доказательство 2 — Отчётность: файл/с.">
+<input type="text" id="lEvBrk" placeholder="Доказательство 3 — Оценка брокера: файл/с.">
+</div>
+<input type="text" id="lSrc" placeholder="Источник (URL)">
+<button class="btn btn-gold btn-sm" onclick="qLedgerSave()">Записать в летопись — индексы пересчитаются мгновенно</button>
+<span class="note" id="lEditHint" style="margin-left:10px"></span>
+</div>
+</div>
+
+<div class="panel">
+<h2>Мостик «MBA-полка ↔ кейс эмитента»</h2>
+<p class="note">Проблемы компании автоматически связываются с модулями MBA-полки: теория из книг → проверяемый кейс на Мосбирже.</p>
+<div id="qMba"></div>
+</div>
+</div>
+
+<!-- ================= ФОРМА 3 ================= -->
+<div class="qform" id="qf3">
+<div class="panel">
+<h2>Драйверы и структурные сломы</h2>
+<p class="note">Методологическое правило: совпадение по дате и величине AR/CAR [−5; +20] — это <b>кандидат в атрибуцию, а не доказанная причинность</b>. AR = доходность акции − β · доходность IMOEX за тот же день.</p>
+<div id="qDrivers"></div>
+</div>
+<div class="panel">
+<h2>Шумы-кандидаты</h2>
+<p class="note">Краткосрочные всплески и комментарии брокеров с высоким отыгрышем к +20 дню. Не смешиваются с драйверами.</p>
+<div id="qNoise"></div>
+<div class="addform">
+<h4>+ Записать событие</h4>
+<div class="frow3">
+<input type="text" id="eDate" placeholder="Дата события: ГГГГ-ММ-ДД">
+<select id="eKind"><option value="driver">драйвер / структурный слом</option><option value="noise">шум-кандидат</option></select>
+<select id="eClass"><option value="buyback">байбэк вместо дивидендов</option><option value="spo">допэмиссия / SPO (размытие)</option><option value="divpolicy">слом дивполитики</option><option value="disclosure">шок раскрытия</option><option value="mgmt">смена менеджмента / СД</option><option value="other">прочее</option></select>
+</div>
+<input type="text" id="eTitle" placeholder="Событие: например, байбэк по 675 ₽ вместо дивидендов">
+<input type="text" id="eNote" placeholder="Комментарий / гипотеза атрибуции">
+<input type="text" id="eSrc" placeholder="Источник (URL)">
+<button class="btn btn-gold btn-sm" onclick="qEventAdd()">Записать событие</button>
+</div>
+</div>
+
+<div class="panel">
+<h2>Долговой паспорт и выпуски облигаций</h2>
+<div id="qBonds"></div>
+<div class="addform">
+<h4>+ Записать выпуск облигаций</h4>
+<div class="frow3">
+<input type="text" id="bName" placeholder="Выпуск: Селектел 001Р-10R">
+<input type="text" id="bIsin" placeholder="ISIN (если известен)">
+<input type="text" id="bDate" placeholder="Дата размещения: ГГГГ-ММ-ДД">
+</div>
+<div class="frow3">
+<input type="text" id="bVol" placeholder="Объём, млрд ₽">
+<select id="bCoupon"><option value="fix">фикс</option><option value="float">флоатер (КС + спред)</option><option value="fix+float">программа: фикс + флоатер</option></select>
+<input type="text" id="bRate" placeholder="Ставка фикса, % (для флоатера пусто)">
+</div>
+<div class="frow3">
+<input type="text" id="bSpread" placeholder="Спред, б.п. (например, 234)">
+<input type="text" id="bRating" placeholder="Рейтинг: ruAA-…">
+<input type="text" id="bPurpose" placeholder="Цель займа">
+</div>
+<button class="btn btn-gold btn-sm" onclick="qBondAdd()">Записать выпуск</button>
+</div>
+</div>
+
+<div class="panel">
+<h2>Живой стресс-калькулятор</h2>
+<p class="note">Governance Discount подтягивается прямо из Формы №2. Модель Гордона: P = D₁ / (ke − g). Все допущения ниже — редактируемые предположения, а не факты.</p>
+<div class="frow3">
+<label class="note">rf — безрисковая ставка (ОФЗ), %<input type="text" id="sRf" onchange="qSetSetting('rf',this.value)" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px"></label>
+<label class="note">ERP — премия за риск акций, %<input type="text" id="sErp" onchange="qSetSetting('erp',this.value)" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px"></label>
+<label class="note">β к IMOEX (по умолчанию 1.0 — уточни)<input type="text" id="sBeta" onchange="qSetSetting('beta',this.value)" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px"></label>
+</div>
+<div class="frow3">
+<label class="note">D₁ — ожидаемый поток на акцию, ₽<input type="text" id="sD1" onchange="qSetSetting('d1',this.value)" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px"></label>
+<label class="note">g — вечный рост, %<input type="text" id="sG" onchange="qSetSetting('g',this.value)" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px"></label>
+<label class="note">Текущая цена, ₽ (пусто = подтянуть с ISS)<input type="text" id="sPrice" onchange="qSetSetting('price',this.value)" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px"></label>
+</div>
+<label class="note">КС ЦБ для купона флоатера, %<input type="text" id="sKey" onchange="qSetSetting('keyRate',this.value)" style="width:100%;max-width:240px;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:9px 12px;margin-top:4px"></label>
+<div class="slider"><label>Δrf — шок ставки / ОФЗ</label><input type="range" id="slRf" min="-5" max="5" step="0.25" value="0" oninput="qStress()"><output id="slRfV">+0.00 п.п.</output></div>
+<div class="slider"><label>ΔERP — шок премии за риск</label><input type="range" id="slErp" min="-3" max="3" step="0.25" value="0" oninput="qStress()"><output id="slErpV">+0.00 п.п.</output></div>
+<div class="slider"><label>ΔGovernance — доп. премия сверх Формы №2</label><input type="range" id="slGov" min="0" max="6" step="0.25" value="0" oninput="qStress()"><output id="slGovV">+0.00 п.п.</output></div>
+<div class="gtools"><button class="ab" onclick="qLivePrice()">⟳ Подтянуть текущую цену с MOEX ISS</button></div>
+<div class="kv" id="qStressOut"></div>
+</div>
+
+<div class="panel">
+<h2>+ Загрузить PDF / текст в Кладовую</h2>
+<p class="note">Классификатор 7 полок: стратегия · обзор компании · презентация эмитента · годовой отчёт · макро · менеджмент-книга · прочее. Полка «менеджмент-книга» автоматически индексируется по 5 модулям MBA-полки. PDF в браузере не парсится: прогони его локальным конвейером <b>kladovaya_quant</b> (pdfplumber/PyMuPDF) и вставь сюда текст — или загрузи .txt.</p>
+<div class="gtools">
+<input type="file" id="qFile" accept=".txt,.md,text/plain" style="display:none" onchange="qIngestFile(this)">
+<button class="ab" onclick="$('qFile').value='';$('qFile').click()">📄 Выбрать .txt</button>
+<input type="text" id="qDocName" placeholder="Имя документа: «Полюс — презентация IR 2026», «АТОН стратегия 4К26»…">
+</div>
+<textarea id="qIngestText" placeholder="…или вставь текст исследования / презентации / годового отчёта сюда" style="width:100%;min-height:120px;background:rgba(0,0,0,.3);border:1px solid rgba(217,184,119,.4);border-radius:11px;color:var(--ivory);padding:12px 15px;font-family:inherit;font-size:.9rem"></textarea>
+<div class="gtools"><button class="btn btn-gold btn-sm" onclick="qIngest()">Разложить на полки и извлечь кандидатов</button></div>
+<div id="qIngestOut"></div>
+</div>
+<div class="panel">
+<h2>Полки Кладовой и журнал загрузки</h2>
+<div id="qShelves"></div>
+<div id="qIngestLog"></div>
+</div>
+</div>
+</div>
+
+<div id="qHome" class="panel">
+<h2>Выбери эмитента</h2>
+<p class="empty">Введи любое написание компании в окне сверху — откроется одно досье, разложенное на три формы. Стартовая база — факты из открытых источников (у каждого факта есть provenance и ссылка); шаблоны схем помечены фиолетовым и исключены из расчётов.</p>
+</div>
+
+<div class="foot">
+<div class="legend">
+<span class="badge b-ok">verified_public — проверенный публичный факт</span>
+<span class="badge b-info">user_pdf_extract / user_text — твои материалы</span>
+<span class="badge b-tpl">demo_template — шаблон схемы, вне консенсуса</span>
+</div>
+<p>Главное правило: если данных нет — «Нет данных» / «Требуется загрузка отчёта». Не выдумывать цифры. Честность данных (provenance) важнее полноты. Котировки: MOEX ISS (iss.moex.com), без ключей. Всё сохраняется в localStorage твоего браузера.</p>
+</div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ================= УТИЛИТЫ ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/\s/g,'').replace(/−/g,'-').replace(',','.'));return isFinite(n)?n:null};
+const nf=(x,d)=>x==null||!isFinite(x)?'—':x.toLocaleString('ru-RU',{maximumFractionDigits:d==null?2:d});
+const pc=(x,d)=>x==null||!isFinite(x)?'—':(x*100).toLocaleString('ru-RU',{maximumFractionDigits:d==null?1:d})+'%';
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=(d,n)=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const addMonths=(d,n)=>{const t=new Date(d+'T00:00:00Z');t.setUTCMonth(t.getUTCMonth()+n);return t.toISOString().slice(0,10)};
+let toastTimer=null,undoFn=null;
+function toast(msg,undo){const t=$('toast');t.innerHTML=esc(msg)+(undo?' <button onclick="undoFn&&undoFn();this.parentNode.classList.remove(\'show\')">Вернуть</button>':'');undoFn=undo||null;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),6000)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const QKEY='km_quant_v1';
+
+/* ================= MBA-ПОЛКА ================= */
+const MBA={
+corporate_governance:'Корпоративное управление и Совет директоров',
+capital_allocation:'Аллокация капитала, M&A и корпоративные финансы',
+strategy_turnaround:'Стратегия, трансформация и антикризисное управление',
+financial_analysis:'Финансовый анализ, учёт и оценка',
+leadership_org:'Лидерство, топ-команда и организационный дизайн'};
+const SHELVES=['стратегия','обзор компании','презентация эмитента','годовой отчёт','макро','менеджмент-книга','прочее'];
+const PROV={verified_public:['b-ok','verified_public'],user_pdf_extract:['b-info','user_pdf_extract'],user_text:['b-info','user_text'],demo_template:['b-tpl','ШАБЛОН СХЕМЫ · demo_template'],parsed_local:['b-info','parsed_local']};
+function provBadge(p){const x=PROV[p]||['b-dim',p||'нет provenance'];return '<span class="badge '+x[0]+'">'+esc(x[1])+'</span>'}
+function statusBadge(s){const m={'УСПЕХ':'b-ok','ДОСТИГНУТ':'b-ok','ЧАСТИЧНО':'b-warn','В РАБОТЕ':'b-info','ОЖИДАЕТ':'b-info','ПРОВАЛ':'b-bad','СЛОМ':'b-bad','ПРОМАХ':'b-bad'};return '<span class="badge '+(m[s]||'b-dim')+'">'+esc(s)+'</span>'}
+
+/* ================= СТАРТОВАЯ БАЗА ================= */
+function seed(){
+const S={v:1,companies:[],coverage:[],roster:[],ledger:[],events:[],bonds:[],documents:[],ingestLog:[],cache:{}};
+const co=(t,n,sec,al,st)=>S.companies.push({ticker:t,name:n,sector:sec,aliases:[n.toLowerCase(),t.toLowerCase()].concat(al||[]),settings:Object.assign({rf:16,erp:6,beta:1,g:3,d1:null,price:null,keyRate:16,disclosure:1,govMax:6},st||{})});
+co('PLZL','Полюс','Золотодобыча',['polyus','poly'],{disclosure:0.3});
+co('SBER','Сбербанк','Банки',['сбер','sberbank']);
+co('MTSS','МТС','Телеком',['mts','мтс']);
+co('DIAS','Диасофт','IT-сектор',['diasoft','диасофт']);
+co('MOEX','Московская биржа','Финансовая инфраструктура',['мосбиржа','московская биржа','moex']);
+co('SOFL','Софтлайн','IT-сектор',['softline','софтлайн','id37065','37065','e-disclosure id=37065']);
+co('SELG','Селектел','IT / ЦОД',['selectel','селектел']);
+co('YDEX','Яндекс','IT-сектор',['yandex','яндекс','yndx']);
+co('LSRG','ЛСР','Девелопмент',['lsr','лср']);
+co('SVCB','Совкомбанк','Банки',['sovcombank','совкомбанк','svcb']);
+co('RENI','Ренессанс Страхование','Страхование',['ренессанс','renaissance','reni']);
+co('VTBR','ВТБ','Банки',['vtb','втб']);
+co('AFLT','Аэрофлот','Авиаперевозки',['aeroflot','аэрофлот']);
+/* --- Форма 1: покрытие --- */
+S.coverage.push({id:uid(),ticker:'PLZL',broker:'АТОН',doc:'Стратегия / модельный портфель АТОН, ноябрь 2026',scenario:'базовый',pubDate:'2026-11-13',priceDate:'2026-11-06',entryDate:'2026-11-09',entryPrice:1144,target:null,rating:'BUY (в модельном портфеле)',horizonMonths:12,horizonDate:'2027-11-13',assumptions:'ставка ЦБ: нет данных; rf: нет данных; ke: нет данных; дивиденды: мораторий до 2030; проект: Сухой Лог; раскрытие: сокращённое 1П26',breakNote:'Покупка через 124 дня после объявления моратория на дивиденды — кейс гипотезы Sell-Side Post-Break Lag: обыгрывает ли покупка «на просадке после governance-слома» рынок на +6/+12М?',prov:'verified_public',src:'https://www.finam.ru/publications/item/sovet-direktorov-polyusa-prinyal-k-svedeniyu-rekomendatsiyu-menedzhmenta-po-dividendam-20260710-1118/',actual:null});
+S.coverage.push({id:uid(),ticker:'PLZL',broker:'Брокер №2 (до парсинга реальных PDF)',doc:'Шаблонная карточка — заменить реальным PDF из Кладовой',scenario:'базовый',pubDate:null,priceDate:null,entryDate:null,entryPrice:null,target:1500,rating:'BUY',horizonMonths:12,horizonDate:null,assumptions:'ставка ЦБ 16%; rf 13%; ke 19%; дивиденды — по политике; проект — рост производства; раскрытие — полное',breakNote:'Шаблон схемы: демонстрирует структуру карточки, пока реальный PDF второго брокера не распарсен.',prov:'demo_template',src:'',actual:null});
+S.coverage.push({id:uid(),ticker:'SBER',broker:'Учебный дом (закрытый горизонт)',doc:'Закрытый учебный горизонт Сбера — шаблон схемы',scenario:'базовый',pubDate:'2026-01-15',priceDate:'2026-01-10',entryDate:null,entryPrice:null,target:380,rating:'BUY',horizonMonths:11,horizonDate:'2026-12-15',assumptions:'ставка ЦБ 16%; rf 13%; ke 18%; дивиденды 50% ЧП; проект — нет; раскрытие — полное',breakNote:'Учебный пример исхода: не участвует в лиге и консенсусе.',prov:'demo_template',src:'',actual:null});
+S.coverage.push({id:uid(),ticker:'MTSS',broker:'АТОН',doc:'Позиция по МТС (дата публикации: нет данных)',scenario:'базовый',pubDate:null,priceDate:null,entryDate:null,entryPrice:233.1,target:null,rating:'BUY → закрыта',horizonMonths:null,horizonDate:null,assumptions:'дивиденды: слом дивполитики; менеджмент: перестройка 2024–2026; прочее: нет данных',breakNote:'Слом дивполитики на фоне перестройки менеджмента 2024–2026: АТОН вышел с −24,7% (233,1 → 175,5 ₽). Исход зафиксирован из публичного источника.',prov:'verified_public',src:'https://adindex.ru/news/digital/2026/02/5/342230.phtml',actual:{close:175.5,date:null,retPp:-24.7,errorPp:null,outcome:'ПРОМАХ',mode:'по направлению (таргет не указан)',checkedAt:'из источника'}});
+/* --- Форма 2: реестр СД --- */
+S.roster.push({id:uid(),ticker:'MOEX',body:'Совет директоров',name:'Наблюдательный совет — сводно',role:'12 директоров',status:'действует',indep:null,dates:'',reason:'',impact:'6 из 12 независимых (50%) — эталонный ориентир качества СД (Кодекс ЦБ РФ: минимум ≥ 33,3%, эталон ≥ 50%).',summary:{total:12,indep:6},prov:'verified_public',src:'https://www.moex.com/n101427'});
+/* --- Форма 2: летопись --- */
+S.ledger.push({id:uid(),ticker:'PLZL',date:'2026-07-10',year:2026,type:'guidance',status:'СЛОМ',plan:'Дивиденды по дивполитике — ожидание рынка',fact:'Менеджмент рекомендовал СД мораторий на дивиденды до 2030 г.; СД принял рекомендацию к сведению (10.07.2026)',pct:0,cause:'Приоритет — капзатраты (Сухой Лог). Мораторий + сокращённое раскрытие 1П26 дают GFI = 0% и повышенный Governance Discount.',ar:null,mba:['capital_allocation'],ev:{pres:'',report:'',broker:''},prov:'verified_public',src:'https://mec-analytics.ru/media/news/menedzhment-polyusa-nameren-rekomendovat-sovetu-direktorov-priostanovit-vyplatu-dividendov-do-2030-g/'});
+S.ledger.push({id:uid(),ticker:'PLZL',date:'2026',year:2026,type:'disclosure',status:'СЛОМ',plan:'Полное раскрытие МСФО — ожидание рынка',fact:'Сокращённая отчётность за 1П26 — шок качества раскрытия (Disclosure Quality Shock)',pct:null,cause:'Категориальный фактор для таблицы mgmt_ledger: по всем таким случаям в архиве измеряется средний CAR [−5; +20].',ar:null,mba:['corporate_governance','financial_analysis'],ev:{pres:'',report:'Отчётность 1П26 (сокращённая)',broker:''},prov:'verified_public',src:''});
+S.ledger.push({id:uid(),ticker:'DIAS',date:'2024',year:2024,type:'guidance',status:'ПРОВАЛ',plan:'Выручка 20,2 млрд ₽ к 2026 г. — ориентир IPO',fact:'Факт: требуется загрузка отчётности. Котировки к окт. 2026 — примерно в 4 раза ниже цены IPO.',pct:null,cause:'Срыв IPO-ориентиров роста. Частичная компенсация акционерам — дивиденды 2026 г.',ar:null,mba:['financial_analysis','strategy_turnaround'],ev:{pres:'IPO-проспект (ориентиры)',report:'',broker:'Финам, 15.10.2026'},prov:'verified_public',src:'https://www.finam.ru/publications/item/pochemu-aktsii-diasoft-torguyutsya-v-4-raza-deshevle-tseny-ipo-20261015-1810/'});
+S.ledger.push({id:uid(),ticker:'DIAS',date:'2024',year:2024,type:'guidance',status:'ПРОВАЛ',plan:'EBITDA 9,1 млрд ₽ к 2026 г. — ориентир IPO',fact:'Факт: требуется загрузка отчётности. Ориентир не подтверждён рынком (котировки ~в 4 раза ниже IPO).',pct:null,cause:'Срыв IPO-ориентиров; проверить амплитуду промаха по годовому отчёту.',ar:null,mba:['financial_analysis'],ev:{pres:'IPO-проспект (ориентиры)',report:'',broker:'Финам, 15.10.2026'},prov:'verified_public',src:'https://www.finam.ru/publications/item/pochemu-aktsii-diasoft-torguyutsya-v-4-raza-deshevle-tseny-ipo-20261015-1810/'});
+S.ledger.push({id:uid(),ticker:'DIAS',date:'2026',year:2026,type:'guidance',status:'УСПЕХ',plan:'Компенсация акционерам дивидендами в 2026 г.',fact:'Дивиденды объявлены и выплачиваются в 2026 г. (релиз компании). GFI = 33,3% (1 из 3).',pct:100,cause:'Дивиденды частично компенсируют провал IPO-ориентиров — «сигнал» вместо роста.',ar:null,mba:['capital_allocation'],ev:{pres:'',report:'',broker:''},prov:'verified_public',src:'https://www.diasoft.ru/about/news/22678/'});
+S.ledger.push({id:uid(),ticker:'SOFL',date:'2026',year:2026,type:'decision',status:'В РАБОТЕ',plan:'Стратегия и источники финансирования: решение СД',fact:'СД утвердил стратегию и облигационную программу (фикс + флоатер). Брокерского покрытия — 0 карточек («тонкое поле»): аудируем компанию напрямую по её отчётам.',pct:null,cause:'При отсутствии консенсуса источник альфы — годовой отчёт 2025 и раскрытие эмитента (e-disclosure id=37065).',ar:null,mba:['corporate_governance','capital_allocation'],ev:{pres:'',report:'Годовой отчёт 2025 (PDF на сайте компании)',broker:''},prov:'verified_public',src:'https://softlinegroup.com/investors/pdf/pao-softline-godovoj-otchet-2025.pdf'});
+S.ledger.push({id:uid(),ticker:'MOEX',date:'2026',year:2026,type:'decision',status:'УСПЕХ',plan:'Качество СД: ориентир Кодекса ЦБ РФ ≥ 33,3% независимых',fact:'Наблюдательный совет: 12 директоров, 6 независимых (50%) — эталон.',pct:100,cause:'Эталонный ориентир для сравнения независимости СД других эмитентов.',ar:null,mba:['corporate_governance'],ev:{pres:'',report:'',broker:''},prov:'verified_public',src:'https://www.moex.com/n101427'});
+S.ledger.push({id:uid(),ticker:'MTSS',date:'2026-08-13',year:2026,type:'decision',status:'СЛОМ',plan:'Стабильная дивполитика и команда — ожидание рынка',fact:'Изменения в руководстве холдинга (13.08.2026) + слом дивполитики на фоне перестройки менеджмента 2024–2026.',pct:null,cause:'Sell-side отреагировал с лагом: АТОН закрыл позицию с −24,7%. Кейс для фактора Sell-Side Post-Break Lag.',ar:null,mba:['leadership_org','capital_allocation'],ev:{pres:'',report:'',broker:'АТОН: 233,1 → 175,5 ₽'},prov:'verified_public',src:'https://moskva.mts.ru/about/media-centr/soobshheniya-kompanii/novosti-mts-v-rossii-i-mire/2026-08-13/mts-obyavlyaet-ob-izmeneniyah-v-rukovodstve-holdinga-on-media'});
+/* --- Форма 3: события --- */
+S.events.push({id:uid(),ticker:'PLZL',date:'2026-07-10',title:'Мораторий на дивиденды до 2030 г.',kind:'driver',cls:'divpolicy',note:'Структурный слом дивполитики. Кандидат в Event Study: AR/CAR [−5; +20] минус β·IMOEX.',prov:'verified_public',src:'https://mec-analytics.ru/media/news/menedzhment-polyusa-nameren-rekomendovat-sovetu-direktorov-priostanovit-vyplatu-dividendov-do-2030-g/',study:null});
+S.events.push({id:uid(),ticker:'PLZL',date:'2026-11-09',title:'АТОН включил Полюс в модельный портфель по 1144 ₽',kind:'noise',cls:'other',note:'Комментарий брокера через 124 дня после слома — шум-кандидат с проверкой отыгрыша к +20 дню.',prov:'verified_public',src:'',study:null});
+S.events.push({id:uid(),ticker:'LSRG',date:null,title:'Байбэк по 675 ₽ вместо дивидендов (2026)',kind:'driver',cls:'buyback',note:'Когорта 2026 «замена дивидендов байбэком»: ЛСР · Совкомбанк · Ренессанс. Дата: нет данных — уточнить из раскрытия.',prov:'verified_public',src:'',study:null});
+S.events.push({id:uid(),ticker:'SVCB',date:null,title:'Байбэк 3 млрд ₽ в квартал вместо дивидендов (2026)',kind:'driver',cls:'buyback',note:'Когорта 2026 «замена дивидендов байбэком». Дата: нет данных.',prov:'verified_public',src:'',study:null});
+S.events.push({id:uid(),ticker:'RENI',date:null,title:'Байбэк 5 млрд ₽ (2026)',kind:'driver',cls:'buyback',note:'Когорта 2026 «замена дивидендов байбэком». Дата: нет данных.',prov:'verified_public',src:'',study:null});
+S.events.push({id:uid(),ticker:'VTBR',date:null,title:'Допэмиссия ~300 млрд ₽ по 87 ₽ под сделку с RWB',kind:'driver',cls:'spo',note:'Размывающая допэмиссия — противоположный сигнал байбэку. Дата: нет данных.',prov:'verified_public',src:'',study:null});
+S.events.push({id:uid(),ticker:'AFLT',date:null,title:'SPO до 23,76% (2026)',kind:'driver',cls:'spo',note:'Размывающая допэмиссия — когорта для сравнения с байбэками. Дата: нет данных.',prov:'verified_public',src:'',study:null});
+S.events.push({id:uid(),ticker:'MTSS',date:'2026-02-05',title:'Слом дивполитики на фоне перестройки менеджмента',kind:'driver',cls:'divpolicy',note:'Публикация о перестройке 2024–2026; позже — смена руководства холдинга 13.08.2026.',prov:'verified_public',src:'https://adindex.ru/news/digital/2026/02/5/342230.phtml',study:null});
+/* --- Форма 3: облигации --- */
+S.bonds.push({id:uid(),ticker:'SELG',name:'Селектел 001Р-10R',isin:'',date:'',vol:2,coupon:'fix',rate:16.25,spread:234,rating:'',purpose:'',prov:'verified_public',src:''});
+S.bonds.push({id:uid(),ticker:'YDEX',name:'Яндекс 001Р-03',isin:'',date:'',vol:40,coupon:'float',rate:null,spread:145,rating:'',purpose:'флоатер КС + 1,45%',prov:'verified_public',src:''});
+S.bonds.push({id:uid(),ticker:'SOFL',name:'Облигационная программа Софтлайна (фикс + флоатер)',isin:'',date:'',vol:null,coupon:'fix+float',rate:null,spread:null,rating:'',purpose:'Утверждена СД; объёмы — из раскрытия',prov:'verified_public',src:'https://marketpower.pro/post/sovet-direktorov-softlain-utverdil-strategiiu'});
+return S;
+}
+let db=store.get(QKEY,null);
+if(!db||db.v!==1){db=seed();store.set(QKEY,db)}
+function save(){store.set(QKEY,db)}
+let cur=null,curTab=1,ledYear=null,ledFilter='all';
+
+/* ================= ПОИСК / ДОСЬЕ ================= */
+function findCo(q){
+q=String(q||'').trim().toLowerCase();if(!q)return null;
+return db.companies.find(c=>c.aliases.some(a=>a===q))||db.companies.find(c=>c.aliases.some(a=>a.includes(q)||q.includes(a)))||null;
+}
+function qOpen(){
+const c=findCo($('qSearch').value);
+if(!c){toast('Эмитент не найден. Нажми «+ Добавить тикер Мосбиржи» — добавим любой тикер.');$('qAddBox').style.display='block';$('qNewTicker').value=$('qSearch').value.toUpperCase();return}
+openDossier(c.ticker);
+}
+function openDossier(t){
+cur=db.companies.find(c=>c.ticker===t);if(!cur)return;
+$('qHome').style.display='none';$('qDossier').style.display='block';
+$('qCoName').textContent=cur.name;
+$('qCoTicker').textContent=cur.ticker+' · TQBR';
+$('qCoSector').textContent=cur.sector||'сектор: нет данных';
+renderChips();renderAll();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderChips(){
+$('qChips').innerHTML=db.companies.map(c=>'<button class="ab'+(cur&&cur.ticker===c.ticker?' on':'')+'" onclick="openDossier(\''+c.ticker+'\')">'+esc(c.name)+' · '+c.ticker+'</button>').join('');
+}
+function qToggleAdd(){$('qAddBox').style.display=$('qAddBox').style.display==='none'?'block':'none'}
+async function qAddTicker(){
+const t=$('qNewTicker').value.trim().toUpperCase();let n=$('qNewName').value.trim();
+if(!t){toast('Введи тикер');return}
+if(db.companies.some(c=>c.ticker===t)){openDossier(t);toast('Эмитент уже в базе');return}
+if(!n){
+try{
+const r=await fetch('https://iss.moex.com/iss/securities.json?q='+encodeURIComponent(t)+'&iss.meta=off&securities.columns=SECID,SHORTNAME,BOARDID');
+const j=await r.json();const row=(j.securities.data||[]).find(x=>x[0]===t&&x[2]==='TQBR')||(j.securities.data||[]).find(x=>x[0]===t);
+if(row)n=row[1];
+}catch(e){}
+}
+if(!n)n=t+' (название: нет данных)';
+db.companies.push({ticker:t,name:n,sector:'',aliases:[t.toLowerCase(),n.toLowerCase()],settings:{rf:16,erp:6,beta:1,g:3,d1:null,price:null,keyRate:16,disclosure:1,govMax:6}});
+save();renderChips();openDossier(t);toast('Эмитент '+t+' добавлен'+(n?' — '+n:''));
+}
+function qTab(n){curTab=n;[1,2,3].forEach(i=>{$('qt'+i).classList.toggle('on',i===n);$('qf'+i).classList.toggle('on',i===n)})}
+function renderAll(){renderKv();renderForm1();renderForm2();renderForm3()}
+function renderKv(){
+const cov=db.coverage.filter(c=>c.ticker===cur.ticker&&c.prov!=='demo_template');
+const g=gov(cur.ticker);
+$('qCoKv').innerHTML=
+'<div class="k"><small>Карточек покрытия (реальных)</small><b>'+cov.length+'</b></div>'+
+'<div class="k"><small>GFI — честность гайденсов</small><b>'+pc(g.gfi)+'</b></div>'+
+'<div class="k"><small>Governance Score</small><b>'+pc(g.score)+'</b></div>'+
+'<div class="k"><small>Премия к ke за менеджмент</small><b>+'+nf(g.premium,2)+' п.п.</b></div>'+
+'<div class="k"><small>Выпусков облигаций</small><b>'+db.bonds.filter(b=>b.ticker===cur.ticker).length+'</b></div>';
+}
+
+/* ================= ФОРМА 1: ПОКРЫТИЕ ================= */
+let covEdit=null;
+function renderForm1(){
+const all=db.coverage.filter(c=>c.ticker===cur.ticker);
+const real=all.filter(c=>c.prov!=='demo_template');
+/* консенсус */
+const withT=real.filter(c=>c.target!=null);
+let cons=null;
+if(withT.length){
+let sw=0,sv=0;
+withT.forEach(c=>{const lg=league()[c.broker];const w=(lg&&lg.n>=3)?Math.max(.2,lg.hit):1;sw+=w;sv+=w*c.target});
+cons=sv/sw;
+}
+$('qConsensus').innerHTML=
+'<div class="k"><small>Калиброванный консенсус-таргет</small><b>'+(cons!=null?nf(cons,0)+' ₽':'Нет данных')+'</b></div>'+
+'<div class="k"><small>Карточек в консенсусе</small><b>'+withT.length+'</b></div>'+
+'<div class="k"><small>Шаблонов исключено</small><b>'+all.filter(c=>c.prov==='demo_template').length+'</b></div>'+
+'<div class="k"><small>Вес брокера</small><b>hit rate при n≥3, иначе 1</b></div>';
+/* лига */
+const lg=league();const names=Object.keys(lg).filter(b=>lg[b].cards.some(c=>c.ticker===cur.ticker));
+$('qLeague').innerHTML=names.length?('<table class="qt"><tr><th>Брокер</th><th>Проверено</th><th>Hit Rate</th><th>MAE, п.п.</th><th>Brier</th></tr>'+names.map(b=>{const x=lg[b];return '<tr><td><b>'+esc(b)+'</b></td><td>'+x.n+'</td><td>'+pc(x.hit)+'</td><td>'+(x.mae!=null?nf(x.mae,1):'—')+'</td><td>'+(x.brier!=null?nf(x.brier,3):'—')+'</td></tr>'}).join('')+'</table>'):'<p class="note">Лига брокеров появится после проверки исходов (шаблоны не считаются).</p>';
+/* карточки */
+$('qCoverage').innerHTML=all.length?all.map(c=>{
+const tpl=c.prov==='demo_template';
+const a=c.actual;
+const out=a?a.outcome:(c.horizonDate&&c.horizonDate<today()?'ОЖИДАЕТ ПРОВЕРКИ':'ОЖИДАЕТ');
+return '<div class="qcard'+(tpl?' tpl':'')+'">'+
+'<div class="qhead"><h3>'+esc(c.broker)+' × '+esc(c.doc)+' × '+esc(c.scenario||'базовый')+'</h3>'+provBadge(c.prov)+
+'<span class="sp"><button class="ibtn" onclick="qCovEdit(\''+c.id+'\')">✎</button><button class="ibtn" onclick="qCovDel(\''+c.id+'\')">🗑</button></span></div>'+
+'<div class="kv">'+
+'<div class="k"><small>Дата публикации</small><b>'+(c.pubDate||'нет данных')+'</b></div>'+
+'<div class="k"><small>Дата цен в модели</small><b>'+(c.priceDate||'нет данных')+'</b></div>'+
+'<div class="k"><small>Вход в портфель</small><b>'+(c.entryDate?c.entryDate+(c.entryPrice!=null?' @ '+nf(c.entryPrice,1)+' ₽':''):'—')+'</b></div>'+
+'<div class="k"><small>Таргет / рейтинг</small><b>'+(c.target!=null?nf(c.target,0)+' ₽':'нет таргета')+' · '+esc(c.rating||'—')+'</b></div>'+
+'<div class="k"><small>Горизонт</small><b>'+(c.horizonMonths?c.horizonMonths+' мес':'—')+(c.horizonDate?' → '+c.horizonDate:'')+'</b></div>'+
+'<div class="k"><small>ИСХОД</small><b>'+statusBadge(out)+'</b></div>'+
+'</div>'+
+(a?('<p class="note">Проверка: закрытие '+(a.close!=null?nf(a.close,2)+' ₽':'—')+(a.date?' на '+a.date:'')+' · '+(a.retPp!=null?'доходность '+(a.retPp>0?'+':'')+nf(a.retPp,1)+'% · ':'')+(a.errorPp!=null?'ошибка к таргету '+(a.errorPp>0?'+':'')+nf(a.errorPp,1)+' п.п. · ':'')+esc(a.mode||'')+' · сверено: '+esc(a.checkedAt||'')+'</p>'):'')+
+'<table class="qt"><tr><th>Исходные допущения</th></tr><tr><td>'+esc(c.assumptions||'Нет данных')+'</td></tr></table>'+
+'<p class="note"><b style="color:var(--rose)">Где сломалось:</b> '+esc(c.breakNote||'—')+'</p>'+
+(c.src?'<p class="src">Источник: <a href="'+esc(c.src)+'" target="_blank" rel="noopener">'+esc(c.src)+'</a></p>':'')+
+'</div>';
+}).join(''):'<div class="panel"><p class="empty">0 карточек брокерского покрытия — «тонкое поле». Не гадаем по отсутствующему консенсусу: аудируем компанию напрямую по её отчётам (Форма №2) и добавляем карточки по мере парсинга PDF из Кладовой.</p></div>';
+}
+function league(){
+const m={};
+db.coverage.filter(c=>c.prov!=='demo_template'&&c.actual).forEach(c=>{
+const x=m[c.broker]||(m[c.broker]={n:0,hits:0,errs:[],briers:[],cards:[]});
+x.n++;x.cards.push(c);
+if(c.actual.outcome==='ДОСТИГНУТ')x.hits++;
+if(c.actual.errorPp!=null)x.errs.push(Math.abs(c.actual.errorPp));
+if(c.conf!=null)x.briers.push(Math.pow(c.conf-(c.actual.outcome==='ДОСТИГНУТ'?1:0),2));
+});
+Object.keys(m).forEach(b=>{const x=m[b];x.hit=x.n?x.hits/x.n:null;x.mae=x.errs.length?x.errs.reduce((a,v)=>a+v,0)/x.errs.length:null;x.brier=x.briers.length?x.briers.reduce((a,v)=>a+v,0)/x.briers.length:null});
+return m;
+}
+function qCovSave(){
+const broker=$('cBroker').value.trim(),doc=$('cDoc').value.trim();
+if(!broker||!doc){toast('Нужны брокер и документ');return}
+const entryRaw=$('cEntry').value.trim();
+const em=entryRaw.match(/(\d{4}-\d{2}-\d{2})\s*@\s*([\d\s.,]+)/);
+const pub=$('cPubDate').value.trim()||null;
+const hm=num($('cHorizon').value);
+const card={
+id:covEdit||uid(),ticker:cur.ticker,broker,doc,scenario:$('cScenario').value.trim()||'базовый',
+pubDate:pub,priceDate:$('cPriceDate').value.trim()||null,
+entryDate:em?em[1]:(/^\d{4}-\d{2}-\d{2}$/.test(entryRaw)?entryRaw:null),
+entryPrice:em?num(em[2]):null,
+target:num($('cTarget').value),rating:$('cRating').value.trim(),
+horizonMonths:hm,horizonDate:pub&&hm?addMonths(pub,hm):null,
+assumptions:$('cAssump').value.trim(),breakNote:$('cBreak').value.trim(),
+prov:$('cProv').value,src:$('cSrc').value.trim(),actual:null};
+if(covEdit){const i=db.coverage.findIndex(c=>c.id===covEdit);if(i>=0){card.actual=db.coverage[i].actual;db.coverage[i]=card}covEdit=null;$('qCovFormTitle').textContent='+ Добавить карточку покрытия (брокер × документ × сценарий)';$('cEditHint').textContent=''}
+else db.coverage.push(card);
+save();['cBroker','cDoc','cScenario','cPubDate','cPriceDate','cEntry','cTarget','cRating','cHorizon','cAssump','cBreak','cSrc'].forEach(i=>$(i).value='');
+renderAll();toast('Карточка покрытия записана ✦');
+}
+function qCovEdit(id){
+const c=db.coverage.find(x=>x.id===id);if(!c)return;covEdit=id;
+$('cBroker').value=c.broker;$('cDoc').value=c.doc;$('cScenario').value=c.scenario||'';
+$('cPubDate').value=c.pubDate||'';$('cPriceDate').value=c.priceDate||'';
+$('cEntry').value=(c.entryDate||'')+(c.entryPrice!=null?' @ '+c.entryPrice:'');
+$('cTarget').value=c.target!=null?c.target:'';$('cRating').value=c.rating||'';
+$('cHorizon').value=c.horizonMonths||'';$('cAssump').value=c.assumptions||'';$('cBreak').value=c.breakNote||'';
+$('cSrc').value=c.src||'';$('cProv').value=c.prov||'user_text';
+$('qCovFormTitle').textContent='✎ Правишь карточку: '+c.broker;$('cEditHint').textContent='правишь: '+c.broker+' × '+c.doc;
+$('cBroker').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function qCovDel(id){
+const i=db.coverage.findIndex(c=>c.id===id);if(i<0)return;
+const [c]=db.coverage.splice(i,1);save();renderAll();
+toast('Карточка удалена',()=>{db.coverage.splice(i,0,c);save();renderAll()});
+}
+/* --- MOEX ISS: сверка исходов --- */
+async function issHistory(sec,from,till,market){
+const key=sec+':'+from+':'+till;
+const cached=db.cache[key];
+if(cached&&Date.now()-cached.at<12*3600*1000)return cached.rows;
+let out=[],start=0;
+while(true){
+const url='https://iss.moex.com/iss/history/engines/stock/markets/'+(market||'shares')+'/securities/'+sec+'.json?from='+from+'&till='+till+'&start='+start+'&iss.meta=off&history.columns=TRADEDATE,CLOSE';
+const r=await fetch(url);if(!r.ok)throw new Error('MOEX ISS HTTP '+r.status);
+const j=await r.json();const rows=(j.history&&j.history.data)||[];
+out=out.concat(rows.filter(x=>x[1]!=null));
+if(rows.length<100||start>2000)break;start+=rows.length;
+}
+db.cache[key]={at:Date.now(),rows:out};save();
+return out;
+}
+function closeOnOrBefore(rows,date){
+let best=null;rows.forEach(r=>{if(r[0]<=date&&(!best||r[0]>best[0]))best=r});return best;
+}
+async function qCheckOutcomes(){
+const due=db.coverage.filter(c=>c.ticker===cur.ticker&&c.horizonDate&&c.horizonDate<today()&&!c.actual);
+if(!due.length){toast('Нет карточек с прошедшим горизонтом без проверки');return}
+toast('Сверяю с MOEX ISS…');let ok=0,fail=0;
+for(const c of due){
+try{
+const rows=await issHistory(c.ticker,addDays(c.horizonDate,-12),c.horizonDate);
+const cl=closeOnOrBefore(rows,c.horizonDate);
+if(!cl)throw new Error('нет котировок');
+const close=cl[1];let hit,err=null,mode;
+if(c.target!=null){
+err=(close/c.target-1)*100;
+const r=(c.rating||'').toUpperCase();
+hit=r.includes('SELL')||r.includes('ПРОДА')?close<=c.target:close>=c.target;
+mode='по таргету';
+}else if(c.entryPrice!=null){
+const r=(c.rating||'').toUpperCase();
+const ret=(close/c.entryPrice-1)*100;
+hit=r.includes('SELL')||r.includes('ПРОДА')?ret<0:ret>0;
+mode='по направлению (таргет не указан)';
+}else throw new Error('нет ни таргета, ни цены входа');
+c.actual={close,date:cl[0],retPp:c.entryPrice!=null?(close/c.entryPrice-1)*100:null,errorPp:err,outcome:hit?'ДОСТИГНУТ':'ПРОМАХ',mode,checkedAt:today()};
+ok++;
+}catch(e){fail++;c.actual=null}
+}
+save();renderAll();
+toast('Сверено: '+ok+(fail?' · не удалось: '+fail+' (ISS недоступен или нет данных)':'')+' ✦');
+}
+
+/* ================= ФОРМА 2: МЕНЕДЖМЕНТ ================= */
+function gov(t){
+const led=db.ledger.filter(l=>l.ticker===t);
+const done=led.filter(l=>l.type==='guidance'&&l.status!=='В РАБОТЕ');
+let gfi=null;
+if(done.length){
+gfi=done.reduce((a,l)=>a+(l.status==='УСПЕХ'?1:l.status==='ЧАСТИЧНО'?(l.pct!=null?Math.max(0,Math.min(100,l.pct))/100:.5):0),0)/done.length;
+}
+const ros=db.roster.filter(r=>r.ticker===t);
+let indepShare=null;
+const sum=ros.find(r=>r.summary);
+if(sum&&sum.summary.total>0)indepShare=sum.summary.indep/sum.summary.total;
+else if(ros.length){const withFlag=ros.filter(r=>r.indep!=null&&r.indep!=='');if(withFlag.length)indepShare=withFlag.filter(r=>+r.indep===1).length/withFlag.length}
+const indepScore=indepShare!=null?Math.min(1,indepShare/.5):null;
+const co=db.companies.find(c=>c.ticker===t);
+const disclosure=co&&co.settings.disclosure!=null?co.settings.disclosure:null;
+const left=ros.filter(r=>r.status==='ушёл').length;
+const stability=ros.length?1-Math.min(1,left/ros.length):null;
+const parts=[[gfi,.5],[indepScore,.2],[disclosure,.2],[stability,.1]];
+let sw=0,sv=0,missing=[];
+parts.forEach(p=>{if(p[0]!=null){sw+=p[1];sv+=p[1]*p[0]}});
+if(gfi==null)missing.push('GFI (нет закрытых гайденсов)');
+if(indepScore==null)missing.push('независимость СД');
+if(stability==null)missing.push('стабильность команды');
+const score=sw>0?sv/sw:null;
+const govMax=co&&co.settings.govMax!=null?co.settings.govMax:6;
+const premium=score!=null?(1-score)*govMax:null;
+return {gfi,indepShare,indepScore,disclosure,stability,score,premium,missing,govMax,nGuidance:done.length};
+}
+function renderForm2(){
+const g=gov(cur.ticker);
+$('qGovKv').innerHTML=
+'<div class="k"><small>GFI (исполнено гайденсов)</small><b>'+pc(g.gfi)+'</b><span class="note">закрытых: '+g.nGuidance+'</span></div>'+
+'<div class="k"><small>Независимость СД</small><b>'+pc(g.indepShare)+'</b><span class="note">ЦБ РФ ≥33,3% · эталон ≥50%</span></div>'+
+'<div class="k"><small>Раскрытие</small><b>'+nf(g.disclosure,1)+' / 1.0</b></div>'+
+'<div class="k"><small>Стабильность команды</small><b>'+pc(g.stability)+'</b></div>'+
+'<div class="k"><small>Governance Score</small><b>'+pc(g.score)+'</b></div>'+
+'<div class="k"><small>Премия к ke (Governance)</small><b>'+(g.premium!=null?'+'+nf(g.premium,2)+' п.п.':'—')+'</b></div>';
+if(g.missing.length)$('qGovKv').innerHTML+='<div class="k" style="grid-column:1/-1"><small>Нет данных</small><span class="note">'+esc(g.missing.join(' · '))+' — нейтрально исключено из Score, не выдумано.</span></div>';
+const share=g.indepShare;
+$('qIndepMeter').innerHTML='<span class="note">Независимые директора:</span><div class="bar"><i style="width:'+(share!=null?Math.min(100,share*100):0)+'%"></i><em style="left:33.3%" title="минимум Кодекса ЦБ РФ 33,3%"></em><em style="left:50%" title="эталон 50%"></em></div><b style="color:var(--gold-l)">'+pc(share)+'</b><span class="note">│метки: 33,3% (ЦБ РФ) и 50% (эталон)</span>';
+$('qDisclosure').value=String(cur.settings.disclosure!=null?cur.settings.disclosure:1);
+$('qGovMax').value=cur.settings.govMax!=null?cur.settings.govMax:6;
+renderRoster();renderLedger();renderMba();
+}
+function qSetDisclosure(v){cur.settings.disclosure=num(v);save();renderAll();toast('Качество раскрытия обновлено — Score пересчитан')}
+function qSetGovMax(v){cur.settings.govMax=num(v)||6;save();renderAll()}
+function renderRoster(){
+const rows=db.roster.filter(r=>r.ticker===cur.ticker);
+$('qRoster').innerHTML=rows.length?('<table class="qt"><tr><th>Орган / ФИО</th><th>Роль</th><th>Статус</th><th>Независимость</th><th>Даты</th><th>Причина / решение</th><th>Влияние на стратегию и котировки</th><th></th></tr>'+
+rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b><br><span class="note">'+esc(r.body)+'</span>'+(r.summary?'<br><span class="badge b-info">сводно: '+r.summary.total+' / независ. '+r.summary.indep+'</span>':'')+'</td><td>'+esc(r.role||'—')+'</td><td>'+esc(r.status)+'</td><td>'+(r.indep==null||r.indep===''?'—':(+r.indep?'независим':'не независим'))+'</td><td>'+esc(r.dates||'—')+'</td><td>'+esc(r.reason||'—')+'</td><td>'+esc(r.impact||'—')+(r.src?'<br><a class="src" href="'+esc(r.src)+'" target="_blank" rel="noopener">источник</a>':'')+'</td><td><button class="ibtn" onclick="qRosterDel(\''+r.id+'\')">🗑</button></td></tr>').join('')+'</table>'):'<p class="empty">Реестр пуст. Парсер поимённого состава СД из PDF годовых отчётов — локальный конвейер kladovaya_quant; здесь можно записать вручную или сводно.</p>';
+}
+function qRosterAdd(){
+const name=$('rName').value.trim();if(!name){toast('Нужно ФИО или сводная строка');return}
+let summary=null;
+const sm=$('rSummary').value.match(/всего\s*=?\s*(\d+)\s*;\s*независимых\s*=?\s*(\d+)/i);
+if(sm)summary={total:+sm[1],indep:+sm[2]};
+db.roster.push({id:uid(),ticker:cur.ticker,body:$('rBody').value,name,role:$('rRole').value.trim(),status:$('rStatus').value,indep:$('rIndep').value===''?null:+$('rIndep').value,dates:$('rDates').value.trim(),reason:$('rReason').value.trim(),impact:$('rImpact').value.trim(),summary,prov:'user_text',src:$('rSrc').value.trim()});
+save();['rName','rRole','rDates','rReason','rImpact','rSummary','rSrc'].forEach(i=>$(i).value='');
+renderAll();toast('Записано в реестр — независимость пересчитана ✦');
+}
+function qRosterDel(id){
+const i=db.roster.findIndex(r=>r.id===id);if(i<0)return;
+const [r]=db.roster.splice(i,1);save();renderAll();
+toast('Запись реестра удалена',()=>{db.roster.splice(i,0,r);save();renderAll()});
+}
+const LF=[['all','Все'],['success','Успехи'],['fail','Провалы и сломы'],['sd','Смены и СД'],['guidance','Гайденсы']];
+function renderLedger(){
+const all=db.ledger.filter(l=>l.ticker===cur.ticker);
+const years=[...new Set(all.map(l=>l.year))].sort();
+$('qYears').innerHTML='<span class="note">Летопись:</span><button class="ab'+(ledYear==null?' on':'')+'" onclick="ledYear=null;renderLedger()">Все годы</button>'+years.map(y=>'<button class="ab'+(ledYear===y?' on':'')+'" onclick="ledYear='+y+';renderLedger()">'+y+'</button>').join('')+(years.length?'<span class="note">'+years.join(' → ')+' → …</span>':'');
+$('qLedgerFilters').innerHTML=LF.map(f=>'<button class="ab'+(ledFilter===f[0]?' on':'')+'" onclick="ledFilter=\''+f[0]+'\';renderLedger()">'+f[1]+'</button>').join('');
+let list=all.filter(l=>ledYear==null||l.year===ledYear);
+if(ledFilter==='success')list=list.filter(l=>l.status==='УСПЕХ');
+if(ledFilter==='fail')list=list.filter(l=>l.status==='ПРОВАЛ'||l.status==='СЛОМ'||l.status==='ЧАСТИЧНО');
+if(ledFilter==='sd')list=list.filter(l=>l.type==='decision');
+if(ledFilter==='guidance')list=list.filter(l=>l.type==='guidance');
+list.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+$('qLedger').innerHTML=list.length?list.map(l=>{
+const pct=l.pct!=null?l.pct:(l.status==='УСПЕХ'?100:l.status==='ПРОВАЛ'||l.status==='СЛОМ'?0:null);
+return '<div class="qcard">'+
+'<div class="qhead"><h3>'+esc(l.date)+' · '+esc(l.type==='guidance'?'гайденс':l.type==='decision'?'решение СД / менеджмент':'раскрытие')+'</h3>'+statusBadge(l.status)+provBadge(l.prov)+
+'<span class="sp"><button class="ibtn" onclick="qLedEdit(\''+l.id+'\')">✎</button><button class="ibtn" onclick="qLedDel(\''+l.id+'\')">🗑</button></span></div>'+
+'<div class="ledger2"><div class="side"><small>План / Гайденс / Ожидание рынка</small>'+esc(l.plan||'—')+'</div>'+
+'<div class="side"><small>Факт / Результат / Решение</small>'+esc(l.fact||'Нет данных — требуется загрузка отчёта')+'</div></div>'+
+(pct!=null?('<div class="pbar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></div><span class="note">выполнение: '+nf(pct,0)+'%</span>'):'')+
+(l.ar!=null?'<p class="note"><b style="color:var(--rose)">Реакция цены / AR:</b> '+(l.ar>0?'+':'')+nf(l.ar,1)+'%</p>':'')+
+'<p class="note"><b style="color:var(--rose)">Причина и анализ:</b> '+esc(l.cause||'—')+'</p>'+
+'<div class="evslots">'+
+'<span'+(l.ev&&l.ev.pres?'':' class="miss"')+'>📽 Презентация: '+esc(l.ev&&l.ev.pres||'нет доказательства')+'</span>'+
+'<span'+(l.ev&&l.ev.report?'':' class="miss"')+'>📑 Отчётность: '+esc(l.ev&&l.ev.report||'нет доказательства')+'</span>'+
+'<span'+(l.ev&&l.ev.broker?'':' class="miss"')+'>🏦 Оценка брокера: '+esc(l.ev&&l.ev.broker||'нет доказательства')+'</span></div>'+
+(l.mba&&l.mba.length?'<div style="margin-top:8px">'+l.mba.map(m=>'<span class="mbachip">'+esc(MBA[m]||m)+'</span>').join('')+'</div>':'')+
+(l.src?'<p class="src">Источник: <a href="'+esc(l.src)+'" target="_blank" rel="noopener">'+esc(l.src)+'</a></p>':'')+
+'</div>';
+}).join(''):'<p class="empty">В летописи пока пусто по этому фильтру. Читай презентации и годовые отчёты — записывай гайденсы и решения СД.</p>';
+}
+let ledEdit=null;
+function qLedgerSave(){
+const plan=$('lPlan').value.trim();if(!plan){toast('Нужен план / гайденс / ожидание');return}
+const date=$('lDate').value.trim()||String(new Date().getFullYear());
+const ym=date.match(/\d{4}/);
+const entry={id:ledEdit||uid(),ticker:cur.ticker,date,year:ym?+ym[0]:new Date().getFullYear(),
+type:$('lType').value,status:$('lStatus').value,plan,fact:$('lFact').value.trim(),
+pct:num($('lPct').value),cause:$('lCause').value.trim(),ar:num($('lAr').value),
+mba:$('lMba').value.split(',').map(s=>s.trim()).filter(s=>MBA[s]),
+ev:{pres:$('lEvPres').value.trim(),report:$('lEvRep').value.trim(),broker:$('lEvBrk').value.trim()},
+prov:'user_text',src:$('lSrc').value.trim()};
+if(ledEdit){const i=db.ledger.findIndex(l=>l.id===ledEdit);if(i>=0){entry.prov=db.ledger[i].prov;db.ledger[i]=entry}ledEdit=null;$('qLedFormTitle').textContent='+ Записать гайденс / решение СД';$('lEditHint').textContent=''}
+else db.ledger.push(entry);
+save();['lDate','lPlan','lFact','lPct','lAr','lMba','lCause','lEvPres','lEvRep','lEvBrk','lSrc'].forEach(i=>$(i).value='');
+renderAll();toast('Летопись пополнена — GFI и Governance Score пересчитаны ✦');
+}
+function qLedEdit(id){
+const l=db.ledger.find(x=>x.id===id);if(!l)return;ledEdit=id;
+$('lDate').value=l.date;$('lType').value=l.type;$('lStatus').value=l.status;
+$('lPlan').value=l.plan;$('lFact').value=l.fact||'';$('lPct').value=l.pct!=null?l.pct:'';
+$('lAr').value=l.ar!=null?l.ar:'';$('lMba').value=(l.mba||[]).join(', ');$('lCause').value=l.cause||'';
+$('lEvPres').value=l.ev&&l.ev.pres||'';$('lEvRep').value=l.ev&&l.ev.report||'';$('lEvBrk').value=l.ev&&l.ev.broker||'';
+$('lSrc').value=l.src||'';
+$('qLedFormTitle').textContent='✎ Правишь запись летописи';$('lEditHint').textContent='правишь: '+l.date;
+$('lPlan').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function qLedDel(id){
+const i=db.ledger.findIndex(l=>l.id===id);if(i<0)return;
+const [l]=db.ledger.splice(i,1);save();renderAll();
+toast('Запись летописи удалена',()=>{db.ledger.splice(i,0,l);save();renderAll()});
+}
+function renderMba(){
+const mods={};
+db.ledger.filter(l=>l.ticker===cur.ticker).forEach(l=>(l.mba||[]).forEach(m=>{(mods[m]=mods[m]||[]).push(l.plan)}));
+db.documents.filter(d=>d.ticker===cur.ticker).forEach(d=>(d.mba||[]).forEach(m=>{(mods[m]=mods[m]||[]).push('📚 '+d.name)}));
+const keys=Object.keys(mods);
+$('qMba').innerHTML=keys.length?keys.map(m=>'<div class="qcard"><h3>'+esc(MBA[m]||m)+'</h3><p class="note">'+mods[m].map(p=>'• '+esc(p)).join('<br>')+'</p></div>').join(''):'<p class="empty">Связей пока нет: добавь MBA-модули в записи летописи (например, capital_allocation для моратория на дивиденды и байбэк; corporate_governance для сокращённого раскрытия; financial_analysis для промахов гайденсов — PEAD и доверие к отчётности).</p>';
+}
+
+/* ================= ФОРМА 3: СОБЫТИЯ / ОБЛИГАЦИИ / СТРЕСС ================= */
+const ECLS={buyback:'байбэк вместо дивидендов',spo:'допэмиссия / SPO',divpolicy:'слом дивполитики',disclosure:'шок раскрытия',mgmt:'менеджмент / СД',other:'прочее'};
+function renderForm3(){
+const evs=db.events.filter(e=>e.ticker===cur.ticker);
+const evHtml=e=>'<div class="qcard"><div class="qhead"><h3>'+esc(e.date||'дата: нет данных')+' · '+esc(e.title)+'</h3><span class="badge '+(e.kind==='driver'?'b-warn':'b-dim')+'">'+(e.kind==='driver'?'драйвер':'шум-кандидат')+'</span><span class="badge b-info">'+esc(ECLS[e.cls]||e.cls)+'</span>'+provBadge(e.prov)+
+'<span class="sp"><button class="ibtn" onclick="qEventDel(\''+e.id+'\')">🗑</button></span></div>'+
+'<p class="note">'+esc(e.note||'')+'</p>'+
+(e.src?'<p class="src">Источник: <a href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(e.src)+'</a></p>':'')+
+(e.date?'<div class="gtools"><button class="ab" onclick="qStudy(\''+e.id+'\')">⟳ Event Study: AR/CAR [−5; +20] vs β·IMOEX</button></div>':'<p class="note">Event Study недоступен: нет точной даты события — уточни из раскрытия.</p>')+
+(e.study?('<details class="study"><summary>CAR [−5; +20] = '+(e.study.car>0?'+':'')+nf(e.study.car,2)+'% · окон: '+e.study.n+' торговых дней · β='+nf(e.study.beta,2)+' · считано '+esc(e.study.at)+'</summary><table class="qt"><tr><th>t</th><th>Дата</th><th>Акция, %</th><th>IMOEX, %</th><th>AR, %</th><th>CAR, %</th></tr>'+
+e.study.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+nf(r[2],2)+'</td><td>'+nf(r[3],2)+'</td><td><b>'+nf(r[4],2)+'</b></td><td>'+nf(r[5],2)+'</td></tr>').join('')+'</table><p class="note">Совпадение по дате и величине — кандидат в атрибуцию, а не доказанная причинность.</p></details>'):'')+
+'</div>';
+const dr=evs.filter(e=>e.kind==='driver'),no=evs.filter(e=>e.kind==='noise');
+$('qDrivers').innerHTML=dr.length?dr.map(evHtml).join(''):'<p class="empty">Драйверов пока нет.</p>';
+$('qNoise').innerHTML=no.length?no.map(evHtml).join(''):'<p class="empty">Шумов-кандидатов пока нет.</p>';
+renderBonds();
+['sRf','sErp','sBeta','sD1','sG','sPrice','sKey'].forEach((id,i)=>{const k=['rf','erp','beta','d1','g','price','keyRate'][i];$(id).value=cur.settings[k]!=null?cur.settings[k]:''});
+qStress();
+renderShelves();
+}
+function qEventAdd(){
+const title=$('eTitle').value.trim();if(!title){toast('Нужно описание события');return}
+db.events.push({id:uid(),ticker:cur.ticker,date:$('eDate').value.trim()||null,title,kind:$('eKind').value,cls:$('eClass').value,note:$('eNote').value.trim(),prov:'user_text',src:$('eSrc').value.trim(),study:null});
+save();['eDate','eTitle','eNote','eSrc'].forEach(i=>$(i).value='');
+renderAll();toast('Событие записано ✦');
+}
+function qEventDel(id){
+const i=db.events.findIndex(e=>e.id===id);if(i<0)return;
+const [e]=db.events.splice(i,1);save();renderAll();
+toast('Событие удалено',()=>{db.events.splice(i,0,e);save();renderAll()});
+}
+async function qStudy(id){
+const e=db.events.find(x=>x.id===id);if(!e||!e.date)return;
+const beta=cur.settings.beta!=null?cur.settings.beta:1;
+toast('Тяну котировки '+e.ticker+' и IMOEX с MOEX ISS…');
+try{
+const from=addDays(e.date,-25),till=addDays(e.date,45);
+const [rs,rm]=await Promise.all([issHistory(e.ticker,from,till),issHistory('IMOEX',from,till,'index')]);
+const mm={};rm.forEach(r=>mm[r[0]]=r[1]);
+const dates=rs.map(r=>r[0]);
+let idx=dates.findIndex(d=>d>=e.date);if(idx<0)throw new Error('нет торговых дней после события');
+const lo=Math.max(1,idx-5),hi=Math.min(rs.length-1,idx+20);
+let car=0;const rows=[];
+for(let i=lo;i<=hi;i++){
+const d=rs[i][0];if(mm[d]==null||mm[dates[i-1]]==null)continue;
+const r=(rs[i][1]/rs[i-1][1]-1)*100;
+const rmv=(mm[d]/mm[dates[i-1]]-1)*100;
+const ar=r-beta*rmv;car+=ar;
+rows.push([i-idx,d,r,rmv,ar,car]);
+}
+if(!rows.length)throw new Error('не хватило пересечения с IMOEX');
+e.study={car,beta,n:rows.length,rows,at:today()};
+save();renderForm3();toast('Event Study посчитан: CAR = '+(car>0?'+':'')+nf(car,2)+'% ✦');
+}catch(err){toast('Event Study не удался: '+err.message+' (ISS недоступен или мало истории)')}
+}
+function renderBonds(){
+const bs=db.bonds.filter(b=>b.ticker===cur.ticker);
+$('qBonds').innerHTML=bs.length?('<table class="qt"><tr><th>Выпуск</th><th>ISIN</th><th>Дата</th><th>Объём, млрд ₽</th><th>Купон</th><th>Спред, б.п.</th><th>Рейтинг</th><th>Цель займа</th><th></th></tr>'+
+bs.map(b=>'<tr><td><b>'+esc(b.name)+'</b><br>'+provBadge(b.prov)+(b.src?' <a class="src" href="'+esc(b.src)+'" target="_blank" rel="noopener">источник</a>':'')+'</td><td>'+esc(b.isin||'нет данных')+'</td><td>'+esc(b.date||'—')+'</td><td>'+(b.vol!=null?nf(b.vol,1):'—')+'</td><td>'+(b.coupon==='fix'?'фикс '+nf(b.rate,2)+'%':b.coupon==='float'?'флоатер КС + '+nf((b.spread||0)/100,2)+'%':'фикс + флоатер')+'</td><td>'+(b.spread!=null?nf(b.spread,0):'—')+'</td><td>'+esc(b.rating||'—')+'</td><td>'+esc(b.purpose||'—')+'</td><td><button class="ibtn" onclick="qBondDel(\''+b.id+'\')">🗑</button></td></tr>').join('')+'</table>'):'<p class="empty">Долговой паспорт пуст: добавь выпуски из раскрытия эмитента.</p>';
+}
+function qBondAdd(){
+const name=$('bName').value.trim();if(!name){toast('Нужно название выпуска');return}
+db.bonds.push({id:uid(),ticker:cur.ticker,name,isin:$('bIsin').value.trim(),date:$('bDate').value.trim(),vol:num($('bVol').value),coupon:$('bCoupon').value,rate:num($('bRate').value),spread:num($('bSpread').value),rating:$('bRating').value.trim(),purpose:$('bPurpose').value.trim(),prov:'user_text',src:''});
+save();['bName','bIsin','bDate','bVol','bRate','bSpread','bRating','bPurpose'].forEach(i=>$(i).value='');
+renderAll();toast('Выпуск записан в долговой паспорт ✦');
+}
+function qBondDel(id){
+const i=db.bonds.findIndex(b=>b.id===id);if(i<0)return;
+const [b]=db.bonds.splice(i,1);save();renderAll();
+toast('Выпуск удалён',()=>{db.bonds.splice(i,0,b);save();renderAll()});
+}
+function qSetSetting(k,v){cur.settings[k]=num(v);save();qStress();renderKv()}
+function qStress(){
+if(!cur)return;
+const s=cur.settings,g=gov(cur.ticker);
+const drf=num($('slRf').value)||0,derp=num($('slErp').value)||0,dgov=num($('slGov').value)||0;
+$('slRfV').textContent=(drf>=0?'+':'')+nf(drf,2)+' п.п.';
+$('slErpV').textContent=(derp>=0?'+':'')+nf(derp,2)+' п.п.';
+$('slGovV').textContent='+'+nf(dgov,2)+' п.п.';
+const rf=s.rf!=null?s.rf:16,erp=s.erp!=null?s.erp:6,beta=s.beta!=null?s.beta:1,gr=s.g!=null?s.g:3;
+const keBase=rf+drf+beta*(erp+derp);
+const govPrem=(g.premium!=null?g.premium:0)+dgov;
+const keGov=keBase+govPrem;
+const d1=s.d1,price=s.price;
+const fairB=(d1!=null&&keBase>gr)?d1/((keBase-gr)/100):null;
+const fairA=(d1!=null&&keGov>gr)?d1/((keGov-gr)/100):null;
+const disc=(fairB!=null&&fairA!=null&&fairB>0)?(1-fairA/fairB):null;
+const up=(fairA!=null&&price!=null&&price>0)?(fairA/price-1):null;
+const fl=db.bonds.find(b=>b.ticker===cur.ticker&&(b.coupon==='float'||b.coupon==='fix+float')&&b.spread!=null);
+const key=(s.keyRate!=null?s.keyRate:16)+drf;
+const coup=fl?(key+fl.spread/100)*10:null;
+$('qStressOut').innerHTML=
+'<div class="k"><small>ke без governance</small><b>'+nf(keBase,2)+'%</b></div>'+
+'<div class="k"><small>ke c governance-премией</small><b>'+nf(keGov,2)+'%</b><span class="note">+'+nf(govPrem,2)+' п.п. (Ф2: '+(g.premium!=null?nf(g.premium,2):'нет данных')+' + слайдер '+nf(dgov,2)+')</span></div>'+
+'<div class="k"><small>Справедливая цена ДО дисконта</small><b>'+(fairB!=null?nf(fairB,0)+' ₽':'введи D₁')+'</b></div>'+
+'<div class="k"><small>Справедливая цена ПОСЛЕ</small><b>'+(fairA!=null?nf(fairA,0)+' ₽':'введи D₁')+'</b></div>'+
+'<div class="k"><small>Governance Discount к цене</small><b>'+pc(disc)+'</b></div>'+
+'<div class="k"><small>Подразумеваемый апсайд</small><b>'+(up!=null?(up>0?'+':'')+pc(up):'нужна текущая цена')+'</b></div>'+
+'<div class="k"><small>Купон флоатера на 1000 ₽ / год</small><b>'+(coup!=null?nf(coup,2)+' ₽':'нет флоатера')+'</b>'+(fl?'<span class="note">'+esc(fl.name)+': КС '+nf(key,2)+'% + '+nf(fl.spread/100,2)+'%</span>':'')+'</div>'+
+(keGov<=gr?'<div class="k" style="grid-column:1/-1"><small>⚠ Модель Гордона неприменима</small><span class="note">ke ≤ g — вечный рост не может быть выше ставки дисконтирования.</span></div>':'');
+}
+async function qLivePrice(){
+toast('Тяну последнюю цену '+cur.ticker+' с MOEX ISS…');
+try{
+const rows=await issHistory(cur.ticker,addDays(today(),-14),today());
+if(!rows.length)throw new Error('нет котировок за 2 недели');
+const last=rows[rows.length-1];
+cur.settings.price=last[1];save();$('sPrice').value=last[1];qStress();
+toast('Цена '+cur.ticker+': '+nf(last[1],2)+' ₽ на '+last[0]+' ✦');
+}catch(e){toast('Не удалось: '+e.message)}
+}
+
+/* ================= КЛАДОВАЯ: КЛАССИФИКАТОР / INGEST ================= */
+const SHELF_KW={
+'стратегия':['стратегия рынка','asset allocation','инвестиционная стратегия','рыночная стратегия','strategy','аллокация активов','model portfolio','модельный портфель'],
+'обзор компании':['обзор компании','инициация','initiation','company note','equity research','таргет','target price','рейтинг','buy','sell','покупать','продавать'],
+'презентация эмитента':['investor presentation','capital markets day','презентация для инвесторов','день инвестора','ir presentation','презентация эмитента','слайд'],
+'годовой отчёт':['годовой отчет','годовой отчёт','annual report','мсфо','ifrs','рсбу','отчет совета директоров','отчёт совета директоров','1п26','консолидированная отчетность'],
+'макро':['ключевая ставка','дкп','инфляц','ввп','обзор облигаций','цб рф','оФЗ','оФЗ','макроэконом','бюджет'],
+'менеджмент-книга':['менеджмент','leadership','корпоративное управление','hbr','кейс','лидерство','organizational','топ-команда','антикризис']};
+const MBA_KW={
+corporate_governance:['совет директоров','независим','агентск','раскрыти','corporate governance','compliance','комплаенс'],
+capital_allocation:['дивиденд','байбэк','buyback','m&a','слияни','капзатрат','capex','аллокация капитала','допэмисси','spo'],
+strategy_turnaround:['стратеги','трансформа','антикризис','turnaround','реструктуриза','инновац'],
+financial_analysis:['мсфо','ifrs','ebitda','мультипликатор','отчетность','отчётность','earnings','оценка','dcf','roe'],
+leadership_org:['ceo','лидерств','культур','преемствен','топ-команда','организацион','назначени','увольнени']};
+function classify(text){
+const t=text.toLowerCase();const scores={};
+SHELVES.forEach(s=>scores[s]=0);
+Object.keys(SHELF_KW).forEach(s=>SHELF_KW[s].forEach(k=>{if(t.includes(k))scores[s]+=1}));
+let best='прочее',bs=0;
+Object.keys(scores).forEach(s=>{if(scores[s]>bs){bs=scores[s];best=s}});
+const mba=[];
+if(best==='менеджмент-книга'||bs>0){Object.keys(MBA_KW).forEach(m=>{if(MBA_KW[m].some(k=>t.includes(k)))mba.push(m)})}
+return {shelf:best,score:bs,mba:best==='менеджмент-книга'?mba:mba.filter(m=>MBA_KW[m].some(k=>t.includes(k)))};
+}
+async function sha256(text){
+try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'nohash-'+uid()}
+}
+function qIngestFile(inp){
+const f=inp.files&&inp.files[0];if(!f)return;
+if(/\.pdf$/i.test(f.name)){toast('PDF парсится локальным конвейером kladovaya_quant (pdfplumber/PyMuPDF). Вставь текст или .txt.');return}
+const r=new FileReader();
+r.onload=()=>{$('qIngestText').value=String(r.result);if(!$('qDocName').value)$('qDocName').value=f.name;toast('Текст загружен — нажми «Разложить на полки»')};
+r.readAsText(f,'utf-8');
+}
+async function qIngest(){
+const text=$('qIngestText').value.trim();
+if(!text){toast('Вставь текст исследования');return}
+if(text.slice(0,4)==='%PDF'){toast('Это сырой PDF. Прогони локально: python cli.py ingest … и вставь извлечённый текст.');return}
+const name=$('qDocName').value.trim()||('Документ '+today());
+const sha=await sha256(text);
+if(db.documents.some(d=>d.sha===sha)){toast('Дедупликация: этот документ уже в Кладовой (SHA-256 совпал)');return}
+const cl=classify(text);
+const doc={id:uid(),name,shelf:cl.shelf,mba:cl.mba,sha,ts:Date.now(),ticker:cur?cur.ticker:null};
+db.documents.push(doc);
+db.ingestLog.push({ts:new Date().toLocaleString('ru'),name,shelf:cl.shelf,chars:text.length});
+save();
+/* кандидаты фактов */
+const lines=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+const covCand=lines.filter(l=>/таргет|target|целевая цена|рекомендаци|покупать|продавать|держать/i.test(l)).slice(0,8);
+const ledCand=lines.filter(l=>/гайденс|guidance|прогноз|план|ожида|дивиденд|байбэк|buyback|совет директоров|выручк|ebitda/i.test(l)).slice(0,8);
+const bondCand=lines.filter(l=>/isin|облигац|купон|001Р|флоатер/i.test(l)).slice(0,8);
+const candHtml=(arr,kind)=>arr.length?arr.map(l=>'<div class="qcard" style="padding:10px 14px"><p class="note">'+esc(l.slice(0,300))+'</p><button class="ab" onclick="qCandTo(\''+kind+'\',this)" data-line="'+esc(l.slice(0,500))+'">+ '+(kind==='ledger'?'в летопись (В РАБОТЕ)':kind==='coverage'?'в покрытие (черновик)':'в долговой паспорт')+'</button></div>').join(''):'';
+$('qIngestOut').innerHTML=
+'<div class="qcard"><h3>📚 '+esc(name)+'</h3><p>Полка: <span class="badge b-warn">'+esc(cl.shelf)+'</span> · уверенность классификатора: '+cl.score+' совпадений · SHA-256: <span class="note">'+sha.slice(0,16)+'…</span></p>'+
+(cl.mba.length?'<div>'+cl.mba.map(m=>'<span class="mbachip">'+esc(MBA[m])+'</span>').join('')+'</div>':'')+
+'<p class="note">Кандидаты фактов (проверь глазами перед записью — экстрактор не доказательство):</p>'+
+(covCand.length?'<h4 style="color:var(--gold-l);font-size:.95rem">→ Покрытие (Форма №1)</h4>'+candHtml(covCand,'coverage'):'')+
+(ledCand.length?'<h4 style="color:var(--gold-l);font-size:.95rem">→ Летопись менеджмента (Форма №2)</h4>'+candHtml(ledCand,'ledger'):'')+
+(bondCand.length?'<h4 style="color:var(--gold-l);font-size:.95rem">→ Облигации (Форма №3)</h4>'+candHtml(bondCand,'bonds'):'')+
+(!covCand.length&&!ledCand.length&&!bondCand.length?'<p class="empty">Кандидатов не найдено — документ лёг на полку как источник.</p>':'')+
+'</div>';
+renderShelves();toast('Документ разложен: полка «'+cl.shelf+'» ✦');
+}
+function qCandTo(kind,btn){
+const line=btn.getAttribute('data-line');
+if(kind==='ledger'){
+db.ledger.push({id:uid(),ticker:cur.ticker,date:String(new Date().getFullYear()),year:new Date().getFullYear(),type:'guidance',status:'В РАБОТЕ',plan:line,fact:'',pct:null,cause:'Кандидат из загруженного текста — проверить и дополнить.',ar:null,mba:[],ev:{pres:'',report:'',broker:''},prov:'user_text',src:''});
+}else if(kind==='coverage'){
+db.coverage.push({id:uid(),ticker:cur.ticker,broker:'Из текста (уточнить)',doc:$('qDocName').value.trim()||'загруженный текст',scenario:'базовый',pubDate:null,priceDate:null,entryDate:null,entryPrice:null,target:num((line.match(/([\d\s.,]+)\s*₽/)||[])[1]),rating:'',horizonMonths:null,horizonDate:null,assumptions:'',breakNote:'Черновик из текста: '+line.slice(0,200),prov:'user_text',src:'',actual:null});
+}else{
+db.bonds.push({id:uid(),ticker:cur.ticker,name:line.slice(0,80),isin:(line.match(/[A-Z]{2}\d{10}/)||[''])[0],date:'',vol:null,coupon:/флоатер|КС/i.test(line)?'float':'fix',rate:num((line.match(/([\d.,]+)\s*%/)||[])[1]),spread:null,rating:'',purpose:'',prov:'user_text',src:''});
+}
+save();btn.disabled=true;btn.textContent='✓ записано';renderAll();toast('Кандидат записан как черновик — открой нужную форму и уточни ✦');
+}
+function renderShelves(){
+const counts={};SHELVES.forEach(s=>counts[s]=0);
+db.documents.forEach(d=>counts[d.shelf]=(counts[d.shelf]||0)+1);
+$('qShelves').innerHTML='<div class="kv">'+SHELVES.map(s=>'<div class="k"><small>'+esc(s)+'</small><b>'+counts[s]+'</b></div>').join('')+'</div>'+
+(db.documents.length?('<table class="qt"><tr><th>Документ</th><th>Полка</th><th>MBA-модули</th><th>Эмитент</th><th>SHA-256</th></tr>'+db.documents.slice(-20).reverse().map(d=>'<tr><td><b>'+esc(d.name)+'</b></td><td>'+esc(d.shelf)+'</td><td>'+(d.mba||[]).map(m=>'<span class="mbachip">'+esc(MBA[m]||m)+'</span>').join('')+'</td><td>'+esc(d.ticker||'—')+'</td><td class="note">'+esc((d.sha||'').slice(0,12))+'…</td></tr>').join('')+'</table>'):'<p class="empty">Кладовая пуста: загрузи первый текст выше. PDF из @kladovye / @cladovye прогоняются локальным конвейером kladovaya_quant и попадают сюда текстом.</p>');
+$('qIngestLog').innerHTML=db.ingestLog.length?('<details class="study"><summary>Журнал загрузки ('+db.ingestLog.length+')</summary><table class="qt"><tr><th>Когда</th><th>Файл</th><th>Полка</th><th>Символов</th></tr>'+db.ingestLog.slice(-30).reverse().map(l=>'<tr><td>'+esc(l.ts)+'</td><td>'+esc(l.name)+'</td><td>'+esc(l.shelf)+'</td><td>'+l.chars+'</td></tr>').join('')+'</table></details>'):'';
+}
+
+/* ================= СТАРТ ================= */
+renderChips();
+const h=decodeURIComponent((location.hash||'').slice(1));
+if(h&&findCo(h))openDossier(findCo(h).ticker);
+</script>
+</body>
+</html>

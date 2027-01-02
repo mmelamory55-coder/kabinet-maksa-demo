@@ -259,6 +259,7 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 <a href="#reports" data-nav="reports">3 отчёта</a>
 <a href="#exam" data-nav="exam">Экзамен</a>
 <a href="#finlab" data-nav="finlab" class="navcalc">✦ Калькуляторы</a>
+<a href="quant-terminal.html" class="navcalc" title="Исследовательский терминал квантового анализа эмитентов Мосбиржи">✦ Квант-терминал</a>
 <a href="#gallery" data-nav="gallery">Галерея</a>
 <a href="javascript:void(0)" onclick="openBook()">Книга</a>
 <button id="fontBtn" title="Размер шрифта">Аа 100%</button>
@@ -287,7 +288,7 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 <section class="section" id="desk">
 <div class="wrap">
 <h2>Рабочий стол</h2>
-<p class="sub">Четыре инструмента, которые наполняешь ты. Всё сохраняется в твоём браузере — как блокнот в клетку, только не заканчивается.</p>
+<p class="sub">Семь инструментов, которые наполняешь ты. Всё сохраняется в твоём браузере — как блокнот в клетку, только не заканчивается.</p>
 <div class="desk">
 <button class="dcard reveal" onclick="location.hash='#glossary'"><span class="stat" id="dsGloss">0 слов</span><span class="ic">📓</span><h3>Глоссарий</h3><p>10 слов в день. Не выписать — уметь объяснить. Алфавит, карточки, тренировка.</p><span class="open">открыть →</span></button>
 <button class="dcard reveal" onclick="location.hash='#mult'"><span class="stat" id="dsMult">0 шт.</span><span class="ic">📊</span><h3>Основные мультипликаторы</h3><p>P/E, EV/EBITDA, ROE… По английским буквам, с формулами и примерами.</p><span class="open">открыть →</span></button>
@@ -295,6 +296,7 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 <button class="dcard reveal" onclick="location.hash='#exam'"><span class="stat" id="dsExam">100 вопросов</span><span class="ic">🎓</span><h3>Экзамен</h3><p>Все 100 вопросов квал-экзамена по 6 блокам + экзамен Макса. С разборами.</p><span class="open">открыть →</span></button>
 <button class="dcard reveal" onclick="location.hash='#finlab'"><span class="stat">80 моделей</span><span class="ic">🧮</span><h3>Калькуляторы FinLab</h3><p>Оценка бизнеса, долг, портфель, стартапы, личные финансы. Считают сами, передают данные друг другу.</p><span class="open">открыть →</span></button>
 <button class="dcard reveal macro-live-card" onclick="location.href='macro-compass.html'"><span class="stat stat-live">LIVE · 65 индикаторов</span><span class="ic">🧭</span><h3 class="hand-title">Экономические индикаторы</h3><svg class="hand-underline" viewBox="0 0 220 12" aria-hidden="true"><path d="M3 8 C 30 2, 60 11, 90 6 S 150 2, 217 7" fill="none" stroke="#a05568" stroke-width="2.5" stroke-linecap="round"/></svg><p>Макро-компас: ставка, инфляция, ВВП, бюджет — цифры со Smart-Lab обновляются сами. Механика, маршруты связей, шпаргалки инвестора.</p><span class="open">открыть →</span></button>
+<button class="dcard reveal" onclick="location.href='quant-terminal.html'"><span class="stat stat-live">3 формы · MOEX ISS</span><span class="ic">🔬</span><h3>Исследовательский терминал квантового анализа эмитентов Мосбиржи</h3><p>Исследования из @kladovye и @cladovye — в три связанные формы-калькулятора: прогноз → исход → слом, менеджмент и СД (GFI · Governance Discount), драйверы/шумы, облигации и стресс-калькулятор. Всё сходится по тикеру, датам и столбцу «ИСХОД».</p><span class="open">открыть →</span></button>
 </div>
 </div>
 </section>
@@ -304,7 +306,7 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 <div class="gtools">
 <button class="ab" onclick="kmExport()" title="Скачать глоссарий и полные тексты тем одним .js-файлом">⬇ Скачать .js</button>
 <button class="ab" onclick="kmPickFile()" title="Загрузить .js-файл блокнота, скачанный на другом компьютере">⬆ Вставить .js</button>
-<span class="note">Блокнот переезжает одним файлом: скачала на работе → вставила дома. Глоссарий и полные тексты тем.</span>
+<span class="note">Блокнот переезжает одним файлом: скачала на работе → вставила дома. Глоссарий, мультипликаторы и полные тексты тем.</span>
 </div>
 <div class="topics" id="topicsGrid"></div>
 </div>
@@ -364,6 +366,9 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 <div class="gtools">
 <button class="ab" id="mAll" onclick="mLetter=null;renderMult()">Все</button>
 <input type="text" id="mSearch" placeholder="🔍 Поиск: P/E, долг, рентабельность…" oninput="renderMult()">
+<button class="ab" onclick="kmExport()" title="Скачать мультипликаторы (вместе с глоссарием и темами) одним .js-файлом — для переноса на другой компьютер">⬇ Скачать .js</button>
+<button class="ab" onclick="kmPickFile()" title="Загрузить .js-файл блокнота, скачанный на другом компьютер">⬆ Вставить .js</button>
+<span class="note">Блокнот переезжает одним файлом: мультипликаторы, глоссарий и полные тексты тем.</span>
 </div>
 <div class="wlist" id="mList"></div>
 <div class="addform">
@@ -1431,18 +1436,18 @@ function kmCollect(){
 const topics={};
 for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
 if(/^km_txt_\d+_\d+$/.test(k)){const v=store.get(k,null);if(typeof v==='string'&&v)topics[k]=v}}
-return{format:'km-notebook',version:1,exported_at:new Date().toISOString(),glossary:gloss,topics:topics};
+return{format:'km-notebook',version:1,exported_at:new Date().toISOString(),glossary:gloss,multipliers:mult,topics:topics};
 }
 function kmExport(){
-const data=kmCollect(),n=Object.keys(data.topics).length;
-const head='/* Кабинет Макса — блокнот: глоссарий ('+gloss.length+' слов) и темы ('+n+' полных текстов).\n   Создан: '+new Date().toLocaleString('ru')+'.\n   Перенос на другой компьютер: открой сайт → Глоссарий или Темы → «⬆ Вставить .js» → выбери этот файл.\n   Файл ничего не запускает — это данные в формате JSON. */\n';
+const data=kmCollect(),n=Object.keys(data.topics).length,mn=mult.length;
+const head='/* Кабинет Макса — блокнот: глоссарий ('+gloss.length+' слов), мультипликаторы ('+mn+' шт.) и темы ('+n+' полных текстов).\n   Создан: '+new Date().toLocaleString('ru')+'.\n   Перенос на другой компьютер: открой сайт → Глоссарий или Темы → «⬆ Вставить .js» → выбери этот файл.\n   Файл ничего не запускает — это данные в формате JSON. */\n';
 const blob=new Blob([head+'window.__KM_NOTEBOOK__='+JSON.stringify(data,null,1)+';\n'],{type:'text/javascript;charset=utf-8'});
 const a=document.createElement('a');a.href=URL.createObjectURL(blob);
 const d=new Date(),p=x=>String(x).padStart(2,'0');
 a.download='kabinet-maksa-bloknot-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.js';
 document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-toast('Скачано: '+gloss.length+' слов · '+n+' текстов тем ✦');
+toast('Скачано: '+gloss.length+' слов · '+mn+' мультипликаторов · '+n+' текстов тем ✦');
 }
 function kmPickFile(){const f=$('kmFile');f.value='';f.click()}
 function kmParse(text){
@@ -1462,7 +1467,8 @@ r.onerror=()=>toast('Не удалось прочитать файл');
 r.readAsText(f,'utf-8');
 }
 function kmApply(data){
-const before=JSON.parse(JSON.stringify(gloss)),oldTopics={};
+const before=JSON.parse(JSON.stringify(gloss)),beforeMult=JSON.parse(JSON.stringify(mult)),oldTopics={};
+let mAdded=0,mUpdated=0;
 let added=0,updated=0,tNew=0,tUpd=0;
 const byWord={};gloss.forEach(w=>{byWord[w.w.trim().toLowerCase()]=w});
 (Array.isArray(data.glossary)?data.glossary:[]).forEach(it=>{
@@ -1475,6 +1481,17 @@ if(ex){if(ex.d!==d||ex.st!==st||ex.L!==l.L){ex.d=d;ex.st=st;ex.lang=l.lang;ex.L=
 else{const id=(typeof it.id==='string'&&it.id&&!gloss.some(x=>x.id===it.id))?it.id:uid();
 const nw={id:id,w:w,d:d,lang:l.lang,L:l.L,st:st,ts:ts};gloss.push(nw);byWord[key]=nw;added++}
 });
+const byM={};mult.forEach(w=>{byM[w.w.trim().toLowerCase()]=w});
+(Array.isArray(data.multipliers)?data.multipliers:[]).forEach(it=>{
+if(!it||typeof it.w!=='string'||typeof it.d!=='string'||!it.w.trim()||!it.d.trim())return;
+const w=it.w.trim(),f=typeof it.f==='string'?it.f.trim():'',d=it.d.trim(),l=letterOf(w),key=w.toLowerCase();
+const ts=(typeof it.ts==='number'&&isFinite(it.ts))?it.ts:Date.now();
+const ex=byM[key];
+if(ex){if(ex.d!==d||ex.f!==f||ex.L!==l.L){ex.f=f;ex.d=d;ex.L=l.L;if(ts>ex.ts)ex.ts=ts;mUpdated++}}
+else{const id=(typeof it.id==='string'&&it.id&&!mult.some(x=>x.id===it.id))?it.id:uid();
+const nw={id:id,w:w,f:f,d:d,L:l.L,ts:ts};mult.push(nw);byM[key]=nw;mAdded++}
+});
+if(mAdded||mUpdated){mSave();renderMult()}
 const tp=(data.topics&&typeof data.topics==='object')?data.topics:{};
 Object.keys(tp).forEach(k=>{
 const m=k.match(/^km_txt_(\d+)_(\d+)$/),v=tp[k];
@@ -1492,9 +1509,12 @@ if(added)parts.push('+'+added+' слов');
 if(updated)parts.push('обновлено слов: '+updated);
 if(tNew)parts.push('+'+tNew+' текстов тем');
 if(tUpd)parts.push('обновлено текстов тем: '+tUpd);
+if(mAdded)parts.push('+'+mAdded+' мультипликаторов');
+if(mUpdated)parts.push('обновлено мультипликаторов: '+mUpdated);
 toast(parts.length?('Блокнот обновлён: '+parts.join(' · ')+' ✦'):'В файле нет ничего нового — всё уже на месте',
 ()=>{gloss.length=0;before.forEach(w=>gloss.push(w));
 Object.keys(oldTopics).forEach(k=>{if(oldTopics[k]===null)localStorage.removeItem(k);else store.set(k,oldTopics[k])});
+mult.length=0;beforeMult.forEach(w=>mult.push(w));mSave();renderMult();
 gSave();renderGloss()});
 }
 
